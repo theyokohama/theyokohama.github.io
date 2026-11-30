@@ -221,25 +221,25 @@ details[open] summary::after{content:"－"}
         <div class="r-top"><span class="r-no">第<b>1</b>弾</span><span class="r-tag" hidden></span></div>
         <p class="r-date">12/10<small>(木)</small><span>〜</span>12/16<small>(水)</small></p>
         <p class="r-theme"><span>テーマ</span>いちばん好きな区と、その理由</p>
-        <p class="r-ann">当選発表 12/18(金) 20:00</p>
+        <p class="r-ann">当選発表 12/18(金)〜12/19(土)</p>
       </li>
       <li class="round">
         <div class="r-top"><span class="r-no">第<b>2</b>弾</span><span class="r-tag" hidden></span></div>
         <p class="r-date">1/7<small>(木)</small><span>〜</span>1/13<small>(水)</small></p>
         <p class="r-theme"><span>テーマ</span>2027年に行きたい横浜の区・場所</p>
-        <p class="r-ann">当選発表 1/15(金) 20:00</p>
+        <p class="r-ann">当選発表 1/15(金)〜1/16(土)</p>
       </li>
       <li class="round">
         <div class="r-top"><span class="r-no">第<b>3</b>弾</span><span class="r-tag" hidden></span></div>
         <p class="r-date">1/28<small>(木)</small><span>〜</span>2/3<small>(水)</small></p>
         <p class="r-theme"><span>テーマ</span>住んでいる区・地元の区の自慢</p>
-        <p class="r-ann">当選発表 2/5(金) 20:00</p>
+        <p class="r-ann">当選発表 2/5(金)〜2/6(土)</p>
       </li>
       <li class="round">
         <div class="r-top"><span class="r-no">第<b>4</b>弾</span><span class="r-tag" hidden></span></div>
         <p class="r-date">2/18<small>(木)</small><span>〜</span>2/24<small>(水)</small></p>
         <p class="r-theme"><span>テーマ</span>カードにしてほしい横浜の場所</p>
-        <p class="r-ann">当選発表 2/26(金) 20:00</p>
+        <p class="r-ann">当選発表 2/26(金)〜2/27(土)</p>
       </li>
       </ol>
       <p class="yr">第1弾は2026年、第2〜4弾は2027年／各回 20:00開始・最終日23:59締切</p>
@@ -250,7 +250,7 @@ details[open] summary::after{content:"－"}
     <div class="wrap">
       <div class="hd"><small>AFTER WINNING</small><h2>当選したら</h2></div>
       <ol class="flow">
-        <li><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4" fill="currentColor"/><path d="M7 14l17 13 17-13" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span><b>DMが届く</b><small>発表日の20:00以降</small></li>
+        <li><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="4" fill="currentColor"/><path d="M7 14l17 13 17-13" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span><b>DMが届く</b><small>発表期間中に</small></li>
         <li><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4" fill="currentColor"/><path d="M16 16h16M16 23h16M16 30h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><b>フォーム入力</b><small><em>3日以内</em>に</small></li>
         <li><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15l18-9 18 9v19L24 43 6 34z" fill="currentColor"/><path d="M6 15l18 9 18-9M24 24v19" stroke="#fff" stroke-width="2.6" fill="none"/></svg></span><b>カードが届く</b><small>翌週以降、順次</small></li>
       </ol>
@@ -319,21 +319,21 @@ details[open] summary::after{content:"－"}
 /* 日本時間の現在時刻に合わせて、開催状況の表示を切り替える */
 (function(){
   var R=[
-    ['第1弾','2026-12-10','2026-12-17','2026-12-18','12月10日（木）','12月16日（水）','12月18日（金）'],
-    ['第2弾','2027-01-07','2027-01-14','2027-01-15','1月7日（木）','1月13日（水）','1月15日（金）'],
-    ['第3弾','2027-01-28','2027-02-04','2027-02-05','1月28日（木）','2月3日（水）','2月5日（金）'],
-    ['第4弾','2027-02-18','2027-02-25','2027-02-26','2月18日（木）','2月24日（水）','2月26日（金）']];
+    ['第1弾','2026-12-10','2026-12-17','2026-12-20','12月10日（木）','12月16日（水）','12月18日（金）〜19日（土）'],
+    ['第2弾','2027-01-07','2027-01-14','2027-01-17','1月7日（木）','1月13日（水）','1月15日（金）〜16日（土）'],
+    ['第3弾','2027-01-28','2027-02-04','2027-02-07','1月28日（木）','2月3日（水）','2月5日（金）〜6日（土）'],
+    ['第4弾','2027-02-18','2027-02-25','2027-02-28','2月18日（木）','2月24日（水）','2月26日（金）〜27日（土）']];
   function at(d,t){return Date.parse(d+'T'+t+':00+09:00');}
   var now=Date.now(), title, text, i, cur=-1, label='';
   var cards=document.querySelectorAll('.round');
   for(i=0;i<R.length;i++){
-    var r=R[i], start=at(r[1],'20:00'), end=at(r[2],'00:00'), ann=at(r[3],'20:00');
+    var r=R[i], start=at(r[1],'20:00'), end=at(r[2],'00:00'), ann=at(r[3],'00:00');
     var tag=cards[i].querySelector('.r-tag');
     if(now>=ann){tag.textContent='終了';tag.className='r-tag done';tag.hidden=false;cards[i].classList.add('done');continue;}
     cur=i;
-    if(now<start){label='次回';title=r[0]+'は'+r[4]+'20:00開始';text=(i?R[i-1][0]+'の当選発表日を過ぎました。次の回をお待ちください。':'開始まで、アカウントをフォローしてお待ちください。');}
+    if(now<start){label='次回';title=r[0]+'は'+r[4]+'20:00開始';text=(i?R[i-1][0]+'の当選発表は終わりました。次の回をお待ちください。':'開始まで、アカウントをフォローしてお待ちください。');}
     else if(now<end){label='受付中';title=r[0]+' 応募受付中';text='締切は'+r[5]+'23:59です。';}
-    else{label='発表待ち';title=r[0]+'の応募は締め切りました';text='当選発表は'+r[6]+'20:00です。';}
+    else{label='発表待ち';title=r[0]+'の応募は締め切りました';text='当選発表は'+r[6]+'です。';}
     tag.textContent=label;tag.hidden=false;cards[i].classList.add('now');
     break;
   }
