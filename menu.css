@@ -25,3 +25,5 @@ body.nav-open{overflow:hidden}
 [id]{scroll-margin-top:80px}
 .point[id]{scroll-margin-top:240px}
 .nav-panel[id]{scroll-margin-top:0}
+.nav-list a.nav-soon{cursor:default;color:rgba(255,255,255,.6)}
+.nav-list a.nav-soon .soon{font-style:normal;font-size:12px;font-weight:700;color:#E9C46A;margin-left:8px}
