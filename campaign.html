@@ -104,6 +104,7 @@ h1,h2,h3,p{margin:0}
 .r-date small{font-size:13px;margin-left:1px}
 .r-date span{margin:0 6px;font-size:18px;color:var(--blue)}
 .r-theme{word-break:auto-phrase;margin-top:10px;background:var(--mist);border-radius:8px;padding:8px 12px;font-weight:900;font-size:16px;line-height:1.5}
+.r-theme.soon .th{color:#4A5573;font-weight:700}
 .r-theme span{display:inline-block;background:var(--blue);color:#fff;font-size:11px;border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:2px}
 .r-ann{margin-top:8px;font-size:13px;font-weight:700;color:var(--body)}
 .yr{margin-top:12px;text-align:center;font-size:12px;color:var(--body)}
@@ -226,19 +227,19 @@ details[open] summary::after{content:"－"}
       <li class="round">
         <div class="r-top"><span class="r-no">第<b>2</b>弾</span><span class="r-tag" hidden></span></div>
         <p class="r-date">1/7<small>(木)</small><span>〜</span>1/13<small>(水)</small></p>
-        <p class="r-theme"><span>テーマ</span>2027年に行きたい横浜の区・場所</p>
+        <p class="r-theme soon" data-open="2027-01-07T20:00:00+09:00" data-t="MjAyN+W5tOOBq+ihjOOBjeOBn+OBhOaoqua1nOOBruWMuuODu+WgtOaJgA=="><span>テーマ</span><b class="th">1月7日（木）20:00に発表</b></p>
         <p class="r-ann">当選発表 1/15(金)〜1/16(土)</p>
       </li>
       <li class="round">
         <div class="r-top"><span class="r-no">第<b>3</b>弾</span><span class="r-tag" hidden></span></div>
         <p class="r-date">1/28<small>(木)</small><span>〜</span>2/3<small>(水)</small></p>
-        <p class="r-theme"><span>テーマ</span>住んでいる区・地元の区の自慢</p>
+        <p class="r-theme soon" data-open="2027-01-28T20:00:00+09:00" data-t="5L2P44KT44Gn44GE44KL5Yy644O75Zyw5YWD44Gu5Yy644Gu6Ieq5oWi"><span>テーマ</span><b class="th">1月28日（木）20:00に発表</b></p>
         <p class="r-ann">当選発表 2/5(金)〜2/6(土)</p>
       </li>
       <li class="round">
         <div class="r-top"><span class="r-no">第<b>4</b>弾</span><span class="r-tag" hidden></span></div>
         <p class="r-date">2/18<small>(木)</small><span>〜</span>2/24<small>(水)</small></p>
-        <p class="r-theme"><span>テーマ</span>カードにしてほしい横浜の場所</p>
+        <p class="r-theme soon" data-open="2027-02-18T20:00:00+09:00" data-t="44Kr44O844OJ44Gr44GX44Gm44G744GX44GE5qiq5rWc44Gu5aC05omA"><span>テーマ</span><b class="th">2月18日（木）20:00に発表</b></p>
         <p class="r-ann">当選発表 2/26(金)〜2/27(土)</p>
       </li>
       </ol>
@@ -340,6 +341,20 @@ details[open] summary::after{content:"－"}
   if(cur<0){title='全4弾の応募は終了しました';text='たくさんのご応募ありがとうございました。';}
   document.getElementById('st-title').textContent=title;
   document.getElementById('st-text').textContent=text;
+})();
+</script>
+<script>
+/* 第2弾以降のテーマは、各回の開始時刻（20:00）に表示する */
+(function(){
+  document.querySelectorAll('.r-theme[data-open]').forEach(function(p){
+    if(Date.now()<Date.parse(p.getAttribute('data-open'))) return;
+    try{
+      var b=atob(p.getAttribute('data-t')),u=new Uint8Array(b.length);
+      for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+      p.querySelector('.th').textContent=new TextDecoder().decode(u);
+      p.classList.remove('soon');
+    }catch(e){}
+  });
 })();
 </script>
 </body>
