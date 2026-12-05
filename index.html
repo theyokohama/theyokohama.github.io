@@ -314,7 +314,7 @@ a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(
     <div class="deck-video">
       <video src="images/startdeck_movie.mp4" poster="images/startdeck_movie_poster.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="横浜18区地図カード スタートデッキの紹介動画（10秒）"></video>
       <a class="btn btn-ig" href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="#ffffff" stroke="none"></circle></svg>Instagramで最新情報を見る ›</a>
-      <a class="btn btn-foil btn-base is-locked" data-open-text="TYC online shopで購入する ›" data-base="https://yokohamacard.base.shop/items/167651794?utm_source=official_site&amp;utm_medium=referral&amp;utm_campaign=top" aria-disabled="true" target="_blank" rel="noopener" style="margin-top:10px">TYC online shopで購入する（12月10日から） ›</a>
+      <a class="btn btn-foil btn-base" data-open-text="TYC online shopで購入する ›" href="https://yokohamacard.base.shop/?utm_source=official_site&amp;utm_medium=referral&amp;utm_campaign=top" data-base="https://yokohamacard.base.shop/?utm_source=official_site&amp;utm_medium=referral&amp;utm_campaign=top" target="_blank" rel="noopener" style="margin-top:10px">TYC online shopで購入する（12月10日から） ›</a>
       <a class="btn btn-ink" href="startdeck.html" style="margin-top:10px">スタートデッキの詳細・購入方法 ›</a>
     </div>
   </section>
@@ -489,16 +489,16 @@ a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(
 })();
 </script>
 <script>
-/* BASEのリンクは 2026年12月10日 0:00（日本時間）から有効にする */
+/* BASEのリンク（TYC online shopのトップ）。12/5から有効。購入開始は2026年12月10日 0:00（日本時間） */
 (function(){
   var OPEN=Date.parse('2026-12-10T00:00:00+09:00');
   function on(){
     document.querySelectorAll('a[data-base]').forEach(function(a){
-      a.href=a.getAttribute('data-base'); a.removeAttribute('aria-disabled'); a.classList.remove('is-locked'); if(a.dataset.openText) a.textContent=a.dataset.openText;
+      a.href=a.getAttribute('data-base'); a.removeAttribute('aria-disabled'); a.classList.remove('is-locked'); if(Date.now()>=OPEN && a.dataset.openText) a.textContent=a.dataset.openText;
     });
   }
-  if(Date.now()>=OPEN){on();}
-  else{var w=OPEN-Date.now(); if(w<864e5) setTimeout(on,w);}
+  on(); /* リンクは公開済み（ショップのトップへ）。文言は12/10 0:00に切り替える */
+  if(Date.now()<OPEN){var w=OPEN-Date.now(); if(w<864e5) setTimeout(on,w);}
 })();
 </script>
 </body>
