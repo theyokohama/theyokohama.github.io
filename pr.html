@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRカード参加パートナー募集｜THE YOKOHAMA CARD</title>
+<meta name="description" content="横浜を一緒に盛り上げる仲間を募集します。お店・イベント・企業・団体・学校の皆さまの、THE YOKOHAMA CARD への参加をお待ちしています。">
+<meta property="og:title" content="PRカード参加パートナー募集｜THE YOKOHAMA CARD">
+<meta property="og:description" content="横浜を一緒に盛り上げる仲間を、募集します。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://theyokohama.github.io/pr.html">
+<meta property="og:url" content="https://theyokohama.github.io/pr.html">
+<meta property="og:site_name" content="THE YOKOHAMA CARD">
+<meta property="og:image" content="https://theyokohama.github.io/images/ogp_202612.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
+<style>
+:root{
+  --ink:#151F3F; --blue:#3C5FB5; --deep:#1E3B82; --mist:#EAF5FB; --foil:#E9C46A; --sub:#4A5573; --body:#33405F; --line:#C9D9E6;
+  --mincho:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+  --gothic:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--gothic);font-size:16px;font-weight:500;line-height:1.9;-webkit-text-size-adjust:100%;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--deep)}
+.nav-panel,.nav-list a,.nav-sns a{font-family:var(--gothic)}
+:focus-visible{outline:3px solid var(--foil);outline-offset:3px}
+p,li{text-wrap:pretty}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--mincho);font-weight:900;margin:0;letter-spacing:0}
+h2{font-size:24px;line-height:1.6}
+
+.hdr{background:var(--blue);padding:12px 20px}
+.hdr-in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{width:36px;height:36px;border-radius:50%;display:block}
+.brand span{font-weight:700;font-size:15px;letter-spacing:.06em;color:#fff}
+
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:6px;padding:14px 16px;font-weight:700;font-size:15px;text-decoration:none;text-align:center}
+.btn-foil{background:var(--foil);color:var(--ink)}.btn-foil:hover{filter:brightness(1.06)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+
+/* ヒーロー */
+.hero{position:relative;isolation:isolate;background:var(--blue) url(images/photo_gas.webp) center 30%/cover no-repeat;color:#fff;padding:28px 0 44px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,59,130,.82) 0%,rgba(60,95,181,.6) 50%,rgba(30,59,130,.88) 100%)}
+.crumb{margin:0;font-size:14px;color:#EAF1FC}
+.crumb a{color:#EAF1FC}
+.badge{display:inline-block;margin-top:22px;background:var(--foil);color:var(--ink);border-radius:999px;padding:2px 14px;font-size:13px;font-weight:700}
+.hero h1{margin-top:14px;font-size:34px;line-height:1.45;letter-spacing:.02em;color:#fff}
+.hero .lead{margin:16px 0 0;line-height:2.05;color:#EAF1FC;max-width:34em}
+.hero .lead strong{color:#fff}
+.hero-cards{position:relative;height:250px;margin-top:26px}
+.hero-cards img{position:absolute;width:150px;height:auto;filter:drop-shadow(0 12px 20px rgba(10,20,50,.45))}
+.hero-cards .a{left:calc(50% - 150px);top:18px;transform:rotate(-8deg)}
+.hero-cards .b{left:calc(50% - 10px);top:0;transform:rotate(7deg)}
+.hero-cards .pr{position:absolute;left:calc(50% + 104px);top:-6px;background:var(--foil);color:var(--ink);font-family:var(--mincho);font-weight:800;font-size:14px;border-radius:999px;padding:2px 12px;transform:rotate(7deg)}
+.imgnote{margin:6px 0 0;text-align:center;font-size:12px;color:#DCE8FA}
+.lot{display:flex;align-items:center;gap:16px;margin-top:24px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.4)}
+.lot-num{flex:0 0 auto;text-align:center;color:var(--foil);font-family:var(--mincho);font-weight:800;line-height:1}
+.lot-num b{display:block;font-size:48px}
+.lot-num span{display:block;font-size:14px;margin-top:4px}
+.lot p{margin:0;font-size:15px;line-height:1.9;color:#EAF1FC}
+.lot p strong{color:#fff;font-size:17px;font-family:var(--mincho)}
+.hero .btn{margin-top:26px}
+.foil-edge{height:6px;background:var(--foil)}
+
+/* 共通ブロック */
+.sec{padding:60px 0}
+.sec .txt{margin:18px 0 0;line-height:2.05}
+.ice{background:var(--mist)}
+
+.merits{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid #B9CFE0}
+.merit{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid #B9CFE0}
+.ico{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.merit h3{font-size:18px;line-height:1.7}
+.merit p{margin:4px 0 0;font-size:15px;line-height:1.95;color:var(--body)}
+
+.targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.target{border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:14px 14px 16px}
+.target h3{font-size:17px;line-height:1.6}
+.target p{margin:6px 0 0;font-size:14px;line-height:1.8;color:var(--body)}
+
+.cost{margin-top:26px;background:#fff;border-left:4px solid var(--foil);padding:20px}
+.cost p{margin:0;line-height:2;font-size:15px}
+.cost p+p{margin-top:10px}
+.cost strong{background:linear-gradient(transparent 62%,#FBE7B0 62%)}
+
+.steps{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column}
+.steps li{display:flex;gap:16px;position:relative;padding-bottom:24px}
+.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:#B9CFE0}
+.sn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mincho);font-weight:800;font-size:19px}
+.steps h3{font-size:18px;line-height:40px}
+.steps p{margin:2px 0 0;font-size:15px;line-height:1.95;color:var(--body)}
+
+.apply{background:var(--ink);color:#fff;padding:60px 0}
+.apply h2{color:#fff}
+.apply .txt{margin:18px 0 0;line-height:2.05;color:#E6EBF5}
+.apply .btn{margin-top:26px}
+.mail{margin:24px 0 0;font-size:15px;line-height:2;color:#E6EBF5;display:flex;align-items:center;flex-wrap:wrap}
+.mail img{display:inline-block;width:168px;height:22px;vertical-align:middle}
+.note{margin:12px 0 0;font-size:13px;color:#BFD0F0;line-height:1.9}
+
+.back-link{padding:32px 20px}
+.ftr{background:#0E1530;padding:28px 20px;text-align:center}
+.ftr img{width:44px;height:44px;border-radius:50%;margin:0 auto}
+.ftr p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
+
+/* 場所の写真 */
+.places{padding:52px 0 8px}
+.places h2{padding:0 20px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:22px 20px 8px;scroll-snap-type:x mandatory;scroll-padding-left:20px;-webkit-overflow-scrolling:touch}
+.rail figure{flex:0 0 74%;max-width:340px;margin:0;scroll-snap-align:start}
+.rail img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.rail figcaption{margin-top:8px;font-weight:700;font-size:15px;color:var(--ink)}
+.places .sub{padding:0 20px;margin:12px 0 0;line-height:2;color:var(--body)}
+/* 費用 */
+.cost{border-left:0;border-radius:10px;box-shadow:0 6px 24px rgba(30,59,130,.12)}
+.cost p:first-child{font-size:18px;line-height:1.8;font-weight:700}
+/* 応募 */
+.apply{position:relative;isolation:isolate;background:var(--ink) url(images/photo_akarenga.webp) center/cover no-repeat}
+.apply::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(21,31,63,.86)}
+@media (min-width:760px){.rail{max-width:960px;margin:0 auto;padding-left:0;padding-right:0}.rail figure{flex:1 1 0}.places h2,.places .sub{max-width:960px;margin-left:auto;margin-right:auto;padding:0}}
+@media (min-width:760px){
+  .hero{padding:44px 0 56px}.hero h1{font-size:44px}
+  h2{font-size:32px}.sec,.apply{padding:84px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== 詰めた版 ===== */
+.hero{padding:16px 0 24px}
+.badge{margin-top:12px;font-size:12px}
+.hero h1{margin-top:8px;font-size:27px;line-height:1.4}
+.hero .lead{margin-top:10px;font-size:14px;line-height:1.8}
+.hero-row{display:flex;align-items:center;gap:12px;margin-top:14px}
+.hero-row .hero-cards{flex:0 0 150px;height:128px;margin:0}
+.hero-row .hero-cards img{width:84px}
+.hero-row .hero-cards .a{left:0;top:12px}
+.hero-row .hero-cards .b{left:62px;top:0}
+.hero-row .hero-cards .pr{left:118px;top:-8px;font-size:11px;padding:1px 8px}
+.hero-row .btn{margin:0;flex:1;padding:12px 10px;font-size:14px}
+.imgnote{text-align:left;margin-top:4px;font-size:11px}
+.sec,.apply{padding:36px 0}
+.places{padding:32px 0 4px}
+.rail{padding-top:14px}
+.rail figure{flex-basis:56%}
+.rail figcaption{font-size:13px;margin-top:4px}
+.places .sub{margin-top:8px;font-size:14px;line-height:1.8}
+h2{font-size:21px;line-height:1.5}
+.merits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;border:0}
+.merit{flex-direction:column;gap:8px;padding:14px 12px;border:0;border-radius:10px;background:#fff}
+.merit .ico{width:34px;height:34px}
+.merit h3{font-size:15px;line-height:1.5}
+.merit p{font-size:13px;line-height:1.7;margin:0}
+.targets{margin-top:14px;gap:8px}
+.target{padding:10px 12px}
+.target h3{font-size:15px}
+.target p{font-size:12.5px;line-height:1.6;margin-top:2px}
+.sec .sub{font-size:14px;line-height:1.8!important;margin-top:8px!important}
+.steps{margin-top:16px}
+.steps li{padding-bottom:12px;gap:12px}
+.steps .sn{width:30px;height:30px;font-size:14px}
+.steps li:not(:last-child)::before{left:14px;top:34px}
+.steps h3{font-size:15px;line-height:30px}
+.steps p{font-size:13px;line-height:1.7;margin:0}
+.cost{margin-top:16px;padding:16px}
+.cost .lead2{font-size:16px;font-weight:900;line-height:1.6;margin:0}
+.cost .lead2 b{font-size:30px;color:var(--blue);margin-right:2px}
+.price{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.price caption{text-align:left;font-weight:700;font-size:13px;color:var(--sub);padding-bottom:6px}
+.price th,.price td{border-bottom:1px solid var(--line);padding:5px 6px;line-height:1.5;text-align:left}
+.price thead th{font-size:12px;color:var(--sub);font-weight:700}
+.price td.yen{text-align:right;font-weight:900;font-size:15px;color:var(--ink)}
+.price td.yen small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
+.price td.unit{text-align:right;font-size:13px;color:var(--blue);font-weight:700}
+.price tbody tr:nth-child(odd){background:#F5F8FC}
+.cost .note2{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+.apply .txt{margin-top:10px;font-size:14px}
+.apply .btn{margin-top:16px}
+.back-link{padding:20px}
+@media (min-width:760px){.hero{padding:28px 0 36px}.hero h1{font-size:36px}.merits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hero-head{display:flex;align-items:center;gap:10px}
+.hero-head h1{flex:1;min-width:0}
+.hero-pr{position:relative;flex:0 0 108px;margin:8px 0 0}
+.hero-pr img{display:block;width:100%;height:auto;transform:rotate(6deg);filter:drop-shadow(0 8px 16px rgba(10,20,50,.45))}
+.hero-pr .pr{position:absolute;right:-6px;top:-8px;background:var(--foil);color:var(--ink);font-weight:900;font-size:11px;border-radius:999px;padding:1px 8px;transform:rotate(6deg)}
+.hero-pr figcaption{margin-top:8px;text-align:right;font-size:10px;color:#DCE8FA}
+.hero .btn{margin-top:14px}
+@media (min-width:760px){.hero-pr{flex-basis:150px}}
+.btn-go{display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-go .go{flex:0 0 auto;color:var(--ink)}
+</style>
+<link rel="stylesheet" href="menu.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2EPR92X772"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2EPR92X772');
+</script>
+</head>
+<body>
+<div class="nav-panel" id="nav-panel" role="dialog" aria-modal="true" aria-label="サイトメニュー">
+  <div class="nav-top">
+    <a class="nav-brand" href="./"><img src="images/logo.png" alt="">THE YOKOHAMA CARD</a>
+    <button class="nav-close" id="nav-close" type="button" aria-label="メニューを閉じる"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <ul class="nav-list">
+    <li><a href="./"><span><small>TOP</small>トップ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="features.html"><span><small>FEATURES</small>カードの特徴</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="startdeck.html"><span><small>START DECK</small>スタートデッキ・購入方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="campaign.html"><span><small>CAMPAIGN</small>総計100名プレゼントキャンペーン</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a aria-disabled="true" class="nav-soon"><span><small>GAME</small>横浜三塔バトルゲーム<em class="soon">※準備中</em></span></a></li>
+    <li><a href="./#get"><span><small>HOW TO GET</small>カードの入手方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="pr.html" aria-current="page"><span><small>FOR PARTNERS</small>PRカード参加募集</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="./#about"><span><small>ABOUT US</small>運営団体</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="./#contact"><span><small>CONTACT</small>お問い合わせ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+  </ul>
+  <div class="nav-sns"><a href="https://x.com/TheYokohamaMove" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"></path></svg>The Yokohama Movement</a><a href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="#ffffff" stroke="none"></circle></svg>Instagram</a></div>
+</div>
+
+
+<header class="hdr site-hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="images/logo.png" alt=""><span>THE YOKOHAMA CARD</span></a>
+    <button class="nav-btn" id="nav-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="./">トップ</a> ＞ PRカード参加パートナー募集</p>
+      <span class="badge">参加パートナー募集</span>
+      <div class="hero-head">
+        <h1>横浜を一緒に<br>盛り上げる<br>仲間を、<br>募集します。</h1>
+        <figure class="hero-pr">
+          <img src="images/promo_shirakawa.webp" alt="PRカードの見本">
+          <span class="pr">PR</span>
+          <figcaption>※画像はイメージです</figcaption>
+        </figure>
+      </div>
+      <p class="lead">横浜の魅力を1枚ずつ集める THE YOKOHAMA CARD。<strong>限定カード<span style="white-space:nowrap">（PRカード）</span></strong>で参加する仲間を募集しています。</p>
+      <a class="btn btn-foil btn-go" href="#apply">PRカードについて相談する ›</a>
+    </div>
+  </section>
+
+  <div class="foil-edge"></div>
+  <section class="places" aria-labelledby="places-h">
+    <div class="wrap"><h2 id="places-h" style="padding:0">横浜の魅力は、<br>まだまだ眠っています。</h2></div>
+    <div class="rail">
+      <figure><img src="images/photo_gas.webp" alt="馬車道のガス灯" loading="lazy"><figcaption>日本で最初のガス灯</figcaption></figure>
+      <figure><img src="images/photo_rail.webp" alt="鉄道創業の地の記念碑" loading="lazy"><figcaption>鉄道創業の地</figcaption></figure>
+      <figure><img src="images/photo_akarenga.webp" alt="夜の赤レンガ倉庫" loading="lazy"><figcaption>赤レンガ倉庫</figcaption></figure>
+    </div>
+    <div class="wrap"><p class="sub" style="padding:0">あなたのお店やイベントも、街の物語の一枚です。一緒に、増やしませんか。</p></div>
+  </section>
+
+
+  <section class="sec ice" aria-labelledby="merit-h">
+    <div class="wrap">
+      <h2 id="merit-h">参加すると、<br>こんなことが生まれます。</h2>
+      <ul class="merits">
+        <li class="merit">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></div>
+          <div><h3>街の物語の一枚に</h3><p>お店やイベントの魅力を、横浜の物語の一部として伝えます。</p></div>
+        </li>
+        <li class="merit">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"></path><path d="M2 7h20v5H2z"></path><path d="M12 21V7"></path><path d="M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"></path></svg></div>
+          <div><h3>手にした人が、訪れたくなる</h3><p>カードを手にした人が、その場所へ出掛けたくなる。来店・来場のきっかけにも。</p></div>
+        </li>
+        <li class="merit">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6C19 16.6 12 21 12 21z"></path></svg></div>
+          <div><h3>集める人と、繋がる</h3><p>「あのカードに会いに行こう」が、街を歩く理由になります。</p></div>
+        </li>
+        <li class="merit">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"></path></svg></div>
+          <div><h3>QRコードで、魅力の続きへ</h3><p>QRコードから、公式サイトや地図へ。</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="target-h">
+    <div class="wrap">
+      <h2 id="target-h">こんな方と、<br>ご一緒したいと考えています。</h2>
+      <p class="sub" style="margin:14px 0 0;line-height:2">ジャンルは問いません。横浜を盛り上げたい想いに、共感してくださる方。</p>
+      <div class="targets">
+        <div class="target"><h3>お店</h3><p>飲食店・物販店・商店街など</p></div>
+        <div class="target"><h3>イベント・お祭り</h3><p>お祭り・マルシェ・スポーツ・ライブなど</p></div>
+        <div class="target"><h3>企業・団体</h3><p>横浜に拠点のある企業・団体</p></div>
+        <div class="target"><h3>学校・地域の団体</h3><p>学校・PTA・町内会・サークルなど</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ice" aria-labelledby="flow-h">
+    <div class="wrap">
+      <h2 id="flow-h">参加までの流れ</h2>
+      <ol class="steps">
+        <li><span class="sn">1</span><div><h3>フォームから問い合わせ</h3><p>概要と、ご連絡先を送ってください。</p></div></li>
+        <li><span class="sn">2</span><div><h3>お打ち合わせで内容を決める</h3><p>内容・枚数・費用・日程を、一緒に相談します。</p></div></li>
+        <li><span class="sn">3</span><div><h3>文章の確認と撮影</h3><p>カードに載せる文章を確認し、写真を撮影します。</p></div></li>
+        <li><span class="sn">4</span><div><h3>カードデザインの確認・印刷</h3><p>デザインを確認いただいてから、印刷します。</p></div></li>
+        <li><span class="sn">5</span><div><h3>お届け・配布</h3><p>カードをお届けします。配り方も、一緒に考えます。</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cost-h">
+    <div class="wrap">
+      <h2 id="cost-h">参加の費用</h2>
+      <div class="cost">
+        <p class="lead2"><b>50</b>枚の小ロットから、<br>無理なくご参加いただけます。</p>
+        <table class="price">
+          <caption>料金表（カード1種類・両面カラー・税抜）</caption>
+          <thead><tr><th>枚数</th><th style="text-align:right">料金</th><th style="text-align:right">1枚あたり</th></tr></thead>
+          <tbody>
+            <tr><td>50枚</td><td class="yen">6,000円</td><td class="unit">1枚 120円</td></tr>
+            <tr><td>100枚</td><td class="yen">8,000円</td><td class="unit">1枚 80円</td></tr>
+            <tr><td>300枚</td><td class="yen">17,000円</td><td class="unit">1枚 57円</td></tr>
+            <tr><td>500枚</td><td class="yen">25,000円</td><td class="unit">1枚 50円</td></tr>
+          </tbody>
+        </table>
+        <p class="note2">表示はカード1種類あたり・税抜です（別途消費税）。2種類以上を作りたい場合は、別途ご相談ください。制作・印刷にかかる費用は、参加される皆さまのご負担となります。詳しくは、打ち合わせでご案内します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" id="apply" aria-labelledby="apply-h">
+    <div class="wrap">
+      <h2 id="apply-h">まずは、<br>お問い合わせください。</h2>
+      <p class="txt">「こんなカードは作れる？」から、気軽にご相談ください。</p>
+      <a class="btn btn-foil btn-go" href="https://docs.google.com/forms/d/e/1FAIpQLSezPtghpYAxSTOrq0ilMazjjycAcRDmxfvw2i1U1P-96aasQg/viewform" target="_blank" rel="noopener">PRカードについて相談する ›</a>
+      <p class="mail">メールでのご相談：<img src="images/contact_email_text.png" alt="お問い合わせ用メールアドレス"></p>
+      <p class="note">※趣旨にご賛同いただける方を対象に、内容を確認の上進めます。</p>
+    </div>
+  </section>
+
+  <div class="wrap back-link">
+    <a class="btn btn-line" href="./">トップページへ戻る ›</a>
+  </div>
+</main>
+
+<footer class="ftr">
+  <img src="images/logo.png" alt="">
+  <p>© 2026 一般社団法人The Yokohama Movement</p>
+</footer>
+<script src="menu.js"></script>
+</body>
+</html>
