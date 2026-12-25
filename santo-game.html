@@ -177,6 +177,25 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
   .next .btns{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 先攻ルーレット */
+.rl{background:var(--ink);color:#fff;padding:52px 0 56px}
+.rl h2{color:#fff}
+.rl .lead{margin:10px 0 0;font-size:15px;line-height:1.8;color:#DCE6F7}
+.rl-names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0}
+.rl-names label{display:block;font-size:12px;font-weight:700;color:#DCE6F7}
+.rl-names input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:2px solid transparent;border-radius:10px;font:inherit;font-size:16px;font-weight:700;color:var(--ink)}
+.rl-names .p1 input{border-color:var(--foil)}
+.rl-names .p2 input{border-color:#7FA2E8}
+.rl-stage{position:relative;width:min(300px,82vw);margin:26px auto 0;aspect-ratio:1}
+.rl-stage svg{display:block;width:100%;height:100%}
+#rl-wheel{transform-origin:150px 150px;transition:transform 3.6s cubic-bezier(.12,.75,.15,1)}
+.rl-pin{position:absolute;left:50%;top:-6px;width:0;height:0;transform:translateX(-50%);border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #fff;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));z-index:2}
+.rl-btn{display:block;width:100%;max-width:320px;margin:24px auto 0;min-height:56px;border:0;border-radius:999px;background:var(--foil);color:var(--ink);font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #B8923A}
+.rl-btn:disabled{opacity:.6;cursor:default}
+.rl-out{min-height:2.4em;margin:18px 0 0;text-align:center;font-size:20px;font-weight:900;line-height:1.5}
+.rl-out small{display:block;font-size:13px;font-weight:500;color:#DCE6F7}
+@media (prefers-reduced-motion:reduce){#rl-wheel{transition-duration:.01s}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2EPR92X772"></script>
@@ -282,7 +301,7 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
       <h2>ゲームの流れ</h2>
       <div class="prep">
         <b>始める前に</b>
-        <p>デッキをシャッフルして山札にし、5枚引いて手札にします。ジャンケンで先攻を決めましょう。</p>
+        <p>デッキをシャッフルして山札にし、5枚引いて手札にします。ジャンケンか、下の<a href="#roulette">先攻ルーレット</a>で先攻を決めましょう。</p>
       </div>
       <ol class="flow">
         <li><i>1</i><b>引く</b><p>山札から1枚引きます。</p></li>
@@ -290,6 +309,24 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
         <li><i>3</i><b>交代</b><p>相手の番になります。</p></li>
       </ol>
       <p class="keep">引いて出すので、手札はいつも5枚。各塔で自分の列に置けるのは<strong>4枚まで</strong>です。3塔×4枚で、<strong>12枚ずつ出したら終了</strong>。手札に残った5枚は使いません。</p>
+    </div>
+  </section>
+
+  <!-- 先攻ルーレット -->
+  <section class="rl" id="roulette" aria-labelledby="rl-h">
+    <div class="wrap">
+      <h2 id="rl-h">先攻ルーレット</h2>
+      <p class="lead">名前を入れてボタンを押すと、ルーレットが先攻を決めます。止まったところが先攻です。</p>
+      <div class="rl-names">
+        <div class="p1"><label for="rl-n1">プレイヤー1</label><input id="rl-n1" type="text" maxlength="8" value="プレイヤー1" autocomplete="off"></div>
+        <div class="p2"><label for="rl-n2">プレイヤー2</label><input id="rl-n2" type="text" maxlength="8" value="プレイヤー2" autocomplete="off"></div>
+      </div>
+      <div class="rl-stage">
+        <span class="rl-pin" aria-hidden="true"></span>
+        <svg viewBox="0 0 300 300" aria-hidden="true"><g id="rl-wheel"></g><circle cx="150" cy="150" r="26" fill="#fff"/><circle cx="150" cy="150" r="18" fill="#151F3F"/></svg>
+      </div>
+      <button class="rl-btn" id="rl-go" type="button">ルーレットを回す</button>
+      <p class="rl-out" id="rl-out" aria-live="polite"></p>
     </div>
   </section>
 
@@ -399,5 +436,47 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
 </footer>
 
 <script src="menu.js"></script>
+<script>
+/* 先攻ルーレット */
+(function(){
+  var N=8, R=140, C=150, g=document.getElementById('rl-wheel');
+  var n1=document.getElementById('rl-n1'), n2=document.getElementById('rl-n2');
+  var btn=document.getElementById('rl-go'), out=document.getElementById('rl-out');
+  var rot=0, labels=[];
+  var NS='http://www.w3.org/2000/svg';
+  function pt(a,r){a=(a-90)*Math.PI/180;return [C+r*Math.cos(a),C+r*Math.sin(a)];}
+  for(var i=0;i<N;i++){
+    var a0=i*360/N, a1=(i+1)*360/N, p0=pt(a0,R), p1=pt(a1,R);
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d','M'+C+' '+C+' L'+p0[0]+' '+p0[1]+' A'+R+' '+R+' 0 0 1 '+p1[0]+' '+p1[1]+' Z');
+    path.setAttribute('fill', i%2? '#3C5FB5':'#E9C46A'); path.setAttribute('stroke','#fff'); path.setAttribute('stroke-width','3');
+    g.appendChild(path);
+    var m=(a0+a1)/2, tp=pt(m,R*0.64), t=document.createElementNS(NS,'text');
+    t.setAttribute('x',tp[0]); t.setAttribute('y',tp[1]); t.setAttribute('text-anchor','middle'); t.setAttribute('dominant-baseline','central');
+    t.setAttribute('transform','rotate('+m+' '+tp[0]+' '+tp[1]+')');
+    t.setAttribute('font-size','15'); t.setAttribute('font-weight','900'); t.setAttribute('fill', i%2? '#fff':'#151F3F');
+    g.appendChild(t); labels.push(t);
+  }
+  function nm(el,d){var v=(el.value||'').trim();return v||d;}
+  function paint(){labels.forEach(function(t,i){t.textContent= i%2? nm(n2,'プレイヤー2'):nm(n1,'プレイヤー1');});}
+  paint(); n1.addEventListener('input',paint); n2.addEventListener('input',paint);
+  function rnd(n){var a=new Uint32Array(1);(window.crypto||window.msCrypto).getRandomValues(a);return a[0]%n;}
+  btn.addEventListener('click',function(){
+    var k=rnd(N), seg=360/N, jitter=(rnd(1000)/1000-0.5)*seg*0.7;
+    var target=360-(k*seg+seg/2)-jitter;           /* 区画kの中心を上の針に合わせる */
+    var base=rot-(rot%360);
+    rot=base+360*5+((target%360)+360)%360;
+    btn.disabled=true; out.textContent='';
+    g.style.transform='rotate('+rot+'deg)';
+    var done=function(){
+      btn.disabled=false; btn.textContent='もう一度回す';
+      var name= k%2? nm(n2,'プレイヤー2'):nm(n1,'プレイヤー1');
+      out.innerHTML=name.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})+'さんが先攻！<small>さあ、ゲームを始めましょう。</small>';
+    };
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(done, reduce?50:3700);
+  });
+})();
+</script>
 </body>
 </html>
