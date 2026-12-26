@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>横浜三塔バトルゲームの遊び方｜THE YOKOHAMA CARD</title>
-<meta name="description" content="THE YOKOHAMA CARD で遊べる2人用カードバトル「横浜三塔バトルゲーム」の遊び方。キング・クイーン・ジャックの3つの塔を取り合います。1戦 約10分、デッキは18枚。">
+<meta name="description" content="THE YOKOHAMA CARD で遊べる2人用カードバトル「横浜三塔バトルゲーム」の遊び方。キング・クイーン・ジャックの3つの塔を取り合います。持ち時間は1手15秒、1戦 約10分、デッキは18枚。">
 <meta property="og:title" content="横浜三塔バトルゲームの遊び方｜THE YOKOHAMA CARD">
 <meta property="og:description" content="キング・クイーン・ジャックの3つの塔を取り合う、2人用のカードバトル。">
 <meta property="og:type" content="website">
@@ -301,14 +301,14 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
       <h2>ゲームの流れ</h2>
       <div class="prep">
         <b>始める前に</b>
-        <p>デッキをシャッフルして山札にし、5枚引いて手札にします。ジャンケンか、下の<a href="#roulette">先攻ルーレット</a>で先攻を決めましょう。</p>
+        <p>デッキをよく混ぜて山札にし、3枚引いて手札にします。台紙（プレイマット）を2人の間に置き、ジャンケンか、下の<a href="#roulette">先攻ルーレット</a>で先攻を決めましょう。</p>
       </div>
       <ol class="flow">
-        <li><i>1</i><b>引く</b><p>山札から1枚引きます。</p></li>
-        <li><i>2</i><b>出す</b><p>手札から1枚を選んで、塔に表向きで出します。</p></li>
-        <li><i>3</i><b>交代</b><p>相手の番になります。</p></li>
+        <li><i>1</i><b>引く</b><p>自分の番になったら、山札から1枚引きます。持ち時間は、ここから<strong>15秒</strong>です。</p></li>
+        <li><i>2</i><b>出す</b><p>15秒の間に、手札から1枚を選んで、好きな塔に表向きで出します。</p></li>
+        <li><i>3</i><b>交代</b><p>15秒たったら、相手の番になります。</p></li>
       </ol>
-      <p class="keep">引いて出すので、手札はいつも5枚。各塔で自分の列に置けるのは<strong>4枚まで</strong>です。3塔×4枚で、<strong>12枚ずつ出したら終了</strong>。手札に残った5枚は使いません。</p>
+      <p class="keep">引いて出すので、手札はいつも3枚。各塔で自分の列に置けるのは<strong>4枚まで</strong>です。2枚目からは前のカードの上に、右下のマークと数字が見えるよう少し奥へずらして重ねます。3塔×4枚で、<strong>12枚ずつ出したら終了</strong>（15秒ずつで約6分）。手札に残った3枚は使いません。</p>
     </div>
   </section>
 
@@ -330,45 +330,30 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
     </div>
   </section>
 
-  <!-- 三すくみと点数 -->
+  <!-- 点数 -->
   <section class="sec">
     <div class="wrap">
-      <h2>どの塔に出すかで、<br>点数が変わる。</h2>
-      <p class="lead">カードは、自分と同じ名前の塔に出せば守り、矢印の先の塔に出せば攻め。攻めると＋2点です。</p>
-
-      <svg class="cycle" viewBox="0 0 320 262" role="img" aria-label="キングはジャックの塔を、ジャックはクイーンの塔を、クイーンはキングの塔を攻める">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#151F3F"/></marker></defs>
-        <g fill="none" stroke="#151F3F" stroke-width="3" marker-end="url(#ah)">
-          <path d="M184 62 L246 168"/>
-          <path d="M226 218 L94 218"/>
-          <path d="M74 168 L136 62"/>
-        </g>
-        <g font-family="'Noto Sans JP',sans-serif" font-weight="900" font-size="30" text-anchor="middle" fill="#151F3F">
-          <circle cx="160" cy="44" r="34" fill="#E9C46A"/><text x="160" y="55">K</text>
-          <circle cx="262" cy="218" r="34" fill="#6DB3EA"/><text x="262" y="229">J</text>
-          <circle cx="58" cy="218" r="34" fill="#EE8FAE"/><text x="58" y="229">Q</text>
-        </g>
-      </svg>
-      <p class="cap">キング → ジャック → クイーン → キング<br><span style="font-weight:500">根もとのカードが、矢印の先の塔を攻めます。</span></p>
+      <h2>モチーフが付いたカードは、<br>ボーナスポイント。</h2>
+      <p class="lead">キング・クイーン・ジャックのカードは、どの塔に出してもボーナスがもらえます。塔と同じモチーフなら<strong>＋2点</strong>、ほかのモチーフなら<strong>＋1点</strong>です。</p>
 
       <table class="tbl">
-        <thead><tr><th scope="col">カード</th><th scope="col">守り　＋0<br>自分の塔</th><th scope="col">攻め　＋2<br>矢印の先</th></tr></thead>
+        <thead><tr><th scope="col">出した塔</th><th scope="col">同じモチーフ<br>＋2</th><th scope="col">ほかのモチーフ<br>＋1</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><span class="chip k">キング</span></th><td><span class="chip k">キング塔</span></td><td><span class="chip j">ジャック塔</span></td></tr>
-          <tr><th scope="row"><span class="chip q">クイーン</span></th><td><span class="chip q">クイーン塔</span></td><td><span class="chip k">キング塔</span></td></tr>
-          <tr><th scope="row"><span class="chip j">ジャック</span></th><td><span class="chip j">ジャック塔</span></td><td><span class="chip q">クイーン塔</span></td></tr>
+          <tr><th scope="row"><span class="chip k">キング塔</span></th><td><span class="chip k">キング</span></td><td><span class="chip q">クイーン</span> <span class="chip j">ジャック</span></td></tr>
+          <tr><th scope="row"><span class="chip q">クイーン塔</span></th><td><span class="chip q">クイーン</span></td><td><span class="chip k">キング</span> <span class="chip j">ジャック</span></td></tr>
+          <tr><th scope="row"><span class="chip j">ジャック塔</span></th><td><span class="chip j">ジャック</span></td><td><span class="chip k">キング</span> <span class="chip q">クイーン</span></td></tr>
         </tbody>
       </table>
-      <p class="nrule"><span class="chip n">N</span>（ニュートラル）は、どの塔にも出せます。ボーナスは＋0です。</p>
+      <p class="nrule"><span class="chip n">N</span>（ニュートラル）は、どの塔にも出せます。モチーフがないので、ボーナスは＋0です。</p>
 
       <div class="calc">
         <b>1枚の点数 ＝ 数字 ＋ ボーナス</b>
         <ul>
-          <li>キング1をジャック塔へ（攻め）：1＋2＝<strong>3点</strong></li>
-          <li>キング1をキング塔へ（守り）：1＋0＝<strong>1点</strong></li>
+          <li>キング1をキング塔へ（同じモチーフ）：1＋2＝<strong>3点</strong></li>
+          <li>キング1をジャック塔へ（ほかのモチーフ）：1＋1＝<strong>2点</strong></li>
           <li>ニュートラル2をどこでも：<strong>2点</strong></li>
         </ul>
-        <p style="margin:8px 0 0;font-size:15px;line-height:1.95">塔の合計は、その塔に出した自分のカードの点数を足した数です。</p>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.95">塔の合計は、その塔に出した自分の4枚の点数を足した数です（1つの塔は4点〜13点）。</p>
       </div>
     </div>
   </section>
@@ -377,7 +362,7 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
   <section class="sec win">
     <div class="wrap">
       <h2>勝敗は、<br>取った塔の数で決まる。</h2>
-      <p class="lead">塔ごとに合計点を比べて、<strong>高いほうがその塔を取ります</strong>。同点の塔は、だれも取りません。取った塔が多いほうの勝ち。同じ数なら引き分けです。</p>
+      <p class="lead">塔ごとに合計点を比べて、<strong>高い方がその塔を取ります</strong>。同点の塔は、その塔と同じモチーフのカードを多く出した方が取ります（それも同じなら、だれも取りません）。取った塔が多い方の勝ちです。</p>
 
       <p class="ex-t">例：3つの塔の合計点</p>
       <div class="board" role="group" aria-label="例：キング塔はあなた8対相手6、クイーン塔はあなた7対相手6、ジャック塔はあなた5対相手9">
@@ -386,13 +371,14 @@ footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
         <div class="tw"><span class="chip j">ジャック塔</span><div class="sc me">あなた<b>5</b></div><div class="sc on">相手<b>9</b></div><p class="get opp">相手が取る</p></div>
       </div>
       <p class="tally"><span><b>2</b>あなた</span><em>対</em><span><b>1</b>相手</span></p>
-      <p class="result">あなたが2塔、相手が1塔なので<strong>あなたの勝ち</strong>。合計は20対21で相手のほうが上ですが、勝ち負けは取った塔の数で決まります。</p>
+      <p class="result">あなたが2塔、相手が1塔なので<strong>あなたの勝ち</strong>。合計は20対21で相手の方が上ですが、塔の数が違うときは、塔の数で決まります。</p>
 
       <ul class="judge">
-        <li><b>勝ち</b><span>取った塔の数が、相手より多い（3−0、2−1、2−0、1−0）</span></li>
-        <li><b>負け</b><span>取った塔の数が、相手より少ない（上の逆）</span></li>
-        <li><b>引き分け</b><span>取った塔の数が同じ（1−1、0−0）</span></li>
+        <li><b>勝ち</b><span>取った塔の数が、相手より多い。塔の数が同じなら、3つの塔の合計点が相手より高い</span></li>
+        <li><b>負け</b><span>上の逆</span></li>
+        <li><b>引き分け</b><span>取った塔の数も、3つの塔の合計点も同じ</span></li>
       </ul>
+      <p class="result">3つの塔を全部取れたら、お見事！</p>
     </div>
   </section>
 
