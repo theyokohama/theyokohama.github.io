@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>THE YOKOHAMA CARD（ザ・ヨコハマ・カード／TYC）｜集めるほど、横浜が好きになる。</title>
 <meta name="description" content="THE YOKOHAMA CARD（ザ・ヨコハマ・カード／略称TYC）は、横浜のヒト・モノ・コトを1枚にしたトレーディングカードです。一般社団法人The Yokohama Movementがお届けします。">
 <link rel="canonical" href="https://theyokohama.github.io/">
@@ -21,212 +21,114 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="menu.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#151F3F; --blue:#3C5FB5; --deep:#1E3B82; --mist:#EAF5FB; --foil:#E9C46A; --sub:#4A5573; --body:#2B3856;
-  --font:'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
-  --card-ratio:600/834;
+  --linen:#EEF3FA; --linen-dim:#C9D4E6; --navy:#151F3F; --blue:#3C5FB5; --deep:#1E3B82;
+  --foil:#E9C46A; --foil-d:#B8923A; --sub:#4A5573;
+  --u:min(100vw/1440,100vh/668); --n:min(100vw/1440,1.25px);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);font-weight:500;font-size:16px;line-height:1.9;-webkit-text-size-adjust:100%;overflow-x:clip}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--deep)}
-rt{font-size:.5em;font-weight:500;letter-spacing:0;line-height:1}
-.nav-panel,.nav-list a,.nav-sns a{font-family:var(--font)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--linen);color:var(--navy);font-family:'Noto Sans JP','Hiragino Sans',sans-serif;-webkit-font-smoothing:antialiased}
+html.lock{overflow:hidden}
+body{overflow-x:hidden}
+a{color:inherit}
 :focus-visible{outline:3px solid var(--foil);outline-offset:3px}
-p,li{text-wrap:pretty}
 
-.wrap{max-width:640px;margin:0 auto;padding:0 20px}
-.sec{padding:64px 0}
-h1,h2,h3{font-family:var(--font);font-weight:900;margin:0;letter-spacing:.01em}
-h2{font-size:28px;line-height:1.5}
-.lead{margin:18px 0 0;font-size:16px;line-height:2;max-width:34em;color:var(--body)}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 18px;border-radius:6px;font-family:var(--font);font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;text-align:center}
-.btn-foil{background:var(--foil);color:var(--ink)}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);color:#fff}
-.btn:hover{filter:brightness(1.06)}
 
-/* ファーストビュー：写真の上にカード */
-.hero{position:relative;color:#fff;padding:44px 0 0;overflow:hidden;background:#0E1530}
-.hero-bg,.hero-bg img{position:absolute;inset:0;width:100%;height:100%}
-.hero-bg img{object-fit:cover;object-position:40% 50%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,45,.78) 0%,rgba(10,18,45,.42) 42%,rgba(10,18,45,.55) 100%)}
-.hero-in{position:relative}
-.hero h1{font-size:37px;line-height:1.3;color:#fff;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.4)}
-.hero .sub{margin:12px 0 0;font-size:19px;line-height:1.55;font-weight:700;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5);word-break:auto-phrase}
-.hero .btn{margin-top:26px}
-.stage{position:relative;height:430px;margin-top:30px;perspective:1100px}
-.stage .back-card,.flip{position:absolute;width:236px;aspect-ratio:var(--card-ratio)}
-.stage .back-card{left:2%;top:40px;transform:rotate(-8deg)}
-.stage .back-card img{width:100%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
-.flip{right:2%;top:0;transform:rotate(5deg);border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
-.flip-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
-.flip[aria-pressed="true"] .flip-inner{transform:rotateY(180deg)}
-.flip img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
-.flip .face-back{transform:rotateY(180deg)}
-.flip-hint{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.hero-fan{margin:14px -6px 0;padding-bottom:18px;text-align:center}
-.hero-fan img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
-.hero-fan p{margin:4px 0 0;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.foil-edge{height:6px;background:var(--foil)}
-@keyframes deal{from{opacity:0;transform:translateY(46px) rotate(18deg)}}
-@keyframes deal-b{from{opacity:0;transform:translateY(46px) rotate(-22deg)}}
-.stage .back-card{animation:deal-b .9s .1s cubic-bezier(.2,.8,.2,1) both}
-.flip{animation:deal .9s .3s cubic-bezier(.2,.8,.2,1) both}
-
-/* お知らせ */
-.news{padding:40px 0 44px}
-.news h2{font-size:22px}
-.news-list{margin:16px 0 0;padding:0;list-style:none;border-top:3px solid var(--ink)}
-.news-list li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid #C9D9E6;font-size:15px;line-height:1.8}
-.news-list time{font-weight:900;font-size:15px;color:var(--sub);white-space:nowrap}
-.news-list p{margin:0;word-break:auto-phrase}
-.news-pdf{display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-
-/* 第1弾 */
-.next1{background:var(--mist);padding:56px 0 52px;text-align:center}
-.next1 .tag{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:3px 18px}
-.next1 h2{margin-top:14px;font-size:32px;line-height:1.35}
-.next1 .when{margin:12px 0 0;font-size:20px;font-weight:900;color:var(--deep)}
-.next1 .fan{margin:28px auto 0;width:min(112%,720px);position:relative;left:50%;transform:translateX(-50%);filter:drop-shadow(0 16px 22px rgba(21,31,63,.25))}
-.next1 .note{margin:26px 0 0;font-size:15px;color:var(--body)}
-.deck-video{max-width:960px;margin:26px auto 0;padding:0 14px}
-.deck-video .btn{max-width:440px;margin:22px auto 0}
-.deck-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#DCEBF7;box-shadow:0 14px 30px rgba(21,31,63,.18)}
-
-/* 数字の帯（写真） */
-.band{position:relative;color:#fff;padding:72px 0 64px;overflow:hidden;background:var(--ink)}
-.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,21,48,.78),rgba(14,21,48,.62))}
-.band .wrap{position:relative;z-index:1}
-.gap-lines{margin:0;line-height:1.3}
-.gap-lines .l1{display:block;font-size:16px;font-weight:700;line-height:1.8}
-.gap-lines .big{display:block;font-size:64px;letter-spacing:.01em;line-height:1.2}
-.gap-lines .big small{font-size:.56em;letter-spacing:.04em}
-.gap-lines .mid{display:block;margin:10px 0 4px;font-size:20px;font-weight:700}
-.gap-lines .big2{display:block;font-size:36px;line-height:1.35}
-.gap-text{padding:44px 0 56px}
-.gap-body{margin:0;font-size:16px;line-height:2.05;max-width:34em;color:var(--body)}
-.gap-body strong{font-weight:900;color:var(--ink)}
-.src{margin:18px 0 0;font-size:12px;line-height:1.8;color:var(--sub)}
-
-/* 考え：写真に見出し */
-.photo-head{position:relative;color:#fff;min-height:320px;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
-.photo-head>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.photo-head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,45,.15) 0%,rgba(10,18,45,.35) 40%,rgba(10,18,45,.85) 100%)}
-.photo-head .wrap{position:relative;z-index:1;padding-bottom:32px;padding-top:56px}
-.photo-head h2{font-size:32px;line-height:1.45;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.idea-text{padding-top:36px;padding-bottom:60px}
-
-/* カード帳 */
-.album{background:var(--ink);color:#fff}
-.album h2{color:#fff}
-.album .lead{color:#E3EAF8}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;padding:32px 20px 20px;max-width:960px;margin:0 auto}
-.rail img{flex:0 0 auto;width:230px;scroll-snap-align:start;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
-.rail-hint{margin:0;text-align:center;font-size:14px;font-weight:700;color:#C9D5EE}
-.rail-note{margin:6px 0 0;text-align:center;font-size:12px;color:#C9D5EE}
-
-/* 3つの仕掛け */
-.traits{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:14px}
-.traits li{background:var(--mist);border-radius:10px;padding:24px 20px 22px;overflow:hidden}
-.traits .visual{display:flex;align-items:center;justify-content:center;height:112px;margin-bottom:14px}
-.traits .ruby-demo{font-size:56px;font-weight:900;line-height:1.5;color:var(--ink)}
-.traits .ruby-demo rt{font-size:.3em;color:var(--blue)}
-.traits .fan3{display:block;width:auto;max-width:100%;height:112px;object-fit:contain;margin:0 auto 14px;filter:drop-shadow(0 10px 16px rgba(21,31,63,.28))}
-.traits h3{font-size:21px;line-height:1.6}
-.traits p{margin:6px 0 0;font-size:15px;line-height:1.95;color:var(--body)}
-.tlink{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:900;font-size:15px;color:var(--deep);text-decoration:underline;text-underline-offset:4px}
-.more{margin-top:24px}
-
-/* 子ども */
-.kids{background:var(--blue);color:#fff}
-.kids h2{color:#fff;line-height:1.9;font-size:24px}
-/* 挿絵：文章の右に寄せる */
-.kids-ph{float:right;width:42%;max-width:220px;height:auto;margin:22px 0 10px 14px;border-radius:12px;box-shadow:0 8px 22px rgba(10,20,50,.35)}
-.kids .wrap::after{content:"";display:block;clear:both}
-.kids p{margin:20px 0 0;line-height:2.15;color:#fff;max-width:34em}
-.kids p+p{margin-top:14px}
-
-/* めざす：写真に見出し */
-.vision-photo{position:relative;color:#fff;padding:84px 0 56px;overflow:hidden;background:var(--ink)}
-.vision-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
-.vision-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,45,.7),rgba(10,18,45,.8))}
-.vision-photo .wrap{position:relative;z-index:1}
-.vision-photo h2{font-size:30px;line-height:1.45;text-shadow:0 2px 14px rgba(0,0,0,.4)}
-.vision-photo .lead{color:#fff;font-weight:500}
-.vision-text{padding-top:36px;padding-bottom:60px}
-.series{padding:18px 0 0;border-top:4px solid var(--foil);max-width:34em}
-.series h3{font-size:20px}
-.series p{margin:6px 0 0;font-size:15px;line-height:1.95;color:var(--body)}
-
-/* 入手方法 */
-.get{background:var(--mist)}
-.next{margin:24px 0 0;padding:18px 20px;background:#fff;border-left:5px solid var(--foil)}
-.next small{display:block;font-size:13px;color:var(--sub)}
-.next b{display:block;margin-top:2px;font-size:17px}
-.get .btn{margin-top:24px;font-size:14px;gap:8px}
-.get .btn+.btn{margin-top:12px}
-
-/* 運営団体・お問い合わせ */
-.about h2{font-size:26px}
-.about .addr{display:block;margin:14px 0 0 -2px;width:313px;max-width:100%;height:auto}
-.about .addr-mail{margin-top:2px;width:217px}
-.about p{margin:16px 0 0;font-size:15px;line-height:2.05;max-width:34em;color:var(--body)}
-.contact{background:var(--ink);color:#fff}
-.contact h2{color:#fff;font-size:28px}
-.contact p{margin:16px 0 0;font-size:15px;line-height:2.05;color:#E6EBF5;max-width:34em}
-.contact .btn{margin-top:24px}
-.mail{display:flex;align-items:center;flex-wrap:wrap}
-.mail img{display:inline-block;width:168px;height:22px;object-fit:contain}
-footer{background:#0E1530;padding:28px 20px;text-align:center}
-footer img{width:44px;height:44px;border-radius:50%;margin:0 auto}
-footer p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
-
-/* 広い画面 */
-@media (min-width:760px){
-  .sec{padding:96px 0}
-  .hero{padding-top:72px}
-  .hero-bg img{object-position:50% 55%}
-  .hero .wrap{max-width:960px}
-  .hero-in{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
-  .hero h1{font-size:46px}
-  .hero .sub{font-size:21px}
-  .hero-fan{margin:0;padding-bottom:40px}
-  .stage .back-card,.flip{width:280px}
-  .stage .back-card{left:4%;top:56px}
-  .flip{right:6%}
-  .hero-text{padding-bottom:40px}
-  h2{font-size:36px}
-  .next1 h2{font-size:44px}
-  .gap-lines .big{font-size:84px}
-  .gap-lines .big2{font-size:48px}
-  .photo-head{min-height:400px}
-  .photo-head h2,.vision-photo h2{font-size:40px}
-  .traits{grid-template-columns:repeat(3,1fr)}
-  .traits h3{min-height:3.2em}
-  .wrap.wide{max-width:960px}
+/* ナビ */
+.nav{position:fixed;left:0;right:0;top:0;height:calc(150*var(--n));z-index:20;pointer-events:none;transition:opacity .2s}
+.nav>*{pointer-events:auto}
+.logo{position:absolute;left:50%;top:calc(22*var(--n));transform:translateX(-50%);display:flex;align-items:center;gap:calc(12*var(--n));text-decoration:none}
+.logo img{width:calc(52*var(--n));height:calc(52*var(--n));border-radius:50%}
+.logo b{font-weight:900;font-size:calc(24*var(--n));line-height:1;letter-spacing:.02em}
+.links{position:absolute;left:50%;top:calc(97*var(--n));transform:translateX(-50%);display:flex;gap:calc(33*var(--n));list-style:none;white-space:nowrap}
+.links a{position:relative;font-weight:700;font-size:calc(17*var(--n));text-decoration:none}
+.links a[aria-current]::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-7px;height:2.6px;border-radius:2px;background:var(--navy)}
+.shop{position:absolute;right:calc(58*var(--n));top:calc(34*var(--n));display:flex;align-items:center;height:calc(44*var(--n));padding:0 calc(26*var(--n));border:1.6px solid var(--navy);border-radius:999px;font-weight:700;font-size:calc(16*var(--n));text-decoration:none}
+@media (max-width:819px),(orientation:portrait) and (max-width:1024px){
+  :root{--n:min(100vw/600,1px)}
+  .logo{left:calc(30*var(--n));transform:none}
+  .logo img{width:max(34px,46px);height:max(34px,46px)}
+  .logo b{font-size:max(15px,20px)}
+  .links{top:calc(84*var(--n));gap:max(12px,calc(22*var(--n)))}
+  .links a{font-size:max(12px,calc(18*var(--n)))}
+  .shop{right:calc(24*var(--n));top:calc(26*var(--n));height:max(32px,calc(40*var(--n)));padding:0 14px;font-size:max(12px,calc(17*var(--n)))}
 }
-@media (prefers-reduced-motion:reduce){
-  .stage .back-card,.flip{animation:none}
-  .flip-inner{transition:none}
-  html{scroll-behavior:auto}
+.nav.solid{background:rgba(238,243,250,.95);box-shadow:0 1px 0 #C9D4E6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#streamCanvas{position:fixed;left:0;top:0;width:100%;z-index:21;pointer-events:none}
+
+/* スプラッシュ */
+#splash{position:fixed;inset:0;z-index:100;width:100%;height:100%;pointer-events:none;background:#0E1530}
+
+/* セクション1：スクロールで進むシーン */
+.film{position:relative;height:500vh}
+.film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--linen)}
+#filmCanvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 55%}
+.outline{position:absolute;left:3.1%;top:36.7%;font-weight:900;font-size:calc(200*var(--u));line-height:.75;color:transparent;-webkit-text-stroke:calc(1.3*var(--u)) rgba(60,95,181,.6);transform-origin:30% 50%;opacity:0;pointer-events:none;letter-spacing:-.01em}
+.head{position:absolute;left:calc(50% + 230*var(--u));top:calc(50% - 176*var(--u));color:var(--navy)}
+.head h1{font-weight:900;font-size:calc(74*var(--u));line-height:1.12;letter-spacing:-.01em}
+.head h1 span{display:block}
+.head p{margin:calc(26*var(--u)) 0 0 calc(2*var(--u));font-weight:700;font-size:calc(24*var(--u));letter-spacing:.04em;word-spacing:.28em;color:var(--sub)}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--sub)}
+@media (max-width:819px),(orientation:portrait) and (max-width:1024px){
+  .film-stage{--u:calc(100vw/820)}
+  .head{left:6%;top:max(112px,13vh)}
+  .head h1{font-size:calc(86*var(--u))}
+  .head p{font-size:max(12px,calc(30*var(--u)))}
+  .outline{left:4%;top:24%;font-size:calc(210*var(--u))}
 }
-.camp-bn-wrap{padding:32px 0 48px}
-.camp-bn{display:flex;align-items:center;gap:14px;border-radius:16px;padding:18px 16px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#1E3B82,#3C5FB5);box-shadow:0 8px 22px rgba(30,59,130,.25)}
-.camp-burst{flex:0 0 auto;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#151F3F;font-weight:900;line-height:1;transform:rotate(-6deg);background:#E9C46A;clip-path:polygon(50% 0,61% 12%,75% 6%,80% 21%,95% 24%,92% 39%,100% 50%,92% 61%,95% 76%,80% 79%,75% 94%,61% 88%,50% 100%,39% 88%,25% 94%,20% 79%,5% 76%,8% 61%,0 50%,8% 39%,5% 24%,20% 21%,25% 6%,39% 12%)}
-.camp-burst small,.camp-burst span{font-size:12px}
-.camp-burst b{font-size:32px}
-.camp-tx small{display:block;font-size:12px;color:#DCE8FA;font-weight:700}
-.camp-tx strong{display:block;font-size:22px;font-weight:900;line-height:1.3;margin-top:2px}
-.camp-tx em{display:block;margin-top:6px;font-style:normal;font-size:14px;font-weight:700;color:#E9C46A}
-.btn-base{flex-wrap:wrap;row-gap:0;column-gap:4px;line-height:1.4;padding-top:10px;padding-bottom:10px}
-@media (max-width:380px){.btn-base{font-size:13.5px!important;letter-spacing:0}.get .btn{font-size:13px;letter-spacing:0}.contact .btn{font-size:14.5px;letter-spacing:0}}
-a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(.3)}
+
+/* セクション2：カードのリング */
+.ringwrap{position:relative;height:300vh;margin-top:-200vh;z-index:2;pointer-events:none}
+.ring{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:var(--linen-dim);clip-path:circle(0 at 50% 50%);pointer-events:auto}
+#ringCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.arcs text{font-weight:700;fill:var(--navy)}
+.pager{position:absolute;display:flex;flex-direction:column;gap:4px;transform:translateY(-50%)}
+.pager button{width:max(24px,calc(24*var(--r)*1px));height:max(24px,calc(24*var(--r)*1px));display:grid;place-items:center;border:0;background:none;cursor:pointer;padding:0}
+.pager i{display:block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--navy)}
+.pager button[aria-current] i{width:20px;height:20px;border-color:var(--blue);box-shadow:inset 0 0 0 3px var(--linen),inset 0 0 0 10px var(--blue)}
+.cta{position:absolute;display:flex;align-items:center;justify-content:center;border:1.6px solid var(--navy);border-radius:999px;font-weight:700;text-decoration:none;color:var(--navy);overflow:hidden;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:0;background:var(--navy);opacity:var(--fill,0);z-index:-1}
+.cta span{color:color-mix(in srgb,var(--navy),#fff calc(var(--fill,0)*100%))}
+.cta:hover{box-shadow:0 0 0 5px rgba(233,196,106,.45)}
+.card-name{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+.card-name b{display:block;font-weight:900}
+.card-name small{display:block;font-weight:700;color:var(--sub)}
+.note{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--sub)}
+
+/* 下のセクション（今のトップの内容） */
+.below{position:relative;z-index:3;background:var(--linen)}
+.below .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.below section{padding:56px 0}
+.below h2{font-size:26px;font-weight:900;line-height:1.45}
+.below p{line-height:1.9}
+.story-entry{background:#fff}
+.story-entry h2{font-size:28px}
+.story-entry p{margin-top:14px;color:var(--sub)}
+.btn3{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 28px;border-radius:999px;background:var(--navy);color:#fff;font-weight:900;text-decoration:none}
+@media (min-width:640px){.goods{grid-template-columns:1fr 1fr}.goods .good:last-child{grid-column:1/-1}}
+.news-list{list-style:none;margin:18px 0 0;border-top:2px solid var(--navy)}
+.news-list li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #C9D4E6;font-size:15px}
+.news-list time{font-weight:700;color:var(--sub)}
+.news-list p{margin:0}
+.news-pdf{display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);text-underline-offset:3px}
+@media (max-width:560px){.news-list li{grid-template-columns:1fr;gap:2px}}
+.goods{display:grid;gap:14px;margin-top:20px}
+@media (min-width:640px){.goods{grid-template-columns:1fr 1fr}}
+.good{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px;background:#fff;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(21,31,63,.08)}
+.good img{width:96px;height:auto;border-radius:6px}
+.good b{display:block;font-weight:900;font-size:17px;line-height:1.4}
+.good small{display:block;margin-top:4px;color:var(--sub);font-weight:700;font-size:13px}
+.good span{display:inline-block;margin-top:8px;font-weight:700;color:var(--blue);font-size:14px}
+.about-sec{background:#fff}
+.about-sec img{display:block;margin-top:12px;height:auto;max-width:100%}
+.join{background:var(--navy);color:#fff}
+.join .btn2{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--foil);color:var(--navy);font-weight:900;text-decoration:none}
+.foot{background:#0E1530;color:#C9D4E6;text-align:center;padding:36px 20px 70px;font-size:13px;line-height:2}
+.foot img{width:44px;height:44px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2EPR92X772"></script>
@@ -238,288 +140,490 @@ a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(
 </script>
 </head>
 <body>
+<canvas id="splash" aria-hidden="true"></canvas>
 
-<div class="nav-panel" id="nav-panel" role="dialog" aria-modal="true" aria-label="サイトメニュー">
-  <div class="nav-top">
-    <a class="nav-brand" href="./"><img src="images/logo.png" alt="">THE YOKOHAMA CARD</a>
-    <button class="nav-close" id="nav-close" type="button" aria-label="メニューを閉じる"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-  </div>
-  <ul class="nav-list">
-    <li><a href="./" aria-current="page"><span><small>TOP</small>トップ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="features.html"><span><small>FEATURES</small>カードの特徴</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="startdeck.html"><span><small>START DECK</small>スタートデッキ・購入方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="campaign.html"><span><small>CAMPAIGN</small>総計100名プレゼントキャンペーン</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a aria-disabled="true" class="nav-soon"><span><small>GAME</small>横浜三塔バトルゲーム<em class="soon">※準備中</em></span></a></li>
-    <li><a href="./#get"><span><small>HOW TO GET</small>カードの入手方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="pr.html"><span><small>FOR PARTNERS</small>PRカード参加募集</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="./#about"><span><small>ABOUT US</small>運営団体</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="./#contact"><span><small>CONTACT</small>お問い合わせ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+<header class="nav" id="nav">
+  <a class="logo" href="./"><img src="images/logo.png" alt=""><b>THE YOKOHAMA<br>CARD</b></a>
+  <ul class="links">
+    <li><a href="./" aria-current="page">ホーム</a></li>
+    <li><a href="story.html">想い</a></li>
+    <li><a href="features.html">特徴</a></li>
+    <li><a href="santo-game.html">三塔バトル</a></li>
+    <li><a href="pr.html">PRカード</a></li>
   </ul>
-  <div class="nav-sns"><a href="https://x.com/TheYokohamaMove" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"></path></svg>The Yokohama Movement</a><a href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="#ffffff" stroke="none"></circle></svg>Instagram</a></div>
-</div>
-
-<!-- ヘッダー（現行と同じ） -->
-<header class="site-hdr" style="background:#3C5FB5;padding:12px 20px">
-  <div style="max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px">
-    <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff">
-      <img src="images/logo.png" alt="" style="width:36px;height:36px;border-radius:50%">
-      <span style="font-weight:700;font-size:15px;letter-spacing:.06em;color:#fff">THE YOKOHAMA CARD</span>
-    </a>
-    <button class="nav-btn" id="nav-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-  </div>
+  <a class="shop" href="https://yokohamacard.base.shop/" target="_blank" rel="noopener">ショップ</a>
 </header>
+<canvas id="streamCanvas" aria-hidden="true"></canvas>
 
 <main>
-  <!-- ファーストビュー：写真の上にカード -->
-  <section id="top" class="hero">
-    <picture class="hero-bg">
-      <source media="(min-width:760px)" srcset="images/photo_minato_pc.webp">
-      <img src="images/photo_minato_sp.webp" alt="" fetchpriority="high" width="840" height="1400">
-    </picture>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="wrap hero-in">
-      <div class="hero-text">
-        <h1>集めるほど、<br>横浜が好きになる。</h1>
-        <p class="sub">横浜のヒト・モノ・コトを、<br>1枚のトレカに。<br>まだ知らない横浜を、<br>カードで見つけに行こう。</p>
-        <a class="btn btn-foil" href="startdeck.html">購入はこちら ›</a>
+  <section class="film" id="film" aria-label="THE YOKOHAMA CARD の紹介">
+    <div class="film-stage">
+      <canvas id="filmCanvas" aria-hidden="true"></canvas>
+      <div class="outline" id="outline" aria-hidden="true">YOKOHAMA</div>
+      <div class="head" id="head">
+        <h1><span>集めるほど、</span><span>横浜が</span><span>好きになる。</span></h1>
+        <p>横浜18区 · 三塔 · 全18種</p>
       </div>
-      <div class="hero-fan">
-        <img src="images/hero_fan.webp" alt="カードの見本：旭区・西区・青葉区" width="1200" height="671" fetchpriority="high">
-        <p>※掲載カードはイメージです</p>
-      </div>
+      <p class="scroll-hint" id="hint">SCROLL</p>
     </div>
   </section>
-  <div class="foil-edge" aria-hidden="true"></div>
 
-  <!-- お知らせ -->
-  <section class="news" id="news" aria-labelledby="news-h">
-    <div class="wrap">
-      <h2 id="news-h">お知らせ</h2>
-      <ul class="news-list">
+  <div class="ringwrap">
+    <section class="ring" id="ring" aria-labelledby="ring-h">
+      <h2 id="ring-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">カードを選ぶ</h2>
+      <canvas id="ringCanvas" aria-label="カードのリング。左右にドラッグすると切り替わります"></canvas>
+      <svg class="arcs" id="arcs" aria-hidden="true"></svg>
+      <div class="card-name" id="cardName" aria-live="polite"><b></b><small></small></div>
+      <nav class="pager" id="pager" aria-label="カードを選ぶ"></nav>
+      <a class="cta" id="cta" href="startdeck.html"><span>スタートデッキを見る ›</span></a>
+      <p class="note">※掲載カードはイメージです</p>
+    </section>
+  </div>
+
+  <div class="below">
+    <section class="story-entry" aria-labelledby="story-h">
+      <div class="wrap">
+        <h2 id="story-h">横浜を好きな人で、<br>あふれる街へ。</h2>
+        <p>横浜には18の区があります。住んでいる人でさえ知らない物語を、1枚ずつカードにして届けたい。私たちがこのカードを作る理由をまとめました。</p>
+        <a class="btn3" href="story.html">私たちの想い ›</a>
+      </div>
+    </section>
+
+    <section id="news" aria-labelledby="news-h">
+      <div class="wrap">
+        <h2 id="news-h">お知らせ</h2>
+        <ul class="news-list">
         <li><time datetime="2026-12-22">2026.12.22</time><p>ご好評につき増産し、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」の販売を再開しました。<br><a class="news-pdf" href="https://yokohamacard.base.shop/items/169081527" target="_blank" rel="noopener">商品ページを見る ›</a></p></li>
         <li><time datetime="2026-12-12">2026.12.12</time><p>TV放送記念として、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」を限定30セットで発売しました。</p></li>
-        <li data-show-at="2026-12-10T20:00:00+09:00" hidden><time datetime="2026-12-10">2026.12.10</time><p>プレゼントキャンペーン第1弾の応募受付を、Instagram・Threadsで開始しました。<br><a class="news-pdf" href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener">Instagramで応募する ›</a><br><a class="news-pdf" href="https://www.threads.com/@the.yokohama.movement" target="_blank" rel="noopener">Threadsで応募する ›</a></p></li>
-        <li data-show-at="2026-12-10T00:00:00+09:00" hidden><time datetime="2026-12-10">2026.12.10</time><p>スタートデッキの販売を開始しました。<br><a class="news-pdf" href="startdeck.html">スタートデッキを見る ›</a></p></li>
+        <li><time datetime="2026-12-10">2026.12.10</time><p>プレゼントキャンペーン第1弾の応募受付を、Instagram・Threadsで開始しました。<br><a class="news-pdf" href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener">Instagramで応募する ›</a><br><a class="news-pdf" href="https://www.threads.com/@the.yokohama.movement" target="_blank" rel="noopener">Threadsで応募する ›</a></p></li>
+        <li><time datetime="2026-12-10">2026.12.10</time><p>スタートデッキの販売を開始しました。<br><a class="news-pdf" href="startdeck.html">スタートデッキを見る ›</a></p></li>
         <li><time datetime="2026-12-03">2026.12.03</time><p>プレスリリース「The Yokohama Card『横浜18区地図カード』発売のお知らせ」を発表しました。<br><a class="news-pdf" href="press/20261203_tyc_startdeck_release.pdf" target="_blank" rel="noopener">プレスリリースを見る（PDF） ›</a></p></li>
         <li><time datetime="2026-11-16">2026.11.16</time><p>第1弾「横浜18区地図カード」（全18種）を、12月にリリースする予定です。詳細は、決まり次第改めてお知らせします。</p></li>
         <li><time datetime="2026-11-10">2026.11.10</time><p>THE YOKOHAMA CARD の公式ホームページを公開しました。</p></li>
-      </ul>
-    </div>
-  </section>
+        </ul>
+      </div>
+    </section>
 
-
-
-  <!-- 第1弾 スタートデッキ紹介動画 -->
-  <section class="next1" id="deck1" aria-labelledby="deck1-h">
-    <div class="wrap">
-      <span class="tag">第1弾</span>
-      <h2 id="deck1-h">横浜18区地図カード</h2>
-      <p class="when">スタートデッキ（18枚入り・990円）12月10日発売</p>
-    </div>
-    <div class="deck-video">
-      <video src="images/startdeck_movie.mp4" poster="images/startdeck_movie_poster.webp" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="横浜18区地図カード スタートデッキの紹介動画（10秒）"></video>
-      <a class="btn btn-ig" href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="#ffffff" stroke="none"></circle></svg>Instagramで最新情報を見る ›</a>
-      <a class="btn btn-foil btn-base" data-open-text="The Yokohama Card online shopで購入する ›" data-open-html='<span style="white-space:nowrap">The Yokohama Card online shopで</span><span style="white-space:nowrap">購入する ›</span>' href="https://yokohamacard.base.shop/?utm_source=official_site&amp;utm_medium=referral&amp;utm_campaign=top" data-base="https://yokohamacard.base.shop/?utm_source=official_site&amp;utm_medium=referral&amp;utm_campaign=top" target="_blank" rel="noopener" style="margin-top:10px"><span style="white-space:nowrap">The Yokohama Card online shopで</span><span style="white-space:nowrap">購入する（12月10日から） ›</span></a>
-      <a class="btn btn-ink" href="startdeck.html" style="margin-top:10px">スタートデッキの詳細・購入方法 ›</a>
-    </div>
-  </section>
-
-  <!-- プレゼントキャンペーン -->
-  <section class="camp-bn-wrap" aria-label="プレゼントキャンペーン">
-    <div class="wrap">
-      <a class="camp-bn" href="campaign.html">
-        <span class="camp-burst" aria-hidden="true"><small>総計</small><b>100</b><span>名さま</span></span>
-        <span class="camp-tx"><small>横浜18区地図カード 発売記念</small><strong>プレゼント<br>キャンペーン</strong><em>12/10スタート・全4弾 ›</em></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 問い：好きの範囲を広げる -->
-  <section class="band" aria-label="私たちが向き合うこと">
-    <img src="images/photo_osanbashi.webp" alt="" width="1600" height="847" loading="lazy">
-    <div class="wrap">
-      <h2 class="gap-lines" style="font-size:inherit">
-        <span class="l1">横浜には、この街を愛する人がたくさんいる。でも、横浜には</span>
-        <span class="big">18<small>の区がある。</small></span>
-        <span class="mid">その「好き」は、まだ</span>
-        <span class="big2">港の景色や<br>自分の街の中に<br>とどまっている。</span>
-      </h2>
-    </div>
-  </section>
-  <section class="gap-text">
-    <div class="wrap">
-      <p class="gap-body">横浜には、この街を心から愛する人がたくさんいます。ただ、その「好き」は、港の風景や自分の暮らす街の中にとどまりがちです。18区には、住んでいる人でさえ知らない物語が、まだたくさん眠っています。<br><strong>自分の区の外にも「好き」を広げ、区を越えて「それ、知ってる！」と語り合える横浜をつくりたい。</strong>私たちは、そこから始めます。</p>
-    </div>
-  </section>
-
-  <!-- 私たちの考え：写真に見出し -->
-  <section class="idea" aria-labelledby="idea-h">
-    <div class="photo-head">
-      <img src="images/photo_park.webp" alt="緑の芝生が広がる公園" width="1400" height="1050" loading="lazy" style="object-position:50% 6%">
+    <section id="get" aria-labelledby="goods-h">
       <div class="wrap">
-        <h2 id="idea-h">新しいものを<br>作らなくても、<br>魅力はもう、<br>この街に眠っている。</h2>
+        <h2 id="goods-h">カードを手に入れる</h2>
+        <div class="goods">
+          <a class="good" href="startdeck.html"><img src="top/cards/ward_04.webp" alt="" loading="lazy"><div><b>スタートデッキ<br>（横浜18区地図カード）</b><small>18枚入り｜990円（税込）</small><span>詳細・購入方法 ›</span></div></a>
+          <a class="good" href="https://yokohamacard.base.shop/items/169081527" target="_blank" rel="noopener"><img src="top/cards/sr_k.webp" alt="" loading="lazy"><div><b>横浜三塔カード<br>SR仕様 3枚セット</b><small>キング・クイーン・ジャック｜594円（税込）</small><span>ショップで見る ›</span></div></a>
+          <a class="good" href="campaign.html"><img src="top/cards/ward_03.webp" alt="" loading="lazy"><div><b>総計100名さま<br>プレゼントキャンペーン</b><small>横浜18区地図カード 発売記念・全4弾</small><span>キャンペーンを見る ›</span></div></a>
+        </div>
+        <p style="margin-top:10px;font-size:12px;color:var(--sub)">※掲載カードはイメージです</p>
       </div>
-    </div>
-    <div class="idea-text wrap">
-      <p class="lead" style="margin-top:0">港の歴史、街並み、夜景、商店、そこで働く人たち。横浜には、まだ知られていない物語がたくさんあります。私たちは、それを1枚ずつカードにして、街の人の手に届けます。</p>
-    </div>
-  </section>
+    </section>
 
-  <!-- カード帳 -->
-  <section class="sec album" id="cards">
-    <div class="wrap">
-      <h2>集めるうちに、<br>自分の街に詳しくなる。</h2>
-      <p class="lead">横浜の場所・人・出来事を描くトレーディングカードです。カードを手にした人が、その場所に実際に行ってみたくなる。そんなきっかけを作ります。</p>
-    </div>
-    <div class="rail" tabindex="0" role="region" aria-label="カード一覧（横にスクロールできます）">
-      <img loading="lazy" src="images/hist_01.webp" alt="鉄道創業の地" width="600" height="834">
-      <img loading="lazy" src="images/card_04.webp" alt="横浜市開港記念会館（The Jack）" width="600" height="834">
-      <img src="images/hist_03.webp" alt="日本で最初のガス灯" width="600" height="834">
-      <img loading="lazy" src="images/card_01.webp" alt="万国橋からのみなとみらい" width="600" height="834">
-      <img loading="lazy" src="images/hist_04.webp" alt="近代のパン発祥の地" width="600" height="834">
-      <img loading="lazy" src="images/card_03.webp" alt="横浜税関（The Queen）" width="600" height="834">
-      <img loading="lazy" src="images/hist_02.webp" alt="日刊新聞発祥の地" width="600" height="834">
-      <img loading="lazy" src="images/card_05.webp" alt="神奈川県庁本庁舎（The King）" width="600" height="834">
-      <img loading="lazy" src="images/card_02.webp" alt="横浜赤レンガ倉庫" width="600" height="834">
-      <img loading="lazy" src="images/card_06.webp" alt="横浜市庁舎" width="600" height="834">
-    </div>
-    <p class="rail-hint">横にスクロールしてカードを見る</p>
-    <p class="rail-note">※掲載カードはイメージです</p>
-  </section>
-
-  <!-- 3つの仕掛け -->
-  <section class="sec">
-    <div class="wrap wide">
-      <h2>1枚のカードに、<br>3つの仕掛け。</h2>
-      <ul class="traits">
-        <li>
-          <div class="visual"><span class="ruby-demo"><ruby>横浜<rt>よこはま</rt></ruby></span></div>
-          <h3><ruby>漢字<rt>かんじ</rt></ruby>にはすべてふりがな</h3>
-          <p>小学生でも読めるように。説明文は、その場所の歴史や見どころを3行にぎゅっとまとめています。</p>
-        </li>
-        <li>
-          <img class="fan3" src="images/fan_santo.webp" alt="横浜三塔のカード：キング・ジャック・クイーン" width="1200" height="711" loading="lazy">
-          <h3>横浜三塔で、遊べるカードに</h3>
-          <p>キング・クイーン・ジャックの「横浜三塔」をモチーフにしたマークと数字が、右下に入っています。友達と遊べるルールを準備中です。</p>
-          <a class="tlink" aria-disabled="true" style="text-decoration:none;cursor:default">横浜三塔バトルゲームの遊び方を見る ※準備中</a>
-        </li>
-        <li>
-          <div class="visual"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><g fill="none" stroke="#151F3F" stroke-width="6"><rect x="6" y="6" width="26" height="26" rx="3"/><rect x="52" y="6" width="26" height="26" rx="3"/><rect x="6" y="52" width="26" height="26" rx="3"/></g><g fill="#3C5FB5"><rect x="15" y="15" width="8" height="8"/><rect x="61" y="15" width="8" height="8"/><rect x="15" y="61" width="8" height="8"/><rect x="52" y="52" width="10" height="10"/><rect x="68" y="52" width="10" height="10"/><rect x="52" y="68" width="10" height="10"/><rect x="68" y="68" width="10" height="10"/></g></svg></div>
-          <h3>QRコードから、その場所へ</h3>
-          <p>カードのQRコードを読み込むと、お店や施設の公式ページ、関連する情報サイト、地図などへ。気になった場所に、もっと興味がわく仕掛けです。</p>
-        </li>
-      </ul>
-      <a class="btn btn-ink more" href="features.html">カードの特徴を詳しく見る ›</a>
-    </div>
-  </section>
-
-  <!-- 子どもたちへ -->
-  <section class="sec kids">
-    <div class="wrap">
-      <h2 class="ruby-h"><ruby>子<rt>こ</rt></ruby>どもたちへ。<br>「<ruby>横浜<rt>よこはま</rt></ruby>って<ruby>面白<rt>おもしろ</rt></ruby>い」を、<br><ruby>一番<rt>いちばん</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>に。</h2>
-      <img class="kids-ph" src="images/photo_kids.webp" alt="カードを見せ合って笑顔になる子どもたち" width="578" height="440" loading="lazy">
-      <p><ruby>横浜<rt>よこはま</rt></ruby>の<ruby>小学生<rt>しょうがくせい</rt></ruby>は、3<ruby>年生<rt>ねんせい</rt></ruby>から「<ruby>自分<rt>じぶん</rt></ruby>のまち」を<ruby>学<rt>まな</rt></ruby>び<ruby>始<rt>はじ</rt></ruby>め、<ruby>区<rt>く</rt></ruby>へ、<ruby>市<rt>し</rt></ruby>へと<ruby>世界<rt>せかい</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げていきます。カードを<ruby>集<rt>あつ</rt></ruby>めることが、その<ruby>学<rt>まな</rt></ruby>びをもっと<ruby>楽<rt>たの</rt></ruby>しくするきっかけになれたら。</p>
-      <p><ruby>手<rt>て</rt></ruby>に<ruby>入<rt>い</rt></ruby>れたカードの<ruby>場所<rt>ばしょ</rt></ruby>へ、ぜひ<ruby>親子<rt>おやこ</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>いてみてください。</p>
-    </div>
-  </section>
-
-  <!-- めざす横浜：写真に見出し -->
-  <section class="vision">
-    <div class="vision-photo">
-      <img src="images/photo_fuji.webp" alt="" width="1600" height="762" loading="lazy">
+    <section class="about-sec" id="about" aria-labelledby="about-h">
       <div class="wrap">
-        <h2>横浜を好きな人で<br>あふれる、<br>10年後、20年後へ。</h2>
-        <p class="lead">横浜を心から楽しむ人が増えれば、その熱量に惹かれて「横浜に関わりたい」「住みたい」と思う人が集まってくる。私たちは、そんな活気あふれる横浜を目指します。</p>
+        <h2 id="about-h">一般社団法人<br>The Yokohama Movement</h2>
+        <p style="margin-top:12px">横浜の再発見と再活性化をテーマに、2026年10月に活動を始めた団体です。非営利の活動として、横浜の街と人を元気にする取り組みを続けています。</p>
+        <img src="images/address.png" alt="所在地" width="313" height="26" loading="lazy">
+        <img src="images/address_mail.png" alt="お問い合わせ用メールアドレス" width="217" height="26" loading="lazy">
       </div>
-    </div>
-    <div class="vision-text wrap">
-      <div class="series">
-        <h3>シリーズは、続いていきます。</h3>
-        <p>街の魅力は、一度では伝えきれません。年に3〜4つのテーマで、横浜を描き続けていきます。</p>
+    </section>
+
+    <section class="join" id="contact" aria-labelledby="join-h">
+      <div class="wrap">
+        <h2 id="join-h">一緒に、<br>横浜を描きませんか。</h2>
+        <p style="margin-top:12px;color:#DCE6F7">カードの配布やシリーズ作りへのご協力、取材のご依頼など、お気軽にご連絡ください。</p>
+        <a class="btn2" href="pr.html">PRカードを作りたい方へ ›</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 入手方法 -->
-  <section class="sec get" id="get">
-    <div class="wrap">
-      <h2>配布情報は、準備中です。</h2>
-      <p class="lead">配布イベントや、カードがもらえる場所は、決まり次第このページとX・Instagramでお知らせします。</p>
-      <div class="next"><small>次回の配布</small><b>[日程・場所は決まり次第掲載]</b></div>
-      <a class="btn btn-ink" href="https://x.com/TheYokohamaMove" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"></path></svg>
-        The Yokohama Movement をフォロー ›
-      </a>
-      <a class="btn btn-ig" href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="#ffffff" stroke="none"></circle></svg>
-        Instagramをフォロー ›
-      </a>
-    </div>
-  </section>
-
-  <!-- 運営団体 -->
-  <section class="sec about" id="about">
-    <div class="wrap">
-      <h2>一般社団法人<br>The Yokohama Movement</h2>
-      <p>横浜の再発見と再活性化をテーマに、2026年10月に活動を始めた団体です。非営利の活動として、横浜の街と人を元気にする取り組みを続けています。</p>
-      <img class="addr" src="images/address.png" alt="所在地" width="313" height="26" loading="lazy">
-      <img class="addr addr-mail" src="images/address_mail.png" alt="お問い合わせ用メールアドレス" width="217" height="26" loading="lazy">
-    </div>
-  </section>
-
-  <!-- お問い合わせ -->
-  <section class="sec contact" id="contact">
-    <div class="wrap">
-      <h2>一緒に、<br>横浜を描きませんか。</h2>
-      <p>カードの配布やシリーズ作りへのご協力、取材のご依頼など、お気軽にご連絡ください。</p>
-      <a class="btn btn-foil" href="pr.html">PRカードを作りたい方へ（参加募集） ›</a>
-    </div>
-  </section>
+    <footer class="foot">
+      <img src="images/logo.png" alt="">
+      <p>THE YOKOHAMA CARD（ザ・ヨコハマ・カード／略称：TYC）</p>
+      <p><a href="privacy.html">プライバシーポリシー</a></p>
+      <p>© 2026 一般社団法人The Yokohama Movement</p>
+    </footer>
+  </div>
 </main>
 
-<footer>
-  <img src="images/logo.png" alt="">
-  <p>THE YOKOHAMA CARD（ザ・ヨコハマ・カード／略称：TYC）</p>
-  <p><a href="privacy.html" style="color:#BFD0F0">プライバシーポリシー</a></p>
-  <p>© 2026 一般社団法人The Yokohama Movement</p>
-</footer>
+<script type="importmap">{"imports":{"three":"./top/vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
 
-<script src="menu.js"></script>
-<script>
-(function(){
-  // ファーストビュー：カードを裏返す
-  var flip=document.getElementById('flip');
-  if(flip){flip.addEventListener('click',function(){
-    flip.setAttribute('aria-pressed',flip.getAttribute('aria-pressed')==='true'?'false':'true');
-  });}
-})();
-</script>
-<script>
-/* BASEのリンク（The Yokohama Card online shopのトップ）。12/5から有効。購入開始は2026年12月10日 0:00（日本時間） */
-(function(){
-  var OPEN=Date.parse('2026-12-10T00:00:00+09:00');
-  function on(){
-    document.querySelectorAll('a[data-base]').forEach(function(a){
-      a.href=a.getAttribute('data-base'); a.removeAttribute('aria-disabled'); a.classList.remove('is-locked'); if(Date.now()>=OPEN){ if(a.dataset.openHtml) a.innerHTML=a.dataset.openHtml; else if(a.dataset.openText) a.textContent=a.dataset.openText; }
+/* ---------- 共通 ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const smooth=x=>x*x*(3-2*x);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eout=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const knots=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++){if(t<=K[i][0]){const k=(t-K[i-1][0])/(K[i][0]-K[i-1][0]);return lerp(K[i-1][1],K[i][1],k);}}return K[K.length-1][1];};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=()=>matchMedia('(max-width:819px),(orientation:portrait) and (max-width:1024px)').matches;
+const DPR=Math.min(2,devicePixelRatio||1);
+const loader=new THREE.TextureLoader();
+const tex=url=>{const t=loader.load(url);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
+
+const CARDS=[
+  {img:'top/cards/ward_04.webp',name:'中区',sub:'横浜18区地図カード',notes:'横浜18区 / 地図カード'},
+  {img:'top/cards/sr_k.webp',name:'キングの塔',sub:'神奈川県庁本庁舎',notes:'横浜三塔 / キング'},
+  {img:'top/cards/ward_03.webp',name:'西区',sub:'横浜18区地図カード',notes:'横浜18区 / 地図カード'},
+  {img:'top/cards/sr_q.webp',name:'クイーンの塔',sub:'横浜税関',notes:'横浜三塔 / クイーン'},
+  {img:'top/cards/ward_08.webp',name:'金沢区',sub:'横浜18区地図カード',notes:'横浜18区 / 地図カード'},
+  {img:'top/cards/sr_j.webp',name:'ジャックの塔',sub:'横浜市開港記念会館',notes:'横浜三塔 / ジャック'},
+];
+const WARDS=[...Array(18)].map((_,i)=>'top/cards/ward_'+String(i+1).padStart(2,'0')+'.webp');
+const YOKO=[[-0.2422,-0.8817],[-0.2178,-0.88],[-0.1937,-0.8757],[-0.1699,-0.8702],[-0.1469,-0.8617],[-0.1251,-0.8509],[-0.1047,-0.8375],[-0.0865,-0.821],[-0.0725,-0.8009],[-0.0578,-0.7813],[-0.042,-0.7627],[-0.0236,-0.7466],[-0.0012,-0.7372],[0.0229,-0.7328],[0.0473,-0.73],[0.0717,-0.7286],[0.096,-0.7256],[0.12,-0.7209],[0.1435,-0.714],[0.1661,-0.7048],[0.1879,-0.6937],[0.211,-0.6857],[0.2352,-0.6825],[0.2593,-0.6858],[0.2837,-0.687],[0.3079,-0.6833],[0.3311,-0.6758],[0.3548,-0.6695],[0.379,-0.6689],[0.4029,-0.6658],[0.4244,-0.6542],[0.4388,-0.6352],[0.4417,-0.6111],[0.438,-0.587],[0.4361,-0.5626],[0.4427,-0.5394],[0.4593,-0.5219],[0.4802,-0.5092],[0.5039,-0.5085],[0.5235,-0.5228],[0.5428,-0.5376],[0.5666,-0.5422],[0.5881,-0.5331],[0.5942,-0.5101],[0.5967,-0.4858],[0.6027,-0.4621],[0.6103,-0.4388],[0.6187,-0.4158],[0.6278,-0.3931],[0.6376,-0.3706],[0.6482,-0.3485],[0.6607,-0.3275],[0.6782,-0.3109],[0.6954,-0.2937],[0.7087,-0.2732],[0.7199,-0.2514],[0.7231,-0.2279],[0.7136,-0.2059],[0.6968,-0.1885],[0.6772,-0.1741],[0.6557,-0.1623],[0.6346,-0.1498],[0.614,-0.1367],[0.5943,-0.122],[0.5763,-0.1055],[0.5614,-0.0861],[0.5442,-0.0688],[0.5223,-0.0586],[0.5013,-0.0683],[0.4903,-0.09],[0.4736,-0.1071],[0.4502,-0.1134],[0.4259,-0.113],[0.4016,-0.1098],[0.3781,-0.1033],[0.3613,-0.0866],[0.3538,-0.0634],[0.3495,-0.0393],[0.3493,-0.0149],[0.3607,0.0062],[0.3816,0.0186],[0.3972,0.0373],[0.4131,0.0551],[0.4365,0.0618],[0.4609,0.0631],[0.4854,0.0618],[0.5098,0.064],[0.5324,0.0729],[0.5482,0.0909],[0.565,0.1084],[0.588,0.1153],[0.6118,0.1202],[0.6222,0.1407],[0.619,0.1649],[0.6131,0.1887],[0.6044,0.2115],[0.5897,0.2307],[0.5809,0.2527],[0.5817,0.2768],[0.5733,0.2997],[0.5603,0.3204],[0.5452,0.3397],[0.5271,0.3558],[0.5048,0.3648],[0.4808,0.363],[0.4591,0.3521],[0.4372,0.3412],[0.4138,0.3343],[0.3908,0.34],[0.3794,0.3606],[0.3704,0.3824],[0.3496,0.3949],[0.3345,0.4128],[0.3364,0.4367],[0.3471,0.4585],[0.3659,0.4737],[0.3892,0.4806],[0.4099,0.4924],[0.417,0.515],[0.4148,0.5394],[0.43,0.5517],[0.445,0.5649],[0.4439,0.5893],[0.4393,0.6133],[0.4287,0.6353],[0.417,0.6553],[0.4231,0.6788],[0.4332,0.701],[0.4396,0.7246],[0.4418,0.749],[0.4382,0.7728],[0.4238,0.7922],[0.4019,0.8028],[0.3786,0.81],[0.3575,0.8224],[0.3391,0.8386],[0.3233,0.8573],[0.3091,0.8772],[0.2961,0.8979],[0.2815,0.9175],[0.2652,0.9358],[0.2461,0.951],[0.2233,0.9592],[0.2009,0.969],[0.1818,0.9833],[0.1577,0.981],[0.1348,0.9726],[0.1164,0.9566],[0.1022,0.9367],[0.091,0.9149],[0.0825,0.892],[0.0716,0.8701],[0.0572,0.8505],[0.0378,0.836],[0.0142,0.8305],[-0.0076,0.8197],[-0.0227,0.8009],[-0.0328,0.7788],[-0.052,0.7645],[-0.0759,0.7601],[-0.0986,0.7511],[-0.1186,0.7371],[-0.136,0.7199],[-0.1546,0.7042],[-0.177,0.695],[-0.2013,0.6955],[-0.225,0.7014],[-0.2492,0.7006],[-0.2711,0.6903],[-0.2899,0.6747],[-0.3106,0.6617],[-0.3326,0.651],[-0.3554,0.6421],[-0.3795,0.6383],[-0.4028,0.6447],[-0.421,0.6606],[-0.44,0.6758],[-0.4634,0.6815],[-0.4832,0.6696],[-0.4836,0.6455],[-0.4776,0.6218],[-0.4703,0.5985],[-0.468,0.5741],[-0.4723,0.55],[-0.4819,0.5276],[-0.4954,0.5073],[-0.51,0.4876],[-0.5235,0.4672],[-0.5355,0.4459],[-0.5449,0.4233],[-0.55,0.3994],[-0.5513,0.375],[-0.55,0.3505],[-0.5468,0.3263],[-0.5449,0.3019],[-0.5464,0.2775],[-0.5574,0.2561],[-0.5646,0.2328],[-0.566,0.2084],[-0.5646,0.1839],[-0.5603,0.1599],[-0.5534,0.1364],[-0.5442,0.1137],[-0.5389,0.0899],[-0.5396,0.0654],[-0.5453,0.0416],[-0.5546,0.0189],[-0.5613,-0.0046],[-0.5662,-0.0286],[-0.5701,-0.0527],[-0.5724,-0.0771],[-0.5742,-0.1015],[-0.5751,-0.126],[-0.5763,-0.1505],[-0.5784,-0.1749],[-0.5818,-0.1991],[-0.5877,-0.2228],[-0.6001,-0.2435],[-0.6046,-0.2668],[-0.5879,-0.2835],[-0.5641,-0.2885],[-0.5418,-0.2961],[-0.5373,-0.3189],[-0.538,-0.3432],[-0.5307,-0.3665],[-0.5199,-0.3884],[-0.5085,-0.41],[-0.5021,-0.4335],[-0.5006,-0.4579],[-0.5033,-0.4823],[-0.5098,-0.5059],[-0.5155,-0.5297],[-0.5197,-0.5538],[-0.522,-0.5781],[-0.5213,-0.6026],[-0.5199,-0.627],[-0.5232,-0.6512],[-0.5389,-0.669],[-0.5623,-0.6754],[-0.5792,-0.6915],[-0.5824,-0.7156],[-0.5717,-0.737],[-0.5496,-0.7467],[-0.5254,-0.7476],[-0.5035,-0.7372],[-0.4859,-0.7203],[-0.4635,-0.7137],[-0.4412,-0.7227],[-0.4224,-0.7382],[-0.4041,-0.7544],[-0.3829,-0.7663],[-0.3628,-0.7578],[-0.3445,-0.7419],[-0.3216,-0.7438],[-0.3053,-0.7619],[-0.2918,-0.7823],[-0.2806,-0.8041],[-0.2726,-0.8272],[-0.2699,-0.8514],[-0.2646,-0.8736]];
+const BACK=tex('images/card_back.webp');
+const FRONTS=CARDS.map(c=>tex(c.img));
+const WARD_TEX=WARDS.map(tex);
+
+/* カード1枚（表・裏・薄い厚み） */
+const CW=1, CH=1.39, CT=.012;
+function makeCard(front){
+  const g=new THREE.BoxGeometry(CW,CH,CT);
+  // 印刷の色をそのまま見せるため、光や色調補正の影響を受けない素材にする
+  const side=new THREE.MeshBasicMaterial({color:0xd6e0ef,toneMapped:false});
+  const f=new THREE.MeshBasicMaterial({map:front,transparent:true,toneMapped:false});
+  const b=new THREE.MeshBasicMaterial({map:BACK,transparent:true,toneMapped:false});
+  const m=new THREE.Mesh(g,[side,side,side,side,f,b]);
+  return m;
+}
+function lights(scene,amb=.95){
+  scene.add(new THREE.HemisphereLight(0xffffff,0x9fb0d0,amb));
+  const k=new THREE.DirectionalLight(0xfff3e4,1.4); k.position.set(-3,6,7); scene.add(k);
+}
+
+/* ---------- スプラッシュ（2.05秒） ---------- */
+const nav=document.getElementById('nav');
+const splash=document.getElementById('splash');
+let entranceStarted=false;
+function startEntrance(){
+  if(entranceStarted)return; entranceStarted=true;
+  document.documentElement.classList.add('in');
+  if(!reduce){
+    [...nav.children].forEach((el,i)=>el.animate([{opacity:0,transform:(el.classList.contains('logo')&&!small()?'translateX(-50%) ':'')+(el.classList.contains('links')?'translateX(-50%) ':'')+'translateY(-10px)'},{opacity:1}],{duration:1000,delay:i*80,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+    [...document.querySelectorAll('.head h1 span, .head p')].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:1000,delay:220+i*120,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+  }
+  film.startIntro();
+}
+function runSplash(){
+  if(reduce||scrollY>20||location.hash){splash.remove();startEntrance();return;}
+  document.documentElement.classList.add('lock');
+  const ctx=splash.getContext('2d');
+  const logo=new Image(); logo.src='images/logo.png';
+  let t0=null, s=7; const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const tail=[...Array(12)].map(()=>({u:rnd()*1.4,v:.3+rnd()*.7,s:.05+rnd()*.08,j:rnd()-.5}));
+  const ringDrops=[...Array(34)].map(()=>({a:rnd()*Math.PI*2,v:.25+rnd()*.6,s:.06+rnd()*.12,d:rnd()*.25}));
+  const KN=[[1.16,.157],[1.24,.383],[1.32,.436],[1.40,.523],[1.48,.575],[1.56,.784],[1.64,.871],[1.80,1.08],[2.05,1.40]];
+  const BANDS=[[1,0,'#8A6A22'],[.86,-.03,'#C9A13E'],[.5,-.1,'#E9C46A'],[.14,-.24,'rgba(255,248,226,.92)']];
+  function band(pts,ws,closed){ // pts:[x,y], ws: width
+    const n=pts.length, nx=[],ny=[];
+    for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;nx.push(-dy/l);ny.push(dx/l);}
+    const mw=Math.max(...ws);
+    BANDS.forEach(([sc,sh,col],bi)=>{
+      ctx.beginPath();
+      for(let i=0;i<n;i++){const o=ws[i]/2*sc+sh*ws[i];const x=pts[i][0]+nx[i]*o,y=pts[i][1]+ny[i]*o;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+      if(closed)ctx.closePath();
+      for(let i=n-1;i>=0;i--){const o=-ws[i]/2*sc+sh*ws[i];const x=pts[i][0]+nx[i]*o,y=pts[i][1]+ny[i]*o;(closed&&i===n-1)?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+      ctx.closePath();
+      ctx.fillStyle=col;
+      if(bi===0){ctx.shadowBlur=.35*mw;ctx.shadowColor='rgba(0,0,0,.35)';}
+      ctx.fill(closed?'evenodd':'nonzero'); ctx.shadowBlur=0;
     });
   }
-  on(); /* リンクは公開済み（ショップのトップへ）。文言は12/10 0:00に切り替える */
-  if(Date.now()<OPEN){var w=OPEN-Date.now(); if(w<864e5) setTimeout(on,w);}
-})();
-</script>
-<script>
-/* お知らせ：指定時刻（日本時間）になったら表示する */
-(function(){
-  function show(){
-    document.querySelectorAll('li[data-show-at]').forEach(function(li){
-      if(Date.now()>=Date.parse(li.getAttribute('data-show-at'))) li.hidden=false;
-    });
+  function blob(x,y,s,ang){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle='#C9A13E';ctx.beginPath();ctx.ellipse(0,0,1.35*s,s,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,248,226,.85)';ctx.beginPath();ctx.arc(-.3*s,-.32*s,.28*s,0,Math.PI*2);ctx.fill();ctx.restore();}
+  function frame(ts){
+    if(t0===null){t0=ts;splash.style.background='transparent';}
+    const t=(ts-t0)/1000;
+    const W=innerWidth,H=innerHeight; if(splash.width!==W*DPR){splash.width=W*DPR;splash.height=H*DPR;}
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2,diag=Math.hypot(W,H)/2,mn=Math.min(W,H);
+    const Rd=Math.min(Math.max(W*.06,mn*.09),mn*.11);
+    const R=t<1.16?1.5*Rd:Math.max(1.5*Rd,knots(t,KN)*diag);
+    const ringW=t<1.16?0:lerp(.5*Rd,diag*lerp(.12,.19,seg(t,1.24,1.9)),seg(t,1.16,1.24));
+    const S=R/(1.5*Rd);
+    // 暗い画面
+    const bgA=1-smooth(seg(t,1.3,1.7));
+    ctx.save();
+    ctx.fillStyle='#0E1530';ctx.fillRect(0,0,W,H);
+    const vg=ctx.createRadialGradient(cx,cy,.3*diag,cx,cy,diag);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle=`rgba(0,0,0,${1-bgA})`;ctx.fillRect(0,0,W,H);
+    ctx.restore();
+    // ロゴの雫
+    const dA=smooth(seg(t,0,.25))*(1-smooth(seg(t,1.18,1.32)));
+    if(dA>0){
+      ctx.save();ctx.globalAlpha=dA;if(t<.25)ctx.filter=`blur(${(1-t/.25)*10}px)`;
+      ctx.beginPath();ctx.arc(cx,cy,Rd,0,Math.PI*2);ctx.clip();
+      ctx.fillStyle='#1E3B82';ctx.fillRect(cx-Rd,cy-Rd,2*Rd,2*Rd);
+      if(logo.complete)ctx.drawImage(logo,cx-Rd*.86,cy-Rd*.86,Rd*1.72,Rd*1.72);
+      const g=ctx.createRadialGradient(cx-.3*Rd,cy-.35*Rd,.1*Rd,cx,cy,Rd);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.75,'rgba(60,95,181,.12)');g.addColorStop(1,'rgba(10,20,50,.55)');ctx.fillStyle=g;ctx.fillRect(cx-Rd,cy-Rd,2*Rd,2*Rd);
+      ctx.restore();
+      ctx.save();ctx.globalAlpha=.8*dA;ctx.strokeStyle='rgba(255,240,200,.75)';ctx.lineWidth=Math.max(1,.04*Rd);ctx.beginPath();ctx.arc(cx,cy,Rd*.98,.95*Math.PI,1.6*Math.PI);ctx.stroke();ctx.restore();
+    }
+    // 横浜市の輪郭を、金の箔でなぞる
+    const base=3.1*Rd;                       // 輪郭の大きさ（ロゴを囲む）
+    const sc=t<1.18?base:Math.max(base,knots(t,KN)*diag*1.18);
+    const NP=YOKO.length;
+    const wob=t<1.18?0:1;
+    const P=i=>{const q=YOKO[(i%NP+NP)%NP];const w=1+wob*(.03*Math.sin(i*.21+5*t));return[cx+q[0]*sc*w,cy+q[1]*sc*w];};
+    const prog=t<.35?0:Math.pow(seg(t,.35,1.15),.9);      // なぞった割合
+    const bw=Math.max(2,Rd*.13)*(t<1.18?1:lerp(1,diag*.11/(Rd*.13),seg(t,1.18,1.9)));
+    // 輪郭の内側を切り抜いて、ページを見せる（なぞり終えてから）
+    if(t>=1.18){
+      ctx.save();ctx.globalCompositeOperation='destination-out';ctx.beginPath();
+      for(let i=0;i<NP;i++){const p=P(i);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}
+      ctx.closePath();ctx.fillStyle='#000';ctx.fill();ctx.restore();
+    }
+    const lA=t<1.18?1:1-smooth(seg(t,1.75,2.05));
+    if(prog>0&&lA>0){
+      const n=Math.max(2,Math.round(prog*NP)), closed=prog>=.999;
+      const pts=[],ws=[];
+      for(let i=0;i<=(closed?NP:n);i++){pts.push(P(i));
+        const head=closed?1:.55+.45*smooth(clamp((n-i)/10));
+        ws.push(bw*head*(1+(t>=1.18?.25*Math.sin(i*.13+2*t):0)));}
+      ctx.save();ctx.globalAlpha=lA;band(pts,ws,closed&&t>=1.18);
+      if(!closed){const hp=pts[pts.length-1];blob(hp[0],hp[1],bw*.75,0);
+        // 先端からこぼれる金の粒
+        for(let k=1;k<=5;k++){const j=Math.max(0,n-k*3),p=P(j),r=s=>((Math.sin(j*12.9898+k*78.233)*43758.5453)%1+1)%1;
+          blob(p[0]+(r()-.5)*Rd*.5,p[1]+(r()-.5)*Rd*.5+k*Rd*.05,bw*.28*(1-k/6),0);}}
+      ctx.restore();
+    }
+    // 輪郭が開くときに飛ぶ粒
+    if(t>=1.2){ctx.save();ringDrops.forEach(d=>{const k=clamp((t-1.2-.5*d.d)/.7);if(k<=0||k>=1)return;const p=P(Math.floor(d.a/(Math.PI*2)*NP));const dx=p[0]-cx,dy=p[1]-cy,l=Math.hypot(dx,dy)||1;
+      const r=diag*d.v*k*.5;blob(p[0]+dx/l*r,p[1]+dy/l*r,Rd*d.s*(1-.5*k),Math.atan2(dy,dx));});ctx.restore();}
+    if(t>1.18)startEntrance();
+    if(t<2.05)requestAnimationFrame(frame);else{splash.remove();document.documentElement.classList.remove('lock');}
   }
-  show();
-  document.querySelectorAll('li[data-show-at][hidden]').forEach(function(li){
-    var w=Date.parse(li.getAttribute('data-show-at'))-Date.now(); if(w>0&&w<864e5) setTimeout(show,w+500);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- セクション1：スクロールで進む3Dシーン ---------- */
+const film=(()=>{
+  const cv=document.getElementById('filmCanvas');
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+  r.setPixelRatio(DPR); r.outputColorSpace=THREE.SRGBColorSpace; r.setClearColor(0xEEF3FA,1);
+  const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0xEEF3FA,9,26); lights(scene,1.05);
+  const cam=new THREE.PerspectiveCamera(34,1,.1,100);
+  // 主役の1枚（キング）
+  const hero=makeCard(FRONTS[1]); scene.add(hero); /* キングの塔 */
+  // 王冠のように立ち上がる6枚
+  const crown=CARDS.map((c,i)=>{const m=makeCard(FRONTS[i]);m.scale.setScalar(.5);scene.add(m);return m;});
+  // 渦：18枚の円盤
+  const vortex=new THREE.Group(); scene.add(vortex);
+  const vcards=[...Array(18)].map((_,i)=>{const m=makeCard(WARD_TEX[i]);m.scale.setScalar(.62);vortex.add(m);return m;});
+  // 放射状のタグ
+  const TAGS=[['横浜18区',17.7,1.1,2.2,1.9],['K・Q・J の三塔',4,2.3,3.6,1.7],['QRで、街の続きへ',-170.4,1.9,3.4,1.8],['1デッキ18枚',-27,1.7,3.4,1.7]];
+  const tagGroup=new THREE.Group(); scene.add(tagGroup);
+  const tags=TAGS.map(([txt,a,rf,rn,w])=>{
+    const len=rn-rf, W=1024, H=Math.max(24,Math.round(W*.16*w/1.8)); const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+    const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,'rgba(21,31,63,0)');gr.addColorStop(.03,'rgba(21,31,63,.95)');gr.addColorStop(.97,'rgba(30,59,130,.95)');gr.addColorStop(1,'rgba(30,59,130,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.fillStyle='rgba(233,196,106,.5)';g.fillRect(0,0,W,Math.max(2,H*.05));
+    const paint=()=>{g.clearRect(0,0,W,H);g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='rgba(233,196,106,.5)';g.fillRect(0,0,W,Math.max(2,H*.05));
+      if(txt){g.fillStyle='#F4E7C3';g.font=`900 ${Math.round(H*.6)}px "Noto Sans JP",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H*.55,W*.88);}};
+    paint();
+    const t=new THREE.CanvasTexture(c);
+    document.fonts&&document.fonts.load('900 40px "Noto Sans JP"').then(()=>{paint();t.needsUpdate=true;});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false,toneMapped:false}));
+    m.userData={a,rf,rn,w:w*.11,tex:t}; tagGroup.add(m); return m;
   });
+  let introT=reduce?1:0, introRun=false, introStart=0, last=-1;
+  const head=document.getElementById('head'),outline=document.getElementById('outline'),hint=document.getElementById('hint'),stream=document.getElementById('streamCanvas');
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h*.9?50:34;cam.updateProjectionMatrix();stream.style.height=(nav.offsetHeight+6)+'px';}
+  function draw(t,dv){
+    // t：リール時間（3.94〜7.3）、イントロは introT
+    const portrait=cv.clientWidth<cv.clientHeight*.9;
+    const fx=portrait?lerp(.0,0,1):0;
+    const ft=knots(t,[[3.94,.84],[4.50,1.10],[5.30,2.10],[5.60,2.55],[5.80,2.95],[6.05,3.25],[6.94,5.16],[8.3,6]]);
+    // カメラ：押し込み → 低い視点
+    const push=smooth(seg(ft,1.1,2.1)), low=smooth(seg(ft,2.9,3.6));
+    const camZ=lerp(lerp(7.2,4.2,push),6.5,low), camY=lerp(lerp(.6,.25,push),1.25,low);
+    const lookY=lerp(0,-.15,push)+lerp(0,-1.2,low);
+    cam.position.set(portrait?lerp(-.0,0,push):-1.1*(1-push),camY,camZ); cam.lookAt(portrait?0:lerp(-1.1,0,push),lookY,0);
+    // 主役カード：上から落ちてきて、回って表を見せる
+    const fall=reduce?1:eout(clamp(introT));
+    hero.position.set(portrait?0:-1.15*(1-push),lerp(4.2,0,fall)+lerp(0,1.2,smooth(seg(ft,2.9,3.25))),0);
+    hero.rotation.set(-.08+lerp(0,-.35,low),lerp(Math.PI*3.5,Math.PI,fall)+lerp(0,Math.PI,smooth(seg(ft,.84,1.6)))+ (ft>3.25?(ft-3.25)*.6:0),lerp(.12,0,fall));
+    hero.scale.setScalar(lerp(1,.62,smooth(seg(ft,2.9,3.25))));
+    hero.position.x+= lerp(0,-1.3,smooth(seg(ft,2.95,3.3)));
+    // 王冠
+    const cr=smooth(seg(ft,2.4,2.85)),crOut=smooth(seg(ft,3.1,3.5));
+    crown.forEach((m,i)=>{const a=i/6*Math.PI*2+ft*.6;const rr=lerp(.2,1.25,cr)+crOut*2.2;m.position.set(Math.cos(a)*rr,lerp(-1.4,.2,cr)-crOut*1.6,Math.sin(a)*rr*.6-.2);m.rotation.set(0,-a+Math.PI/2,0);m.visible=cr>0.001&&crOut<.999;});
+    // 渦
+    const vx=smooth(seg(ft,2.1,2.6));vortex.visible=vx>0;
+    vortex.position.set(0,-1.6,-.4);vortex.rotation.y=ft*.9+(t>6?(t-6)*.6:0);
+    vcards.forEach((m,i)=>{const a=i/18*Math.PI*2*1.6;const rr=.45+i*.13*vx;m.position.set(Math.cos(a)*rr,-.015*i+.6*(1-vx),Math.sin(a)*rr);m.rotation.set(-Math.PI/2+.18,0,-a+Math.PI/2);});
+    // タグ
+    const tv=smooth(seg(t,6.30,6.42))*(1-smooth(seg(t,6.94,7.25)));tagGroup.visible=tv>0;
+    if(tv>0){
+      const Z=t<6.62?lerp(13,6,eout(seg(t,6.32,6.62))):t<6.94?lerp(6,3.6,seg(t,6.62,6.94)):lerp(3.6,1.6,seg(t,6.94,7.3));
+      const spin=(t-6.6)*.35, sq=portrait?.62:1;
+      const toCam=new THREE.Vector3();
+      tags.forEach(m=>{const d=m.userData,al=d.a*Math.PI/180+spin;
+        const A=new THREE.Vector3(Math.cos(al)*sq*d.rf,Math.sin(al)*d.rf,0), B=new THREE.Vector3(Math.cos(al)*sq*d.rn,Math.sin(al)*d.rn,.9);
+        const mid=A.clone().add(B).multiplyScalar(.5); const len=A.distanceTo(B);
+        m.position.copy(cam.position).add(new THREE.Vector3(0,0,-Z).applyQuaternion(cam.quaternion)).add(mid.applyQuaternion(cam.quaternion));
+        m.quaternion.copy(cam.quaternion); let ang=Math.atan2(B.y-A.y,B.x-A.x); let flip=false; if(Math.cos(ang)<0){ang+=Math.PI;}
+        m.rotateZ(ang); m.scale.set(len,d.w,1); m.material.opacity=tv;});
+    }
+    // HTMLの文字
+    head.style.opacity=1-smooth(seg(t,4.55,4.90));
+    outline.style.opacity=smooth(seg(t,4.57,4.90))*(1-smooth(seg(t,5.80,6.00)));
+    outline.style.transform=`scale(${1+.07*seg(t,4.57,5.38)})`;
+    hint.style.opacity=1-smooth(seg(t,3.94,4.2));
+    // ダイブ
+    cv.style.transform=`scale(${1+.22*dv})`; cv.style.filter=dv>0?`brightness(${1-.38*dv}) saturate(${1+.25*dv})`:'';
+    r.render(scene,cam);
+  }
+  let state={t:3.94,dv:0};
+  return{
+    size, render(t,dv){state={t,dv};draw(t,dv);},
+    startIntro(){ if(reduce){introT=1;draw(state.t,state.dv);return;} introRun=true; introStart=performance.now();
+      const step=now=>{introT=clamp((now-introStart)/900);draw(state.t,state.dv);if(introT<1)requestAnimationFrame(step);};requestAnimationFrame(step);},
+    tick(){draw(state.t,state.dv);}
+  };
 })();
+
+/* ---------- セクション2：カードのリング ---------- */
+const ring=(()=>{
+  const el=document.getElementById('ring'), cv=document.getElementById('ringCanvas');
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(DPR); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=.62;
+  const scene=new THREE.Scene(); lights(scene,1.0);
+  const cam=new THREE.PerspectiveCamera(24,1,10,40000);
+  const group=new THREE.Group(); scene.add(group);
+  const SC=270; // カードの幅（ワールド単位）
+  const items=CARDS.map((c,i)=>{const m=makeCard(FRONTS[i]);m.scale.set(SC,SC,SC*3);group.add(m);return m;});
+  let RX=720, RZ=1190; const BASE=-40;
+  // 光る軌跡
+  // 光る線：開幕と同じ「横浜市の輪郭」を、中央のカードに巻きつける
+  const pts=[];
+  const e=new THREE.Euler(-.42,.18,0), off=new THREE.Vector3(0,20,0);
+  for(let i=0;i<YOKO.length;i+=2){const q=YOKO[i];pts.push(new THREE.Vector3(q[0]*330,-q[1]*330,0).applyEuler(e).add(off));}
+  const curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');
+  const U={lo:{value:0},hi:{value:0},time:{value:0}};
+  const vs=`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+  const fs=`uniform float lo,hi,time,op;uniform vec3 col;varying vec2 vU;void main(){float u=vU.x;
+    float vis=smoothstep(lo,lo+.02,u)*(1.-smoothstep(hi-.004,hi,u));float ends=1.;
+    float flow=.62+.38*pow(.5+.5*sin((3.*u-.32*time)*6.2831),5.);float hd=exp(-pow((hi-u)*70.,2.))*step(hi,.999);
+    gl_FragColor=vec4(col+hd*.4,op*(vis*ends*flow+1.6*hd));}`;
+  const lineMats=[[2.4,0xFFF8E6,1],[6,0xF0CF7A,.45],[13,0xE9C46A,.16]].map(([rad,c,op])=>{
+    const m=new THREE.ShaderMaterial({uniforms:{...U,op:{value:op},col:{value:new THREE.Color(c)}},vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false});
+    m.userData.base=op; const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,900,rad,10,false),m); mesh.renderOrder=3; scene.add(mesh); return m;});
+  // ラベルとページャ
+  const arcs=document.getElementById('arcs'), pager=document.getElementById('pager'), cta=document.getElementById('cta'), name=document.getElementById('cardName');
+  let active=0, offset=0, RU=1, OX=0, OY=0;
+  CARDS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',c.name);b.innerHTML='<i></i>';b.onclick=()=>go(i-active);pager.appendChild(b);});
+  function frame(){
+    const w=el.clientWidth,h=el.clientHeight, sm=small();
+    if(!sm){RU=Math.min(w/1440,h/728);OX=(w-1440*RU)/2;OY=(h-728*RU)/2;RX=720;}
+    else{RU=Math.min(w/620,h/960);OX=(w-620*RU)/2;OY=Math.max(h/2-440*RU,nav.offsetHeight+14-52*RU);RX=520;}
+    r.setSize(w,h,false); cam.aspect=w/h;
+    const d=(h/RU/2)/Math.tan(12*Math.PI/180);
+    const fcx=(w/2-OX)/RU-(sm?310:720), fcy=(sm?480:364)-(h/2-OY)/RU;
+    cam.position.set(fcx,fcy+40,d); cam.lookAt(fcx,fcy,0); cam.updateProjectionMatrix();
+    el.style.setProperty('--r',RU);
+    // 文字の位置
+    const fz=sm?25:22; arcs.innerHTML='';
+    const P=(x,y)=>[(x*RU+OX).toFixed(1),(y*RU+OY).toFixed(1)];
+    const L=sm?[[40,250],[120,196],[270,186]]:[[394,352],[484,288],[612,278]], Rr=sm?[[350,186],[500,196],[580,250]]:[[892,306],[1012,310],[1106,398]];
+    const prev=CARDS[(active+5)%6].notes.split(' / '), next=CARDS[(active+1)%6].notes.split(' / ');
+    const mk=(id,p,lines,dy1,o2,dy2)=>`<path id="${id}" d="M${P(...p[0])} Q${P(...p[1])} ${P(...p[2])}" fill="none"/><text font-size="${Math.max(12,fz*RU)}"><textPath href="#${id}"><tspan dy="${dy1}">${lines[0]}</tspan></textPath></text>`+(lines[1]?`<text font-size="${Math.max(11,(fz-4)*RU)}"><textPath href="#${id}" startOffset="${o2*RU}"><tspan dy="${dy2}">${lines[1]}</tspan></textPath></text>`:'');
+    arcs.innerHTML=mk('al',L,prev,-12,46,14)+mk('ar',Rr,next,-10,40,16);
+    // ページャ・CTA・名前
+    if(!sm){pager.style.cssText=`left:${38*RU-6+OX}px;top:${OY+342*RU}px;flex-direction:column`;cta.style.cssText=`left:${1113*RU+OX}px;top:${637*RU+OY}px;width:${277*RU}px;height:${61*RU}px;font-size:${Math.max(13,20*RU)}px`;name.style.top=`${OY+622*RU}px`;}
+    else{pager.style.cssText=`left:50%;top:${OY+690*RU}px;flex-direction:row;transform:translate(-50%,-50%)`;cta.style.cssText=`left:50%;transform:translateX(-50%);top:${OY+745*RU}px;width:${Math.max(220,300*RU)}px;height:${Math.max(48,70*RU)}px;font-size:${Math.max(15,22*RU)}px`;name.style.top=`${OY+600*RU}px`;}
+    // カード下端の位置から、名前・ボタン・ページャを並べる（重ならないように）
+    const bt=new THREE.Vector3(0,BASE-SC*CH/2,0).project(cam), by=(1-bt.y)/2*h;
+    const nb=Math.max(16,30*RU), ns=Math.max(12,18*RU);
+    name.style.top=(by+10)+'px';
+    if(sm){const ct=by+10+nb*1.3+ns*1.5+14, ch=Math.max(48,70*RU);cta.style.top=ct+'px';pager.style.top=(ct+ch+22)+'px';}
+    name.querySelector('b').style.fontSize=Math.max(16,30*RU)+'px';name.querySelector('small').style.fontSize=Math.max(12,18*RU)+'px';
+  }
+  function labelsText(){name.querySelector('b').textContent=CARDS[active].name;name.querySelector('small').textContent=CARDS[active].sub;[...pager.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===active));frame();}
+  labelsText();
+  // 状態
+  let landing=0, landDir=0, landPrev=0, warm=0, labA=0, rise=0, sw=null, queue=null, ctrPos=new THREE.Vector3();
+  function place(spinExtra=0,yawTurn=0){
+    items.forEach((m,i)=>{
+      let th=((i-active)*Math.PI/3)+offset+spinExtra; th=Math.atan2(Math.sin(th),Math.cos(th));
+      m.position.set(RX*Math.sin(th),BASE-560*(1-rise),RZ*(Math.cos(th)-1));
+      const c=1-smooth(clamp((Math.abs(th)-.35)/.5));
+      m.rotation.set(0,-th*.22+yawTurn*c*(th<0?-1:1),0);
+      const vis=smooth(clamp((Math.cos(th)+.35)/.55));m.material.forEach(mm=>{mm.transparent=true;mm.opacity=vis;});m.visible=vis>.01;
+    });
+  }
+  function centerScreen(){const v=new THREE.Vector3(0,BASE-560*(1-rise)+235*0+SC*0,0).project(cam);return[(v.x+1)/2*el.clientWidth,(1-v.y)/2*el.clientHeight];}
+  let lastT=performance.now(), t2=0;
+  function render(q,tr){
+    const now=performance.now(), dt=(now-lastT)/1000; lastT=now;
+    rise=eout(seg(tr,8.30,8.66));
+    // 着地
+    if(q>=.995&&landDir<=0)landDir=1; if(q<.995&&landDir>0)landDir=-4.12;
+    if(reduce)landing=q>=.995?1.53:0; else landing=clamp(landing+landDir*dt,0,1.53);
+    const L=landing, spin=eio(seg(L,0,.6)); labA=smooth(seg(L,.4,.7)); warm=eio(seg(L,1.17,1.53));
+    const navA=smooth(seg(L,.6,.8)), ctaA=smooth(seg(L,.7,.83));
+    // 線
+    if(!sw){U.lo.value=0;U.hi.value=reduce&&L>0?1:(L>0?lerp(.3,1,eio(seg(L,0,.55))):.3*smooth(seg(tr,8.7,9.0)));}
+    t2+=dt;U.time.value=t2; lineMats.forEach(m=>m.uniforms.op.value=m.userData.base*lerp(.7,1,warm));
+    // 切り替え
+    let yaw=0;
+    if(sw){const k=clamp((now-sw.t0)/sw.dur),e2=eio(k);offset=lerp(sw.from,0,e2);yaw=Math.sin(Math.PI*k)*Math.PI*.5;
+      if(k>=.45&&!sw.mid){sw.mid=true;}
+      if(k<.45){U.lo.value=eio(k/.45);U.hi.value=1;}else{U.lo.value=0;U.hi.value=eio((k-.45)/.55);}
+      const fade=k<.3?1-k/.3:k<.55?0:Math.min(1,(k-.55)/.3);arcs.style.opacity=name.style.opacity=fade*labA;
+      if(k>=1){sw=null;offset=0;if(queue!=null){const s=queue;queue=null;go(s);}}}
+    else{arcs.style.opacity=name.style.opacity=labA;}
+    place(-(1-spin)*Math.PI/3,(!sw&&L<.6&&L>0)?Math.sin(Math.PI*spin)*Math.PI/2:yaw);
+    pager.style.opacity=labA; cta.style.opacity=ctaA; cta.style.setProperty('--fill',warm);
+    el.style.background=`color-mix(in srgb,#C9D4E6,#EEF3FA ${warm*100}%)`; r.toneMappingExposure=lerp(.62,1,warm);
+    // 円で開く
+    const w=el.clientWidth,h=el.clientHeight;
+    if(q>=.995||(reduce&&q>.5))el.style.clipPath='none';
+    else{const full=Math.hypot(w,h)/2+40;const rad=Math.max(0,knots(tr,[[8.30,0],[8.38,.09*w],[8.50,.12*w],[8.62,.2*w],[8.74,.32*w],[8.86,.45*w],[9.0,full]]));
+      const c=centerScreen();el.style.clipPath=`circle(${rad}px at ${c[0]}px ${c[1]}px)`;}
+    nav.style.opacity=q>0?navA:'';
+    r.render(scene,cam);
+    return landDir!==0&&landing>0&&landing<1.53 || !!sw || (q>=.995);
+  }
+  function go(steps){
+    if(!steps)return; if(sw){queue=steps;return;}
+    if(reduce){active=(active+steps+6)%6;labelsText();return;}
+    const from=steps*Math.PI/3; active=(active+steps+6)%6; offset=from;
+    sw={t0:performance.now(),dur:600*Math.sqrt(Math.abs(steps)),from,mid:false};
+    setTimeout(labelsText,600*Math.sqrt(Math.abs(steps))*.45); kick();
+  }
+  // 操作
+  let dx0=null,moved=false;
+  cv.addEventListener('pointerdown',e=>{dx0=e.clientX;moved=false;});
+  cv.addEventListener('pointermove',e=>{if(dx0===null||moved)return;if(Math.abs(e.clientX-dx0)>60){go(e.clientX<dx0?1:-1);moved=true;}});
+  cv.addEventListener('pointerup',e=>{if(dx0!==null&&!moved){const x=e.clientX/cv.clientWidth;if(x<1/3)go(-1);else if(x>2/3)go(1);}dx0=null;});
+  addEventListener('keydown',e=>{if(lastQ<.995)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+  return{frame,render,go};
+})();
+
+/* ---------- スクロールとループ ---------- */
+const filmEl=document.getElementById('film'), stream=document.getElementById('streamCanvas');
+let lastQ=0, raf=0;
+function update(){
+  raf=0;
+  const vh=innerHeight, sc=-filmEl.getBoundingClientRect().top;
+  const p=clamp(sc/(3*vh)), q=clamp((sc-3*vh)/vh); lastQ=q;
+  const t=3.94+3.0*p;
+  const tr=q<.3?6.94+1.36*q/.3:8.30+.70*(q-.3)/.7;
+  const dv=smooth(seg(tr,6.94,8.30));
+  film.render(q>0?tr:t,q>0?dv:0);
+  if(q<=0){nav.style.opacity=1-smooth(seg(t,5.85,6.15));}
+  nav.style.pointerEvents=parseFloat(getComputedStyle(nav).opacity)>.5?'':'none';
+  nav.classList.toggle('solid', sc>4.85*vh);
+  const keep=ring.render(q,tr);
+  if(keep)kick();
+}
+function kick(){if(!raf)raf=requestAnimationFrame(update);}
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',()=>{film.size();ring.frame();kick();});
+film.size(); ring.frame(); update();
+// テクスチャ読み込み後に描き直す
+THREE.DefaultLoadingManager.onLoad=()=>kick();
+document.fonts&&document.fonts.ready.then(kick);
+runSplash();
 </script>
 </body>
 </html>
