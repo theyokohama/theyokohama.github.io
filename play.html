@@ -140,7 +140,7 @@ button,select,input{font-family:inherit}
     <div class="card step hide" id="st-place">
       <h2><i>5</i>手札を3枚引いて、スマホを置こう</h2>
       <p class="rules">それぞれ山札から<b>3枚引いて手札</b>にします。スマホを<b>横向き</b>にして2人の真ん中に置き、<b id="pf"></b>さん（先攻）の側を手前にします。</p>
-      <p class="rules" style="margin-top:6px">画面に、自分から見て<b>左がクイーン塔、真ん中がキング塔、右がジャック塔</b>と出ます。カードは自分の側の画面の前に、塔ごとに並べます。</p>
+      <p class="rules" style="margin-top:6px">画面の<b>真ん中がキング塔</b>。クイーン塔とジャック塔は、<b>同じ塔どうしが向かい合う</b>ように並びます。カードは自分の側の画面の前に、塔ごとに並べます。</p>
       <div class="place">
         <svg viewBox="0 0 96 84" aria-hidden="true"><rect x="22" y="8" width="52" height="68" rx="5" fill="#fff" opacity=".18"/><rect x="22" y="28" width="52" height="48" rx="5" fill="#fff" opacity=".35"/><rect x="22" y="40" width="52" height="36" rx="5" fill="#fff"/><text x="62" y="72" font-size="10" font-weight="900" fill="#151F3F" text-anchor="middle">K2</text><text x="62" y="36" font-size="9" font-weight="900" fill="#151F3F" text-anchor="middle" opacity=".8">N1</text><path d="M84 70 V20" stroke="#E9C46A" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E9C46A"/></marker></defs></svg>
         <p class="rules">1枚目は自分のいちばん近くに置きます。2枚目からは、前のカードの<b>上</b>に、右下のマークと数字が見えるよう<b>少し奥へずらして</b>重ねます（1つの塔に4枚まで）。</p>
@@ -321,6 +321,8 @@ button,select,input{font-family:inherit}
   function seatOf(t){return t===0?F:1-F;}
   function fresh(){return {phase:'ready',round:0,who:0,t0:0,paused:false,rem:0,spk:{}};}
 
+  // 奥の人の側は並びを逆にして、同じ塔どうしが向かい合うようにする
+  function ord(p){return p===1?TW.slice().reverse():TW;}
   function towerTile(t){
     return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><b>'+ICON[t.id]+t.name+'</b>'+
       '<small>'+t.same+' ＋2／'+t.other+' ＋1<br>N ＋0（3枚で＋3）</small><span class="down">↓ここに置く</span></div>';
@@ -335,7 +337,7 @@ button,select,input{font-family:inherit}
   function buildHalves(){
     for(var p=0;p<2;p++){
       $('h'+p).innerHTML='<div class="status" id="st'+p+'"></div><div class="towers" id="tw'+p+'"></div><div class="ring"><i id="rg'+p+'"></i></div>';
-      $('tw'+p).innerHTML=TW.map(towerTile).join('');
+      $('tw'+p).innerHTML=ord(p).map(towerTile).join('');
     }
     var d=$('dots');d.innerHTML='';for(var i=0;i<ROUNDS;i++)d.appendChild(document.createElement('i'));
   }
@@ -357,8 +359,8 @@ button,select,input{font-family:inherit}
       h.classList.toggle('active',S.phase==='run'&&seatOf(S.who)===p);
       h.classList.toggle('idle',S.phase==='run'&&seatOf(S.who)!==p);
       $('st'+p).innerHTML=statusHTML(p);
-      if(scoring&&!$('s'+TW[0].id+p)){$('tw'+p).innerHTML=TW.map(function(t){return scoreTile(t,p);}).join('');}
-      if(!scoring&&$('s'+TW[0].id+p)){$('tw'+p).innerHTML=TW.map(towerTile).join('');}
+      if(scoring&&!$('s'+TW[0].id+p)){$('tw'+p).innerHTML=ord(p).map(function(t){return scoreTile(t,p);}).join('');}
+      if(!scoring&&$('s'+TW[0].id+p)){$('tw'+p).innerHTML=ord(p).map(towerTile).join('');}
     }
     var gb=document.querySelector('.goBtn');if(gb)gb.addEventListener('click',startGame);
     var dots=$('dots').children;
