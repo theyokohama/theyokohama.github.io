@@ -43,6 +43,7 @@ a{color:inherit}
   .links a{font-size:max(12px,calc(18*var(--n)))}
   .shop{right:calc(24*var(--n));top:calc(26*var(--n));height:max(32px,calc(40*var(--n)));padding:0 14px;font-size:max(12px,calc(17*var(--n)))}
 }
+.nav.solid{background:rgba(238,243,250,.95);box-shadow:0 1px 0 #C9D4E6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #streamCanvas{position:fixed;left:0;top:0;width:100%;z-index:21;pointer-events:none}
 
 /* スプラッシュ */
@@ -67,7 +68,7 @@ a{color:inherit}
 }
 
 /* セクション2：カードのリング */
-.ringwrap{position:relative;height:200vh;margin-top:-200vh;z-index:2;pointer-events:none}
+.ringwrap{position:relative;height:300vh;margin-top:-200vh;z-index:2;pointer-events:none}
 .ring{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:var(--linen-dim);clip-path:circle(0 at 50% 50%);pointer-events:auto}
 #ringCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -84,6 +85,32 @@ a{color:inherit}
 .card-name b{display:block;font-weight:900}
 .card-name small{display:block;font-weight:700;color:var(--sub)}
 .note{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--sub)}
+
+/* 下のセクション（今のトップの内容） */
+.below{position:relative;z-index:3;background:var(--linen)}
+.below .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.below section{padding:56px 0}
+.below h2{font-size:26px;font-weight:900;line-height:1.45}
+.below p{line-height:1.9}
+.news-list{list-style:none;margin:18px 0 0;border-top:2px solid var(--navy)}
+.news-list li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #C9D4E6;font-size:15px}
+.news-list time{font-weight:700;color:var(--sub)}
+.news-list p{margin:0}
+.news-pdf{display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);text-underline-offset:3px}
+@media (max-width:560px){.news-list li{grid-template-columns:1fr;gap:2px}}
+.goods{display:grid;gap:14px;margin-top:20px}
+@media (min-width:640px){.goods{grid-template-columns:1fr 1fr}}
+.good{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px;background:#fff;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(21,31,63,.08)}
+.good img{width:96px;height:auto;border-radius:6px}
+.good b{display:block;font-weight:900;font-size:17px;line-height:1.4}
+.good small{display:block;margin-top:4px;color:var(--sub);font-weight:700;font-size:13px}
+.good span{display:inline-block;margin-top:8px;font-weight:700;color:var(--blue);font-size:14px}
+.about-sec{background:#fff}
+.about-sec img{display:block;margin-top:12px;height:auto;max-width:100%}
+.join{background:var(--navy);color:#fff}
+.join .btn2{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--foil);color:var(--navy);font-weight:900;text-decoration:none}
+.foot{background:#0E1530;color:#C9D4E6;text-align:center;padding:36px 20px 70px;font-size:13px;line-height:2}
+.foot img{width:44px;height:44px;border-radius:50%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -127,6 +154,58 @@ a{color:inherit}
       <p class="note">※掲載カードはイメージです</p>
     </section>
   </div>
+
+  <div class="below">
+    <section id="news" aria-labelledby="news-h">
+      <div class="wrap">
+        <h2 id="news-h">お知らせ</h2>
+        <ul class="news-list">
+        <li><time datetime="2026-12-22">2026.12.22</time><p>ご好評につき増産し、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」の販売を再開しました。<br><a class="news-pdf" href="https://yokohamacard.base.shop/items/169081527" target="_blank" rel="noopener">商品ページを見る ›</a></p></li>
+        <li><time datetime="2026-12-12">2026.12.12</time><p>TV放送記念として、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」を限定30セットで発売しました。</p></li>
+        <li><time datetime="2026-12-10">2026.12.10</time><p>プレゼントキャンペーン第1弾の応募受付を、Instagram・Threadsで開始しました。<br><a class="news-pdf" href="https://www.instagram.com/the.yokohama.movement/" target="_blank" rel="noopener">Instagramで応募する ›</a><br><a class="news-pdf" href="https://www.threads.com/@the.yokohama.movement" target="_blank" rel="noopener">Threadsで応募する ›</a></p></li>
+        <li><time datetime="2026-12-10">2026.12.10</time><p>スタートデッキの販売を開始しました。<br><a class="news-pdf" href="../startdeck.html">スタートデッキを見る ›</a></p></li>
+        <li><time datetime="2026-12-03">2026.12.03</time><p>プレスリリース「The Yokohama Card『横浜18区地図カード』発売のお知らせ」を発表しました。<br><a class="news-pdf" href="../press/20261203_tyc_startdeck_release.pdf" target="_blank" rel="noopener">プレスリリースを見る（PDF） ›</a></p></li>
+        <li><time datetime="2026-11-16">2026.11.16</time><p>第1弾「横浜18区地図カード」（全18種）を、12月にリリースする予定です。詳細は、決まり次第改めてお知らせします。</p></li>
+        <li><time datetime="2026-11-10">2026.11.10</time><p>THE YOKOHAMA CARD の公式ホームページを公開しました。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="goods" aria-labelledby="goods-h">
+      <div class="wrap">
+        <h2 id="goods-h">カードを手に入れる</h2>
+        <div class="goods">
+          <a class="good" href="../startdeck.html"><img src="cards/ward_04.webp" alt="" loading="lazy"><div><b>スタートデッキ<br>（横浜18区地図カード）</b><small>18枚入り｜990円（税込）</small><span>詳細・購入方法 ›</span></div></a>
+          <a class="good" href="https://yokohamacard.base.shop/items/169081527" target="_blank" rel="noopener"><img src="cards/sr_k.webp" alt="" loading="lazy"><div><b>横浜三塔カード<br>SR仕様 3枚セット</b><small>キング・クイーン・ジャック｜594円（税込）</small><span>ショップで見る ›</span></div></a>
+        </div>
+        <p style="margin-top:10px;font-size:12px;color:var(--sub)">※掲載カードはイメージです</p>
+      </div>
+    </section>
+
+    <section class="about-sec" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <h2 id="about-h">一般社団法人<br>The Yokohama Movement</h2>
+        <p style="margin-top:12px">横浜の再発見と再活性化をテーマに、2026年10月に活動を始めた団体です。非営利の活動として、横浜の街と人を元気にする取り組みを続けています。</p>
+        <img src="../images/address.png" alt="所在地" width="313" height="26" loading="lazy">
+        <img src="../images/address_mail.png" alt="お問い合わせ用メールアドレス" width="217" height="26" loading="lazy">
+      </div>
+    </section>
+
+    <section class="join" aria-labelledby="join-h">
+      <div class="wrap">
+        <h2 id="join-h">一緒に、<br>横浜を描きませんか。</h2>
+        <p style="margin-top:12px;color:#DCE6F7">カードの配布やシリーズ作りへのご協力、取材のご依頼など、お気軽にご連絡ください。</p>
+        <a class="btn2" href="../pr.html">PRカードを作りたい方へ ›</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <img src="../images/logo.png" alt="">
+      <p>THE YOKOHAMA CARD（ザ・ヨコハマ・カード／略称：TYC）</p>
+      <p><a href="../privacy.html">プライバシーポリシー</a></p>
+      <p>© 2026 一般社団法人The Yokohama Movement</p>
+    </footer>
+  </div>
 </main>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -165,9 +244,10 @@ const WARD_TEX=WARDS.map(tex);
 const CW=1, CH=1.39, CT=.012;
 function makeCard(front){
   const g=new THREE.BoxGeometry(CW,CH,CT);
-  const side=new THREE.MeshStandardMaterial({color:0xdfe7f4,roughness:.6});
-  const f=new THREE.MeshStandardMaterial({map:front,roughness:.42,metalness:.05,transparent:true});
-  const b=new THREE.MeshStandardMaterial({map:BACK,roughness:.42,metalness:.05,transparent:true});
+  // 印刷の色をそのまま見せるため、光や色調補正の影響を受けない素材にする
+  const side=new THREE.MeshBasicMaterial({color:0xd6e0ef,toneMapped:false});
+  const f=new THREE.MeshBasicMaterial({map:front,transparent:true,toneMapped:false});
+  const b=new THREE.MeshBasicMaterial({map:BACK,transparent:true,toneMapped:false});
   const m=new THREE.Mesh(g,[side,side,side,side,f,b]);
   return m;
 }
@@ -379,16 +459,15 @@ const ring=(()=>{
   const items=CARDS.map((c,i)=>{const m=makeCard(FRONTS[i]);m.scale.set(SC,SC,SC*3);group.add(m);return m;});
   let RX=720, RZ=1190; const BASE=-40;
   // 光る軌跡
+  // 光る線：開幕と同じ「横浜市の輪郭」を、中央のカードに巻きつける
   const pts=[];
-  [[-1000,72,-600],[-720,64,-320],[-440,42,-100],[-235,56,10]].forEach(p=>pts.push(new THREE.Vector3(...p)));
-  const e=new THREE.Euler(.98,0,-.20), off=new THREE.Vector3(0,-10,0);
-  for(let a=-.62*Math.PI;a>=-2.56*Math.PI;a-=.1){const v=new THREE.Vector3(Math.cos(a)*270,0,Math.sin(a)*200).applyEuler(e).add(off);pts.push(v);}
-  [[250,34,-30],[430,-22,-130],[660,-120,-390],[960,-200,-640]].forEach(p=>pts.push(new THREE.Vector3(...p)));
-  const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');
+  const e=new THREE.Euler(-.42,.18,0), off=new THREE.Vector3(0,20,0);
+  for(let i=0;i<YOKO.length;i+=2){const q=YOKO[i];pts.push(new THREE.Vector3(q[0]*330,-q[1]*330,0).applyEuler(e).add(off));}
+  const curve=new THREE.CatmullRomCurve3(pts,true,'centripetal');
   const U={lo:{value:0},hi:{value:0},time:{value:0}};
   const vs=`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
   const fs=`uniform float lo,hi,time,op;uniform vec3 col;varying vec2 vU;void main(){float u=vU.x;
-    float vis=smoothstep(lo,lo+.02,u)*(1.-smoothstep(hi-.004,hi,u));float ends=smoothstep(0.,.07,u)*(1.-smoothstep(.9,1.,u));
+    float vis=smoothstep(lo,lo+.02,u)*(1.-smoothstep(hi-.004,hi,u));float ends=1.;
     float flow=.62+.38*pow(.5+.5*sin((3.*u-.32*time)*6.2831),5.);float hd=exp(-pow((hi-u)*70.,2.))*step(hi,.999);
     gl_FragColor=vec4(col+hd*.4,op*(vis*ends*flow+1.6*hd));}`;
   const lineMats=[[2.4,0xFFF8E6,1],[6,0xF0CF7A,.45],[13,0xE9C46A,.16]].map(([rad,c,op])=>{
@@ -499,6 +578,7 @@ function update(){
   film.render(q>0?tr:t,q>0?dv:0);
   if(q<=0){nav.style.opacity=1-smooth(seg(t,5.85,6.15));}
   nav.style.pointerEvents=parseFloat(getComputedStyle(nav).opacity)>.5?'':'none';
+  nav.classList.toggle('solid', sc>4.85*vh);
   const keep=ring.render(q,tr);
   if(keep)kick();
 }
