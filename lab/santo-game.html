@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>【試作】横浜三塔バトルゲーム｜THE YOKOHAMA CARD</title>
+<link rel="icon" href="../images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--linen:#EEF3FA;--line:#C9D4E6;--navy:#151F3F;--blue:#3C5FB5;--sub:#4A5573;--foil:#E9C46A;
+--tk:#E9C46A;--tq:#EE8FAE;--tj:#6DB3EA;--tn:#D3D9E2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--linen);color:var(--navy);font-family:'Noto Sans JP','Hiragino Sans',sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden;font-weight:500;line-height:1.85}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--foil);outline-offset:3px}
+.lab-badge{position:fixed;left:10px;bottom:10px;z-index:30;background:#C0446B;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;pointer-events:none}
+/* nav（新トップと同じ） */
+.nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 20px 6px;background:rgba(238,243,250,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo img{width:44px;height:44px}
+.logo b{font-weight:900;font-size:19px;line-height:1.02;letter-spacing:.01em}
+.shop{border:1.5px solid var(--navy);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;text-decoration:none}
+.links{flex-basis:100%;display:flex;justify-content:center;gap:16px;list-style:none;font-size:12.5px;font-weight:700;margin-top:4px}
+.links a{text-decoration:none;padding-bottom:3px}
+.links a[aria-current]{border-bottom:2px solid var(--navy)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h2{font-size:26px;font-weight:900;line-height:1.45}
+.lead{margin-top:12px;color:var(--sub)}
+.k{--c:var(--tk)}.q{--c:var(--tq)}.j{--c:var(--tj)}.n{--c:var(--tn)}
+.chip{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:var(--c);font-weight:900;color:var(--navy);line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:999px;font-weight:900;text-decoration:none;font-size:17px}
+.btn-foil{background:var(--foil);color:var(--navy);box-shadow:0 4px 0 #B8923A}
+.btn-line{border:1.5px solid var(--navy);min-height:48px;font-size:15px}
+.note{font-size:11px;color:var(--sub);text-align:right;margin-top:6px}
+
+/* ヒーロー：3つの塔の列 */
+.hero{padding:28px 0 40px;overflow:hidden}
+.hero h1{font-size:38px;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.hero h1 small{display:block;font-size:15px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin-bottom:6px}
+.hero .lead{margin-top:14px}
+.stage{position:relative;margin:64px auto 0;max-width:460px}
+.stage svg.yoko{position:absolute;left:50%;top:50%;height:calc(100% + 96px);width:auto;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+.yoko path{fill:none;stroke:var(--foil);stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(233,196,106,.7))}
+.lanes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}
+.lane{border-radius:14px 14px 10px 10px;background:var(--c);padding:10px 8px 12px;text-align:center}
+.lane img{border-radius:6px;box-shadow:0 10px 22px rgba(21,31,63,.25);margin-top:-46px}
+.lane:nth-child(2) img{margin-top:-74px}
+.lane b{display:block;margin-top:8px;font-weight:900;font-size:15px}
+.lane small{display:block;font-size:11px;font-weight:700;color:rgba(21,31,63,.75);line-height:1.4}
+.lane:nth-child(2){padding-top:12px}
+.facts{position:relative;display:flex;justify-content:center;gap:10px;margin-top:48px}
+.facts div{flex:1;background:#fff;border-radius:12px;padding:10px 6px;text-align:center}
+.facts b{display:block;font-size:20px;font-weight:900;line-height:1.2}
+.facts small{font-size:11.5px;font-weight:700;color:var(--sub)}
+.hero .btns{display:grid;gap:10px;margin-top:24px}
+
+/* アプリ */
+.app{background:var(--navy);color:#fff}
+.app .lead{color:#C9D4E6}
+.phone{margin:26px auto 0;max-width:560px;background:#0B1022;border-radius:28px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phone img{border-radius:14px;width:100%}
+.app ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.app li{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
+.app li b{display:block;color:var(--foil);font-size:15px;font-weight:900}
+.app .btn{width:100%;margin-top:22px}
+.app .small{font-size:12px;color:#AFC0DE;margin-top:10px}
+
+/* 準備 */
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.deck div{background:#fff;border-radius:12px;padding:12px 6px;text-align:center;border-top:6px solid var(--c)}
+.deck div.n{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px}
+.deck b{font-weight:900;font-size:16px}
+.deck small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.steps{list-style:none;counter-reset:s;margin-top:22px;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:#fff;border-radius:12px;padding:12px 14px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900}
+
+/* 番の流れ */
+.turn{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin-top:24px;text-align:center}
+.turn .t{background:#fff;border-radius:14px;padding:14px 6px}
+.turn .t b{display:block;font-size:20px;font-weight:900}
+.turn .t small{font-size:12px;color:var(--sub);font-weight:700;line-height:1.4;display:block}
+.turn i{font-style:normal;font-weight:900;color:var(--blue)}
+.timer{display:flex;align-items:center;gap:16px;margin-top:18px;background:#fff;border-radius:14px;padding:14px 16px}
+.timer svg{flex:0 0 76px}
+.timer p{font-size:14.5px;line-height:1.7}
+.rule-box{margin-top:14px;font-size:14.5px;background:#fff;border-radius:14px;padding:14px 16px}
+.rule-box b{font-weight:900}
+
+/* 点数 */
+.matrix{margin-top:22px;display:grid;grid-template-columns:5.6em repeat(4,1fr);gap:4px;font-size:13px;text-align:center}
+.matrix span{display:grid;place-items:center;min-height:46px;border-radius:8px;background:#fff;font-weight:700}
+.matrix .h{background:none;font-size:12px;color:var(--sub)}
+.matrix .row{background:var(--c);font-weight:900;font-size:12.5px}
+.matrix .p2{background:var(--navy);color:#fff;font-size:18px;font-weight:900}
+.matrix .p1{background:#fff;font-size:18px;font-weight:900;color:var(--blue)}
+.matrix .p0{background:#fff;font-size:18px;font-weight:900;color:#9AA6BD}
+.power{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(120deg,#1E3B82,#3C5FB5);color:#fff;border-radius:16px;padding:18px}
+.ncards{position:relative;width:74px;height:96px}
+.ncards span{position:absolute;width:56px;height:76px;border-radius:7px;background:#fff;border:2px dashed #9AA6BD;display:grid;place-items:end;padding:4px 6px;font-weight:900;color:var(--navy);font-size:14px}
+.ncards span:nth-child(1){left:0;top:0}.ncards span:nth-child(2){left:9px;top:9px}.ncards span:nth-child(3){left:18px;top:18px}
+.power b{display:block;font-size:20px;font-weight:900}
+.power b em{font-style:normal;color:var(--foil);font-size:26px}
+.power p{font-size:13.5px;color:#DCE6F7;line-height:1.7;margin-top:4px}
+.calc{margin-top:14px;background:#fff;border-radius:14px;padding:6px 16px}
+.calc p{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.calc p:last-child{border:0}
+.calc strong{font-weight:900;white-space:nowrap}
+
+/* 勝敗 */
+.board{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.board div{border-radius:14px;background:var(--c);padding:12px 8px;text-align:center}
+.board b{display:block;font-weight:900}
+.board .sc{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:6px;font-weight:900}
+.board .sc span{font-size:28px}
+.board .sc small{font-size:12px}
+.board .who{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:12px;font-weight:700}
+.board .who.op{background:#fff;color:var(--navy)}
+.result{margin-top:14px;text-align:center;background:#fff;border-radius:14px;padding:16px}
+.result strong{font-size:22px;font-weight:900}
+.result p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.7}
+.judge{margin-top:14px;display:grid;gap:6px;font-size:14px}
+.judge p{display:grid;grid-template-columns:6.4em 1fr;gap:10px;background:#fff;border-radius:10px;padding:10px 14px}
+.judge b{font-weight:900}
+
+/* カードの見かた */
+.look{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:22px}
+.look .c{position:relative}
+.look .c img{border-radius:8px;box-shadow:0 10px 22px rgba(21,31,63,.18)}
+.look .c::after{content:"";position:absolute;right:-6px;bottom:-6px;width:44%;height:22%;border:3px solid var(--foil);border-radius:10px}
+.look p{font-size:14.5px}
+.marks{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.marks span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+
+/* 入手 */
+.get{background:#fff}
+.get .btns{display:grid;gap:10px;margin-top:22px}
+.foot{background:var(--navy);color:#C9D4E6;text-align:center;padding:36px 20px 60px;font-size:12px;line-height:2}
+.foot img{width:44px;margin:0 auto 8px}
+@media (min-width:640px){.hero h1{font-size:48px}.app ul{grid-template-columns:repeat(4,1fr)}.hero .btns{grid-template-columns:1fr 1fr}}
+@media (max-width:360px){.links{gap:10px}.hero h1{font-size:33px}.turn .t b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<span class="lab-badge">試作ページ（公開サイトとは別）</span>
+<header class="nav">
+  <a class="logo" href="../"><img src="../images/logo.png" alt=""><b>THE YOKOHAMA<br>CARD</b></a>
+  <a class="shop" href="https://yokohamacard.base.shop/" target="_blank" rel="noopener">ショップ</a>
+  <ul class="links">
+    <li><a href="../">ホーム</a></li>
+    <li><a href="../story.html">想い</a></li>
+    <li><a href="../features.html">特徴</a></li>
+    <li><a href="#top" aria-current="page">三塔バトル</a></li>
+    <li><a href="../pr.html">PRカード</a></li>
+  </ul>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1><small>2人で遊ぶカードバトル</small>横浜三塔<br>バトルゲーム</h1>
+      <p class="lead">キング・クイーン・ジャック。横浜の3つの塔を、カードで取り合おう。</p>
+      <div class="stage">
+        <svg class="yoko" viewBox="38 10 136 202" aria-hidden="true"><path d="M85.8,21.8 L90.6,22.4 L95.3,23.8 L99.5,26.2 L102.8,29.9 L105.8,33.7 L109.9,36.3 L114.7,37.0 L119.6,37.4 L124.3,38.6 L128.8,40.6 L133.5,41.8 L138.4,41.3 L143.1,42.4 L147.9,43.1 L152.4,44.6 L154.2,48.9 L153.6,53.7 L155.9,57.8 L160.4,59.2 L164.3,56.2 L168.8,56.7 L169.7,61.4 L171.0,66.1 L172.8,70.7 L174.8,75.2 L177.8,78.9 L180.9,82.7 L182.3,87.2 L179.7,91.2 L175.6,93.8 L171.4,96.3 L167.6,99.5 L164.4,103.1 L160.1,103.2 L157.4,99.3 L152.6,98.7 L147.8,99.7 L145.4,103.7 L144.9,108.5 L148.2,111.9 L151.3,115.5 L156.1,116.3 L161.0,116.4 L164.8,119.1 L168.8,121.5 L172.2,124.1 L171.3,128.9 L169.0,133.1 L168.2,137.7 L166.0,142.0 L162.7,145.6 L158.1,146.3 L153.7,144.1 L149.1,144.0 L147.0,148.2 L143.4,151.3 L144.7,155.8 L148.9,158.1 L151.7,161.5 L153.0,165.2 L154.4,168.9 L152.9,173.5 L152.3,177.9 L154.0,182.5 L153.8,187.3 L150.2,190.3 L145.8,192.2 L142.3,195.7 L139.6,199.8 L136.5,203.6 L132.3,205.9 L128.2,208.3 L123.5,207.3 L120.2,203.7 L118.2,199.2 L115.7,195.1 L111.4,193.1 L107.7,190.1 L104.8,186.4 L100.1,185.1 L96.4,182.0 L92.3,179.5 L87.5,180.1 L82.9,179.0 L78.9,176.2 L74.5,174.2 L69.7,174.5 L66.0,177.6 L61.7,177.0 L62.2,172.2 L63.2,167.4 L61.8,162.8 L59.0,158.8 L56.5,154.6 L55.0,149.9 L55.0,145.1 L55.5,140.2 L54.3,135.6 L53.4,130.8 L54.0,126.0 L55.6,121.4 L56.0,116.5 L54.5,111.9 L53.4,107.1 L52.8,102.3 L52.5,97.4 L52.2,92.5 L51.2,87.7 L49.5,83.3 L53.6,81.2 L56.3,78.1 L56.9,73.3 L59.2,69.0 L59.9,64.2 L59.0,59.4 L58.0,54.6 L57.9,49.7 L57.7,44.9 L53.8,42.5 L51.8,38.4 L55.0,35.3 L59.7,36.3 L63.6,38.6 L67.8,36.2 L71.7,33.4 L75.6,35.8 L79.5,33.8 L81.9,29.6 L83.0,24.9Z"/></svg>
+        <div class="lanes">
+          <div class="lane k"><img src="../top/cards/sr_k.webp" alt="キングの塔のカード" width="600" height="835"><b>キング塔</b><small>神奈川県庁<br>本庁舎</small></div>
+          <div class="lane q"><img src="../top/cards/sr_q.webp" alt="クイーンの塔のカード" width="600" height="835"><b>クイーン塔</b><small>横浜税関</small></div>
+          <div class="lane j"><img src="../top/cards/sr_j.webp" alt="ジャックの塔のカード" width="600" height="835"><b>ジャック塔</b><small>横浜市開港<br>記念会館</small></div>
+        </div>
+        <p class="note">※画像はイメージです</p>
+      </div>
+      <div class="facts">
+        <div><b>2人</b><small>向かい合って</small></div>
+        <div><b>約10分</b><small>1戦の目安</small></div>
+        <div><b>18枚</b><small>1人のデッキ</small></div>
+      </div>
+      <div class="btns">
+        <a class="btn btn-foil" href="../play.html" target="_blank" rel="noopener">ゲーム画面をひらく ›</a>
+        <a class="btn btn-line" href="#prep">遊び方を読む ›</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <h2 id="app-h">スマホ1台を<br>真ん中に置けば、<br>すぐ遊べる。</h2>
+      <p class="lead">スマホを横向きにして2人の間に置きます。画面が、進行役になります。</p>
+      <div class="phone"><img src="play_screen.webp" alt="ゲーム画面。手前と奥に、キング塔・クイーン塔・ジャック塔の置き場所が並ぶ" width="1688" height="780" loading="lazy"></div>
+      <ul>
+        <li><b>名前を入れる</b>2人の名前を入れて始めます</li>
+        <li><b>先攻ルーレット</b>回して、先攻を決めます</li>
+        <li><b>15秒タイマー</b>音声でカウントダウン</li>
+        <li><b>点数の集計</b>最後に、塔ごとに入力</li>
+      </ul>
+      <a class="btn btn-foil" href="../play.html" target="_blank" rel="noopener">ゲーム画面をひらく（新しいタブ） ›</a>
+      <p class="small">カウントダウンは英語の音声です。マナーモードだと音が出ないことがあります。</p>
+    </div>
+  </section>
+
+  <section id="prep" aria-labelledby="prep-h">
+    <div class="wrap">
+      <h2 id="prep-h">デッキは1人18枚。<br>2人とも同じ組み合わせ。</h2>
+      <div class="deck">
+        <div class="k"><span class="chip">K</span><br><b>キング 3枚</b><small>数字 1・1・2</small></div>
+        <div class="q"><span class="chip">Q</span><br><b>クイーン 3枚</b><small>数字 1・1・2</small></div>
+        <div class="j"><span class="chip">J</span><br><b>ジャック 3枚</b><small>数字 1・1・2</small></div>
+        <div class="n"><span class="chip">N</span><span><b>ニュートラル 9枚</b><small>数字 1が6枚、2が3枚</small></span></div>
+      </div>
+      <p class="lead">シリーズの違うカードを混ぜても、この組み合わせなら遊べます。</p>
+      <ol class="steps">
+        <li><span>自分のデッキ18枚を、よく混ぜて切ります。</span></li>
+        <li><span>相手にも切ってもらい、順番がわからない状態にします。</span></li>
+        <li><span>裏向きのまま山札にして、3枚引いて手札にします。先攻はルーレットで決めましょう。</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top:0" aria-labelledby="turn-h">
+    <div class="wrap">
+      <h2 id="turn-h">自分の番は、<br>引いて、出して、交代。</h2>
+      <div class="turn">
+        <div class="t"><b>引く</b><small>山札から<br>1枚</small></div><i>›</i>
+        <div class="t"><b>出す</b><small>好きな塔に<br>表向きで</small></div><i>›</i>
+        <div class="t"><b>交代</b><small>15秒で<br>相手の番</small></div>
+      </div>
+      <div class="timer">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="32" fill="none" stroke="#C9D4E6" stroke-width="7"/><circle cx="38" cy="38" r="32" fill="none" stroke="#E9C46A" stroke-width="7" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="60" transform="rotate(-90 38 38)"/><text x="38" y="46" text-anchor="middle" font-size="24" font-weight="900" fill="#151F3F">15</text></svg>
+        <p>持ち時間は、カードを引いたときから<b>15秒</b>。時間が来たら、自動で相手の番に切り替わります。</p>
+      </div>
+      <p class="rule-box">各塔で自分の列に置けるのは<b>4枚まで</b>。2枚目からは前のカードに重ね、右下のマークと数字が見えるようにずらします。3塔×4枚、<b>12枚ずつ出したら終了</b>です（約6分）。手札に残った3枚は使いません。</p>
+    </div>
+  </section>
+
+  <section style="background:#fff" aria-labelledby="pt-h">
+    <div class="wrap">
+      <h2 id="pt-h">1枚の点数は、<br>数字＋ボーナス。</h2>
+      <p class="lead">塔と同じモチーフのカードは＋2点、ほかのモチーフは＋1点。ニュートラルはボーナスなしです。</p>
+      <div class="matrix" role="table" aria-label="出した塔とカードのボーナス">
+        <span class="h" role="columnheader">出した塔</span><span class="h"><span class="chip k">K</span></span><span class="h"><span class="chip q">Q</span></span><span class="h"><span class="chip j">J</span></span><span class="h"><span class="chip n">N</span></span>
+        <span class="row k">キング塔</span><span class="p2">＋2</span><span class="p1">＋1</span><span class="p1">＋1</span><span class="p0">＋0</span>
+        <span class="row q">クイーン塔</span><span class="p1">＋1</span><span class="p2">＋2</span><span class="p1">＋1</span><span class="p0">＋0</span>
+        <span class="row j">ジャック塔</span><span class="p1">＋1</span><span class="p1">＋1</span><span class="p2">＋2</span><span class="p0">＋0</span>
+      </div>
+      <div class="power">
+        <div class="ncards" aria-hidden="true"><span>N1</span><span>N1</span><span>N1</span></div>
+        <div><b>横浜市民パワー <em>＋3</em></b><p>1つの塔にニュートラルを3枚以上出すと、その塔に＋3点。ボーナスのないカードも、集まれば大きな力に（1つの塔につき1回）。</p></div>
+      </div>
+      <div class="calc">
+        <p><span>キング1をキング塔へ</span><strong>1＋2＝3点</strong></p>
+        <p><span>キング1をジャック塔へ</span><strong>1＋1＝2点</strong></p>
+        <p><span>ニュートラル2をどこでも</span><strong>2点</strong></p>
+        <p><span>ニュートラル1を3枚、同じ塔へ</span><strong>3＋3＝6点</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="win-h">
+    <div class="wrap">
+      <h2 id="win-h">取った塔が<br>多い方の勝ち。</h2>
+      <p class="lead">塔ごとに合計点を比べて、高い方がその塔を取ります。</p>
+      <div class="board">
+        <div class="k"><b>キング塔</b><p class="sc"><span>8</span><small>対</small><span>6</span></p><span class="who">あなた</span></div>
+        <div class="q"><b>クイーン塔</b><p class="sc"><span>7</span><small>対</small><span>6</span></p><span class="who">あなた</span></div>
+        <div class="j"><b>ジャック塔</b><p class="sc"><span>5</span><small>対</small><span>9</span></p><span class="who op">相手</span></div>
+      </div>
+      <div class="result"><strong>2塔 対 1塔で、あなたの勝ち</strong><p>合計点は20対21で相手が上ですが、塔の数が違うときは、塔の数で決まります。</p></div>
+      <div class="judge">
+        <p><b>同点の塔</b><span>その塔と同じモチーフのカードを多く出した方が取ります。それも同じなら、だれも取りません。</span></p>
+        <p><b>塔の数が同じ</b><span>3つの塔の合計点が高い方の勝ち。それも同じなら引き分けです。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" aria-labelledby="look-h">
+    <div class="wrap">
+      <h2 id="look-h">カードの、<br>右下を見よう。</h2>
+      <div class="look">
+        <div class="c"><img src="../top/cards/ward_08.webp" alt="金沢区のカード。右下にK2" width="600" height="835" loading="lazy"></div>
+        <div>
+          <p>右下の塔のマークと数字が、ゲームで使う情報です。この金沢区のカードは「K2」。キングのカードで、数字は2です。</p>
+          <div class="marks"><span><span class="chip k">K</span>キング</span><span><span class="chip q">Q</span>クイーン</span><span><span class="chip j">J</span>ジャック</span><span><span class="chip n">N</span>ニュートラル</span></div>
+        </div>
+      </div>
+      <p class="note">※画像はイメージです</p>
+      <p class="lead">名前や写真、シリーズは勝負には関係ありません。どのシリーズのカードを混ぜても遊べます。</p>
+    </div>
+  </section>
+
+  <section class="get" aria-labelledby="get-h">
+    <div class="wrap">
+      <h2 id="get-h">カードを集めて、<br>自分のデッキをつくろう。</h2>
+      <p class="lead">スタートデッキ（横浜18区地図カード）1つで、18枚がそろいます。</p>
+      <div class="btns">
+        <a class="btn btn-foil" href="../startdeck.html">スタートデッキを見る ›</a>
+        <a class="btn btn-line" href="../play.html" target="_blank" rel="noopener">ゲーム画面をひらく ›</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="../images/logo.png" alt="">
+  <p>THE YOKOHAMA CARD（ザ・ヨコハマ・カード／略称：TYC）</p>
+  <p>© 2026 一般社団法人The Yokohama Movement</p>
+</footer>
+</body>
+</html>
