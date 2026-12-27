@@ -67,45 +67,85 @@ button,select,input{font-family:inherit}
 .k{background:var(--tk)}.q{background:var(--tq)}.j{background:var(--tj)}.n{background:var(--tn)}
 .place{display:flex;gap:12px;align-items:center;margin-top:8px}
 .place svg{flex:0 0 96px}
+.steps{display:flex;gap:4px;list-style:none;counter-reset:s}
+.steps li{flex:1;text-align:center;font-size:11px;color:#9AA7C7;border-top:4px solid #2c3b6b;padding-top:4px}
+.steps li.on{color:#fff;border-color:var(--foil);font-weight:700}
+.steps li.done{border-color:#8a7a4a}
+.sh-timer{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:10px 0 14px}
+.sh-num{font-size:84px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.sh-num.low{color:var(--warn)}
+.sh-timer span{font-size:18px;color:#C9D3EC}
+.card.step .big-btn+.big-btn{margin-top:0}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.ord{border-radius:14px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.ord span{font-size:13px;font-weight:900;letter-spacing:.2em}
+.ord b{font-size:26px;font-weight:900;line-height:1.3;word-break:break-all}
+.ord small{font-size:11px}
+.ord.first{background:var(--foil);color:var(--ink);box-shadow:0 0 0 3px #fff inset}
+.ord.second{background:var(--blue);color:#fff}
 .su-foot{font-size:12px;color:#9AA7C7;text-align:center}
 .su-foot a{color:#C9D3EC}
 </style>
 <section id="setup">
   <div class="su">
     <div class="su-head"><img src="images/logo.png" alt=""><div><p>THE YOKOHAMA CARD</p><h1>横浜三塔バトルゲーム</h1></div></div>
+    <ol class="steps" id="steps" aria-hidden="true"><li>切る</li><li>相手も切る</li><li>名前</li><li>先攻</li><li>はじめる</li></ol>
 
-    <div class="card">
-      <h2><i>1</i>2人の名前を入れる</h2>
+    <!-- 1 自分で切る -->
+    <div class="card step" id="st-shuf1">
+      <h2><i>1</i>お互いのデッキを切りましょう</h2>
+      <p class="rules">まずは<b>自分のデッキ18枚</b>を、2人いっしょに切ります。</p>
+      <div class="sh-timer"><b class="sh-num" id="sh1n">20</b><span>秒</span></div>
+      <button class="big-btn" id="sh1go" type="button">切りはじめる（20秒）</button>
+      <button class="big-btn hide" id="sh1ok" type="button">OK！ 切り終わった</button>
+    </div>
+
+    <!-- 2 相手が切る -->
+    <div class="card step hide" id="st-shuf2">
+      <h2><i>2</i>相手にデッキを渡して、切ってもらおう</h2>
+      <p class="rules">デッキを相手と交換して、<b>相手のデッキ</b>を切ります。切り終わったら、持ち主に返します。</p>
+      <div class="sh-timer"><b class="sh-num" id="sh2n">20</b><span>秒</span></div>
+      <button class="big-btn" id="sh2go" type="button">切りはじめる（20秒）</button>
+      <button class="big-btn hide" id="sh2ok" type="button">OK！ 返した</button>
+    </div>
+
+    <!-- 3 名前 -->
+    <div class="card step hide" id="st-names">
+      <h2><i>3</i>準備が整いました！ 名前を入れよう</h2>
+      <p class="rules">切ったデッキは、裏向きのまま自分の前に置いて山札にします。</p>
       <div class="names">
         <label for="n1">プレイヤー1<input id="n1" type="text" maxlength="6" placeholder="なまえ" autocomplete="off"></label>
         <label for="n2">プレイヤー2<input id="n2" type="text" maxlength="6" placeholder="なまえ" autocomplete="off"></label>
       </div>
+      <button class="big-btn" id="toRl" type="button" style="margin-top:14px">ルーレットへ</button>
     </div>
 
-    <div class="card">
-      <h2><i>2</i>ルーレットで先攻を決める</h2>
+    <!-- 4 ルーレット -->
+    <div class="card step hide" id="st-rl">
+      <h2><i>4</i>ルーレットで先攻を決める</h2>
       <div class="wheel-box">
         <div class="wheel"><span class="pin" aria-hidden="true"></span>
           <svg viewBox="0 0 300 300" aria-hidden="true"><g id="wg"></g><circle cx="150" cy="150" r="24" fill="#fff"/><circle cx="150" cy="150" r="16" fill="#151F3F"/></svg>
         </div>
         <button class="big-btn" id="spin" type="button">ルーレットを回す</button>
-        <p class="rl-out" id="rlout" aria-live="polite"></p>
+        <div class="order hide" id="order" aria-live="polite">
+          <div class="ord first"><span>先攻</span><b id="o1"></b><small>先にカードを出す</small></div>
+          <div class="ord second"><span>後攻</span><b id="o2"></b><small>あとからカードを出す</small></div>
+        </div>
+        <button class="big-btn hide" id="toPlace" type="button">決定！ 次へ</button>
       </div>
     </div>
 
-    <div class="card">
-      <h2><i>3</i>カードを混ぜて、山札をつくる</h2>
-      <p class="rules">①自分のデッキ18枚をよく混ぜて切る。②<b>相手にも切ってもらう</b>（順番がわからない状態に）。③裏向きのまま山札にして、<b>3枚引いて手札</b>にする。</p>
-    </div>
-
-    <div class="card">
-      <h2><i>4</i>スマホを横向きにして、2人の真ん中に置く</h2>
-      <p class="rules">先攻の人の側を手前にして置きます。画面の<b>左・真ん中・右</b>が、それぞれの塔です。カードは、自分の側の画面の前に塔ごとに並べます。</p>
+    <!-- 5 はじめる -->
+    <div class="card step hide" id="st-place">
+      <h2><i>5</i>手札を3枚引いて、スマホを置こう</h2>
+      <p class="rules">それぞれ山札から<b>3枚引いて手札</b>にします。スマホを<b>横向き</b>にして2人の真ん中に置き、<b id="pf"></b>さん（先攻）の側を手前にします。</p>
+      <p class="rules" style="margin-top:6px">画面に、自分から見て<b>左がクイーン塔、真ん中がキング塔、右がジャック塔</b>と出ます。カードは自分の側の画面の前に、塔ごとに並べます。</p>
       <div class="place">
         <svg viewBox="0 0 96 84" aria-hidden="true"><rect x="22" y="8" width="52" height="68" rx="5" fill="#fff" opacity=".18"/><rect x="22" y="28" width="52" height="48" rx="5" fill="#fff" opacity=".35"/><rect x="22" y="40" width="52" height="36" rx="5" fill="#fff"/><text x="62" y="72" font-size="10" font-weight="900" fill="#151F3F" text-anchor="middle">K2</text><text x="62" y="36" font-size="9" font-weight="900" fill="#151F3F" text-anchor="middle" opacity=".8">N1</text><path d="M84 70 V20" stroke="#E9C46A" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E9C46A"/></marker></defs></svg>
         <p class="rules">1枚目は自分のいちばん近くに置きます。2枚目からは、前のカードの<b>上</b>に、右下のマークと数字が見えるよう<b>少し奥へずらして</b>重ねます（1つの塔に4枚まで）。</p>
       </div>
-      <button class="big-btn" id="toGame" type="button" disabled style="margin-top:14px">ゲーム画面をひらく</button>
+      <button class="big-btn" id="toGame" type="button" style="margin-top:14px">ゲーム開始</button>
     </div>
 
     <div class="card">
@@ -187,8 +227,8 @@ button,select,input{font-family:inherit}
 (function(){
   'use strict';
   var LIMIT=15, ROUNDS=12, LEAD=0.45;
-  var TW=[{id:'K',name:'キング塔',cls:'k',same:'キング',other:'クイーン・ジャック'},
-          {id:'Q',name:'クイーン塔',cls:'q',same:'クイーン',other:'キング・ジャック'},
+  var TW=[{id:'Q',name:'クイーン塔',cls:'q',same:'クイーン',other:'キング・ジャック'},
+          {id:'K',name:'キング塔',cls:'k',same:'キング',other:'クイーン・ジャック'},
           {id:'J',name:'ジャック塔',cls:'j',same:'ジャック',other:'キング・クイーン'}];
   var ICON={K:'<svg viewBox="0 0 64 64"><g fill="#151F3F"><path d="M30.5 7h3v4h-3z"/><path d="M25 17l7-7 7 7z"/><rect x="26" y="17" width="12" height="6"/><rect x="24" y="23" width="16" height="31"/><rect x="9" y="38" width="15" height="16"/><rect x="40" y="38" width="15" height="16"/><rect x="6" y="54" width="52" height="4" rx="1"/></g></svg>',
             Q:'<svg viewBox="0 0 64 64"><g fill="#151F3F"><rect x="31" y="5" width="2" height="5"/><path d="M25 19a7 8 0 0 1 14 0z"/><rect x="24" y="19" width="16" height="3"/><rect x="26" y="22" width="12" height="32"/><path d="M8 54V44h6v-4h12v14z"/><path d="M38 54V40h12v4h6v10z"/><rect x="6" y="54" width="52" height="4" rx="1"/></g></svg>',
@@ -227,23 +267,52 @@ button,select,input{font-family:inherit}
   })();
   function readNames(){names=[($('n1').value||'').trim()||'プレイヤー1',($('n2').value||'').trim()||'プレイヤー2'];labels.forEach(function(t,i){t.textContent=names[i%2];});}
   readNames();
-  $('n1').addEventListener('input',function(){readNames();resetFirst();});
-  $('n2').addEventListener('input',function(){readNames();resetFirst();});
-  function resetFirst(){if(first>=0){first=-1;$('rlout').textContent='';$('toGame').disabled=true;}}
+  $('n1').addEventListener('input',readNames);
+  $('n2').addEventListener('input',readNames);
+
+  /* 手順の切り替え */
+  var STEPS=['st-shuf1','st-shuf2','st-names','st-rl','st-place'];
+  function goStep(i){
+    STEPS.forEach(function(id,k){$(id).classList.toggle('hide',k!==i);});
+    var li=$('steps').children;for(var k=0;k<li.length;k++)li[k].className=k<i?'done':(k===i?'on':'');
+    try{window.scrollTo(0,0);}catch(e){}
+  }
+  /* 20秒のシャッフルタイマー */
+  var shT=null;
+  function shuffle(n,next){
+    var go=$('sh'+n+'go'),ok=$('sh'+n+'ok'),num=$('sh'+n+'n');
+    go.addEventListener('click',function(){
+      prime();go.classList.add('hide');ok.classList.remove('hide');
+      var t0=performance.now(),last=null;clearInterval(shT);
+      shT=setInterval(function(){
+        var rem=20-(performance.now()-t0)/1000,w=Math.max(0,Math.ceil(rem));
+        num.textContent=w;num.classList.toggle('low',rem<=5);
+        if(w!==last){last=w;if(w<=3&&w>0)beep(880,.1,.15);}
+        if(rem<=0){clearInterval(shT);beep(660,.4,.2);buzz(200);ok.textContent='時間です！ OKで次へ';}
+      },100);
+    });
+    ok.addEventListener('click',function(){clearInterval(shT);next();});
+  }
+  shuffle(1,function(){goStep(1);});
+  shuffle(2,function(){goStep(2);});
+  $('toRl').addEventListener('click',function(){readNames();goStep(3);});
   $('spin').addEventListener('click',function(){
     readNames();prime();
-    var btn=this;btn.disabled=true;$('rlout').textContent='';
-    var seg=Math.floor(Math.random()*8), target=360-(seg*45+22.5)+ (Math.random()*30-15);
+    var btn=this;btn.disabled=true;$('order').classList.add('hide');$('toPlace').classList.add('hide');
+    var seg=Math.floor(Math.random()*8), target=360-(seg*45+22.5)+(Math.random()*30-15);
     rot=rot-(rot%360)+360*6+target;
     var g=$('wg'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     g.style.transition=reduce?'none':'transform 3.2s cubic-bezier(.17,.67,.2,1)';
     g.style.transform='rotate('+rot+'deg)';
     setTimeout(function(){
       first=seg%2;
-      $('rlout').textContent='先攻は '+names[first]+' さん！';
-      beep(880,.25,.18);btn.disabled=false;btn.textContent='もう一度回す';$('toGame').disabled=false;
+      $('o1').textContent=names[first];$('o2').textContent=names[1-first];
+      $('order').classList.remove('hide');$('toPlace').classList.remove('hide');
+      beep(880,.25,.18);btn.disabled=false;btn.textContent='もう一度回す';
     },reduce?50:3300);
   });
+  $('toPlace').addEventListener('click',function(){$('pf').textContent=names[first];goStep(4);});
+  goStep(0);
 
   /* ---------- ゲーム ---------- */
   var S=null, timer=null;
@@ -328,7 +397,7 @@ button,select,input{font-family:inherit}
     for(var p=0;p<2;p++){var cd=$('cd'+p);if(cd){cd.textContent=w;cd.classList.toggle('low',rem<=5);}}
     var rg=$('rg'+seatOf(S.who));if(rg){rg.style.width=(100*el/LIMIT)+'%';rg.style.background=rem<=5?'var(--warn)':'var(--go)';}
     if(rem<=7&&!S.spk.warm){S.spk.warm=1;try{if(soundOn){var wu=new SpeechSynthesisUtterance('.');wu.volume=0;wu.rate=2;if(voice)wu.voice=voice;speechSynthesis.speak(wu);}}catch(e){}}
-    for(var n=5;n>=1;n--){if(!S.spk[n]&&rem<=n+LEAD&&rem>n-1+LEAD){S.spk[n]=1;if(!say(String(n)))beep(880,.12,.18);}}
+    for(var n=5;n>=1;n--){var ld=n===5?LEAD-0.25:LEAD;if(!S.spk[n]&&rem<=n+ld&&rem>n-1+LEAD){S.spk[n]=1;if(!say(String(n)))beep(880,.12,.18);}}
     if(!S.spk.end&&rem<=LEAD){S.spk.end=1;if(!say(last()?'Finish!':'Next!'))beep(440,.35,.22);}
   }
   function togglePause(){
@@ -395,7 +464,7 @@ button,select,input{font-family:inherit}
   function quit(){
     stopT();try{speechSynthesis.cancel();}catch(e){}releaseAwake();
     try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
-    $('game').classList.add('hide');$('setup').classList.remove('hide');
+    $('game').classList.add('hide');$('setup').classList.remove('hide');goStep(0);$('sh1go').classList.remove('hide');$('sh1ok').classList.add('hide');$('sh1n').textContent='20';$('sh2go').classList.remove('hide');$('sh2ok').classList.add('hide');$('sh2n').textContent='20';$('sh1ok').textContent='OK！ 切り終わった';$('sh2ok').textContent='OK！ 返した';
   }
   $('toGame').addEventListener('click',function(){if(first>=0)openGame();});
   $('bPause').addEventListener('click',togglePause);
