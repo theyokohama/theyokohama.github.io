@@ -85,6 +85,62 @@ button,select,input{font-family:inherit}
 .ord.second{background:var(--blue);color:#fff}
 .su-foot{font-size:12px;color:#9AA7C7;text-align:center}
 .su-foot a{color:#C9D3EC}
+/* 絵で伝える部分 */
+.scene{display:flex;justify-content:center;gap:34px;background:#141d3d;border-radius:12px;padding:46px 10px 14px;margin:10px 0 4px;position:relative;overflow:hidden}
+.pl{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#C9D3EC}
+.deck{position:relative;width:62px;height:87px;--b:#E9C46A;--c:#8A6A1E}
+.deck.b{--b:#6DB3EA;--c:#1E3B82}
+.deck i{position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,transparent 42%,var(--b) 42% 58%,transparent 58%),var(--c);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.deck i:nth-child(1){z-index:1;transform:translate(3px,3px)}
+.deck i:nth-child(2){z-index:3}
+.deck i.m{z-index:2}
+/* 後ろから束を抜いて前に重ねる「シャッシャッ」 */
+@keyframes cut{0%{transform:translate(0,0);z-index:0}42%{transform:translate(5px,-40px) rotate(5deg);z-index:0}50%{transform:translate(5px,-40px) rotate(3deg);z-index:6}88%,100%{transform:translate(0,0);z-index:6}}
+.deck i.m{animation:cut 1.5s ease-in-out infinite}
+.deck i.m:nth-child(4){animation-delay:.5s}
+.deck i.m:nth-child(5){animation-delay:1s}
+.go .deck i.m{animation-duration:.54s}
+.go .deck i.m:nth-child(4){animation-delay:.18s}
+.go .deck i.m:nth-child(5){animation-delay:.36s}
+.end .deck i.m{animation:none}
+/* デッキの交換 */
+@keyframes toR{0%,18%{transform:translate(0,0)}50%,82%{transform:translate(var(--w),0)}100%{transform:translate(var(--w),0)}}
+@keyframes toL{0%,18%{transform:translate(0,0)}50%,82%{transform:translate(calc(var(--w)*-1),0)}100%{transform:translate(calc(var(--w)*-1),0)}}
+#sc2{--w:122px;gap:60px;padding-top:26px}
+#sc2 .arw{position:absolute;left:50%;top:50%;width:44px;height:40px;margin:-32px 0 0 -22px}
+#sc2:not(.go):not(.end) .deck i.m{animation:none}
+#sc2:not(.go):not(.end) .pl:nth-of-type(1) .deck{animation:toR 2.8s ease-in-out infinite;z-index:2}
+#sc2:not(.go):not(.end) .pl:nth-of-type(2) .deck{animation:toL 2.8s ease-in-out infinite}
+#sc2.go{padding-top:46px}
+#sc2.go .arw{visibility:hidden}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pn{background:#141d3d;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pn svg{width:100%;height:auto;display:block}
+.pn b{font-size:14px;font-weight:900;line-height:1.45}
+.pn small{font-size:12px;color:#C9D3EC;line-height:1.5}
+.pn.wide{grid-column:1/-1;display:grid;grid-template-columns:124px 1fr;gap:6px 12px;align-items:center;position:relative;padding-bottom:22px}
+.stk{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.55;color:#DDE4F5}
+.stk li{padding-left:16px;position:relative}
+.stk li::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--foil)}
+.stk b{font-size:inherit;color:#fff}
+.imgnote{position:absolute;right:10px;bottom:5px;font-size:10px;color:#9AA7C7}
+@keyframes d2{0%,14%{opacity:0;transform:translateY(-46px)}22%,100%{opacity:1;transform:none}}
+@keyframes d3{0%,34%{opacity:0;transform:translateY(-46px)}42%,100%{opacity:1;transform:none}}
+@keyframes d4{0%,54%{opacity:0;transform:translateY(-46px)}62%,100%{opacity:1;transform:none}}
+.d2{animation:d2 6.5s ease-out infinite}.d3{animation:d3 6.5s ease-out infinite}.d4{animation:d4 6.5s ease-out infinite}
+.pts{display:flex;flex-direction:column;gap:8px}
+.pt{display:grid;grid-template-columns:auto 14px auto 1fr;align-items:center;gap:8px;background:#141d3d;border-radius:10px;padding:8px 12px;font-size:12.5px;color:#DDE4F5}
+.pt .cs{display:flex;gap:3px}
+.mc,.mt{font-style:normal}
+.mc{width:30px;height:42px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:900;font-size:15px;border:2px solid #fff}
+.mt{height:42px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:3px;color:var(--ink);font-weight:900;font-size:12px;white-space:nowrap}
+.mc svg,.mt svg{width:22px;height:22px}
+.pt .p{justify-self:end;text-align:right;line-height:1.35}
+.pt .p b{display:block;font-size:20px;font-weight:900;color:var(--foil)}
+.more{margin-top:12px;font-size:13px}
+.more summary{cursor:pointer;color:#C9D3EC;padding:6px 0;font-weight:700}
+.act{display:inline-flex;align-items:center;gap:6px;font-weight:900}
+.act svg{height:34px;width:auto}
 </style>
 <section id="setup">
   <div class="su">
@@ -95,6 +151,7 @@ button,select,input{font-family:inherit}
     <div class="card step" id="st-shuf1">
       <h2><i>1</i>お互いのデッキを切りましょう</h2>
       <p class="rules">まずは<b>自分のデッキ18枚</b>を、2人いっしょに切ります。</p>
+      <div class="scene" id="sc1" aria-hidden="true"><div class="pl"><div class="deck"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div>自分</div><div class="pl"><div class="deck b"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div>相手</div></div>
       <div class="sh-timer"><b class="sh-num" id="sh1n">20</b><span>秒</span></div>
       <button class="big-btn" id="sh1go" type="button">切りはじめる（20秒）</button>
       <button class="big-btn hide" id="sh1ok" type="button">OK！ 切り終わった</button>
@@ -103,7 +160,8 @@ button,select,input{font-family:inherit}
     <!-- 2 相手が切る -->
     <div class="card step hide" id="st-shuf2">
       <h2><i>2</i>相手にデッキを渡して、切ってもらおう</h2>
-      <p class="rules">デッキを相手と交換して、<b>相手のデッキ</b>を切ります。切り終わったら、持ち主に返します。</p>
+      <p class="rules">デッキを交換して、<b>相手のデッキ</b>を切ります。切り終わったら、持ち主に返します。</p>
+      <div class="scene" id="sc2" aria-hidden="true"><div class="pl"><div class="deck"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span id="sw1">自分</span></div><div class="pl"><div class="deck b"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span id="sw2">相手</span></div><svg class="arw" viewBox="0 0 44 40" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h32M29 5l8 7-8 7M39 29H7M15 22l-8 7 8 7"/></svg></div>
       <div class="sh-timer"><b class="sh-num" id="sh2n">20</b><span>秒</span></div>
       <button class="big-btn" id="sh2go" type="button">切りはじめる（20秒）</button>
       <button class="big-btn hide" id="sh2ok" type="button">OK！ 返した</button>
@@ -139,23 +197,37 @@ button,select,input{font-family:inherit}
     <!-- 5 はじめる -->
     <div class="card step hide" id="st-place">
       <h2><i>5</i>手札を3枚引いて、スマホを置こう</h2>
-      <p class="rules">それぞれ山札から<b>3枚引いて手札</b>にします。スマホを<b>横向き</b>にして2人の真ん中に置き、<b id="pf"></b>さん（先攻）の側を手前にします。</p>
-      <p class="rules" style="margin-top:6px">画面の<b>真ん中がキング塔</b>。クイーン塔とジャック塔は、<b>同じ塔どうしが向かい合う</b>ように並びます。カードは自分の側の画面の前に、塔ごとに並べます。</p>
-      <div class="place">
-        <svg viewBox="0 0 96 84" aria-hidden="true"><rect x="22" y="8" width="52" height="68" rx="5" fill="#fff" opacity=".18"/><rect x="22" y="28" width="52" height="48" rx="5" fill="#fff" opacity=".35"/><rect x="22" y="40" width="52" height="36" rx="5" fill="#fff"/><text x="62" y="72" font-size="10" font-weight="900" fill="#151F3F" text-anchor="middle">K2</text><text x="62" y="36" font-size="9" font-weight="900" fill="#151F3F" text-anchor="middle" opacity=".8">N1</text><path d="M84 70 V20" stroke="#E9C46A" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E9C46A"/></marker></defs></svg>
-        <p class="rules">1枚目は自分のいちばん近くに置きます。2枚目からは、前のカードの<b>上</b>に、右下のマークと数字が見えるよう<b>少し奥へずらして</b>重ねます（1つの塔に4枚まで）。</p>
+      <div class="panels">
+        <div class="pn"><svg viewBox="4 6 176 90" aria-hidden="true"><rect x="14" y="27" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><rect x="11" y="24" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><rect x="8" y="21" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><path d="M50 44h18M62 37l7 7-7 7" fill="none" stroke="#E9C46A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-20 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#E9C46A" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text></g><g transform="rotate(0 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#D3D9E2" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">N1</text></g><g transform="rotate(20 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#6DB3EA" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">J1</text></g></svg><b>山札から3枚引く</b><small>これが手札になります</small></div>
+        <div class="pn"><svg viewBox="0 0 160 126" aria-hidden="true"><rect x="43" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="70" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="97" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="34" y="43" width="92" height="40" rx="6" fill="#0d1530" stroke="#fff" stroke-width="3"/><rect x="40.0" y="67" width="25" height="11" rx="2" fill="#EE8FAE"/><rect x="40.0" y="48" width="25" height="11" rx="2" fill="#EE8FAE"/><text x="52.5" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">Q</text><text transform="rotate(180 52.5 53.5)" x="52.5" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">Q</text><rect x="67.5" y="67" width="25" height="11" rx="2" fill="#E9C46A"/><rect x="67.5" y="48" width="25" height="11" rx="2" fill="#E9C46A"/><text x="80.0" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">K</text><text transform="rotate(180 80.0 53.5)" x="80.0" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">K</text><rect x="95.0" y="67" width="25" height="11" rx="2" fill="#6DB3EA"/><rect x="95.0" y="48" width="25" height="11" rx="2" fill="#6DB3EA"/><text x="107.5" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">J</text><text transform="rotate(180 107.5 53.5)" x="107.5" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">J</text><g fill="#E9C46A"><circle cx="16" cy="101" r="6"/><path d="M5 120a11 11 0 0 1 22 0z"/></g><g fill="#6DB3EA" transform="rotate(180 144 18)"><circle cx="144" cy="13" r="6"/><path d="M133 32a11 11 0 0 1 22 0z"/></g></svg><b>スマホを横にして真ん中へ</b><small>手前は先攻の<span id="pf"></span>さん。カードは自分側の、同じ色の塔の前に置きます</small></div>
+        <div class="pn wide"><svg viewBox="0 0 170 236" role="img" aria-label="1枚目のK2がいちばん下。その上にN1、K1、Q1の順に、右下の数字が見えるように上へずらして重ねた図"><g class="d1"><rect x="34" y="84" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="92" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 168l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 198h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="201" width="38" height="19" rx="4" fill="#E9C46A"/><text x="111" y="216" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text><circle cx="17" cy="210" r="10" fill="#fff"/><text x="17" y="215" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">1</text></g><g class="d2"><rect x="34" y="58" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="66" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 142l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 172h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="175" width="38" height="19" rx="4" fill="#D3D9E2"/><text x="111" y="190" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">N1</text><circle cx="17" cy="184" r="10" fill="#fff"/><text x="17" y="189" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">2</text></g><g class="d3"><rect x="34" y="32" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="40" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 116l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 146h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="149" width="38" height="19" rx="4" fill="#E9C46A"/><text x="111" y="164" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">K1</text><circle cx="17" cy="158" r="10" fill="#fff"/><text x="17" y="163" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">3</text></g><g class="d4"><rect x="34" y="6" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="14" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 90l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 120h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="123" width="38" height="19" rx="4" fill="#EE8FAE"/><text x="111" y="138" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">Q1</text><circle cx="17" cy="132" r="10" fill="#fff"/><text x="17" y="137" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">4</text></g><path d="M152 214V112M144 122l8-11 8 11" fill="none" stroke="#E9C46A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <ol class="stk">
+            <li><b>1枚目がいちばん下</b>。自分の近くに置きます。</li>
+            <li><b>次のカードは、その上に重ねます</b>。</li>
+            <li>下のカードの<b>右下の数字が見える</b>ように、少しスマホ側へずらします。</li>
+            <li>1つの塔に<b>4枚まで</b>。</li>
+          </ol>
+          <span class="imgnote">※画像はイメージです</span>
+        </div>
       </div>
       <button class="big-btn" id="toGame" type="button" style="margin-top:14px">ゲーム開始</button>
     </div>
 
     <div class="card">
-      <h2>ルールのおさらい</h2>
+      <h2>点数のつけ方</h2>
+      <div class="pts">
+        <div class="pt"><span class="cs"><i class="mc k" data-ic="K"></i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">同じモチーフ<b>＋2</b></span></div>
+        <div class="pt"><span class="cs"><i class="mc q" data-ic="Q"></i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">ほかのモチーフ<b>＋1</b></span></div>
+        <div class="pt"><span class="cs"><i class="mc n">N</i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">ボーナスなし<b>＋0</b></span></div>
+        <div class="pt"><span class="cs"><i class="mc n">N</i><i class="mc n">N</i><i class="mc n">N</i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">横浜市民パワー<b>＋3</b></span></div>
+      </div>
+      <details class="more"><summary>ルールを文字で読む</summary>
       <p class="rules">
         デッキはよく切り、相手にも切ってもらってから山札にします。はじめの手札は3枚。自分の番は、山札から1枚引いて、<b>15秒</b>の間に1枚を表向きで出します。2人で12回ずつ出したら終わり。<br>
         <b>1枚の点数＝数字＋ボーナス</b>：塔と同じモチーフ<b>＋2</b>、ほかのモチーフ<b>＋1</b>、N（ニュートラル）は＋0。<br>
         <b>横浜市民パワー</b>：1つの塔にNを3枚以上出すと、その塔に<b>＋3点</b>（1つの塔につき1回）。<br>
         塔ごとに合計が高い方がその塔を取ります（同点なら、その塔と同じモチーフのカードが多い方）。取った塔が多い方の勝ち。同じ数なら3つの塔の合計点で決めます。
-      </p>
+      </p></details>
     </div>
     <p class="su-foot"><a href="santo-game.html" target="_blank" rel="noopener">くわしい遊び方（ルールのページ）</a>　／　© 2026 一般社団法人The Yokohama Movement</p>
   </div>
@@ -282,13 +354,13 @@ button,select,input{font-family:inherit}
   function shuffle(n,next){
     var go=$('sh'+n+'go'),ok=$('sh'+n+'ok'),num=$('sh'+n+'n');
     go.addEventListener('click',function(){
-      prime();go.classList.add('hide');ok.classList.remove('hide');
+      prime();go.classList.add('hide');ok.classList.remove('hide');$('sc'+n).classList.add('go');if(n===2){$('sw1').textContent='相手が切る';$('sw2').textContent='自分が切る';}
       var t0=performance.now(),last=null;clearInterval(shT);
       shT=setInterval(function(){
         var rem=20-(performance.now()-t0)/1000,w=Math.max(0,Math.ceil(rem));
         num.textContent=w;num.classList.toggle('low',rem<=5);
         if(w!==last){last=w;if(w<=3&&w>0)beep(880,.1,.15);}
-        if(rem<=0){clearInterval(shT);beep(660,.4,.2);buzz(200);ok.textContent='時間です！ OKで次へ';}
+        if(rem<=0){clearInterval(shT);$('sc'+n).classList.remove('go');$('sc'+n).classList.add('end');beep(660,.4,.2);buzz(200);ok.textContent='時間です！ OKで次へ';}
       },100);
     });
     ok.addEventListener('click',function(){clearInterval(shT);next();});
@@ -312,6 +384,8 @@ button,select,input{font-family:inherit}
     },reduce?50:3300);
   });
   $('toPlace').addEventListener('click',function(){$('pf').textContent=names[first];goStep(4);});
+  [].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.innerHTML=ICON[e.getAttribute('data-ic')]+e.textContent;});
+  function sceneReset(){['sc1','sc2'].forEach(function(i){$(i).classList.remove('go','end');});$('sw1').textContent='自分';$('sw2').textContent='相手';}
   goStep(0);
 
   /* ---------- ゲーム ---------- */
@@ -341,6 +415,7 @@ button,select,input{font-family:inherit}
     }
     var d=$('dots');d.innerHTML='';for(var i=0;i<ROUNDS;i++)d.appendChild(document.createElement('i'));
   }
+  var ACT='<svg viewBox="0 0 132 40" role="img" aria-label="1枚引いて、表向きで出す"><rect x="6" y="6" width="22" height="31" rx="3" fill="#1E3B82" stroke="#fff" stroke-width="2"/><rect x="2" y="2" width="22" height="31" rx="3" fill="#1E3B82" stroke="#fff" stroke-width="2"/><text x="33" y="26" font-size="13" font-weight="900" fill="#fff">引く</text><path d="M64 21h9M69 16l5 5-5 5" fill="none" stroke="#E9C46A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="4" width="22" height="31" rx="3" fill="#fff"/><text x="91" y="24" font-size="11" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text><text x="106" y="26" font-size="13" font-weight="900" fill="#fff">出す</text></svg>';
   function statusHTML(p){
     if(S.phase==='ready'){
       return p===F?'<div class="start"><span class="msg">'+esc(P[F])+'さん（先攻）から。<br>押したらすぐ15秒です</span><button type="button" class="goBtn">スタート</button></div>'
@@ -350,7 +425,7 @@ button,select,input{font-family:inherit}
     var me=seatOf(S.who)===p;
     return '<div class="who"><b>'+esc(P[p])+'</b><span>'+(p===F?'先攻':'後攻')+'</span></div>'+
            '<div class="cd" id="cd'+p+'">'+LIMIT+'</div>'+
-           '<div class="msg" id="ms'+p+'">'+(me?'あなたの番！<br>引いて、表向きで置く':'相手の番')+'</div>';
+           '<div class="msg" id="ms'+p+'">'+(me?'あなたの番！<br><span class="act">'+ACT+'</span>':'相手の番')+'</div>';
   }
   function render(){
     var scoring=S.phase==='score';
@@ -466,7 +541,7 @@ button,select,input{font-family:inherit}
   function quit(){
     stopT();try{speechSynthesis.cancel();}catch(e){}releaseAwake();
     try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
-    $('game').classList.add('hide');$('setup').classList.remove('hide');goStep(0);$('sh1go').classList.remove('hide');$('sh1ok').classList.add('hide');$('sh1n').textContent='20';$('sh2go').classList.remove('hide');$('sh2ok').classList.add('hide');$('sh2n').textContent='20';$('sh1ok').textContent='OK！ 切り終わった';$('sh2ok').textContent='OK！ 返した';
+    $('game').classList.add('hide');$('setup').classList.remove('hide');sceneReset();goStep(0);$('sh1go').classList.remove('hide');$('sh1ok').classList.add('hide');$('sh1n').textContent='20';$('sh2go').classList.remove('hide');$('sh2ok').classList.add('hide');$('sh2n').textContent='20';$('sh1ok').textContent='OK！ 切り終わった';$('sh2ok').textContent='OK！ 返した';
   }
   $('toGame').addEventListener('click',function(){if(first>=0)openGame();});
   $('bPause').addEventListener('click',togglePause);
