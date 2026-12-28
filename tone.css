@@ -1,0 +1,74 @@
+/* 新しいトップページのトーンに、各ページを揃える共通スタイル（各ページのstyleの後に読み込む） */
+:root{--mist:#EEF3FA;--line:#C9D4E6}
+/* ヘッダー */
+.hdr.site-hdr::before,.hdr.site-hdr::after{content:none}
+.hdr.site-hdr{background:rgba(238,243,250,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 #C9D4E6;padding:10px 20px 6px}
+.hdr-in{margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:0 12px}
+.hdr .brand{display:flex;align-items:center;text-decoration:none;color:#151F3F;gap:9px}
+.hdr .brand img{width:44px;height:44px;border-radius:50%;display:block}
+.hdr .brand span{color:#151F3F;font-weight:900;font-size:18px;line-height:1.05;letter-spacing:.01em}
+.hdr-act{display:flex;align-items:center;gap:8px}
+.hdr-shop{border:1.5px solid #151F3F;border-radius:999px;padding:3px 13px;font-size:13px;font-weight:700;color:#151F3F;text-decoration:none;white-space:nowrap}
+.hdr .nav-btn{background:none;color:#151F3F;margin-right:-8px}
+.hdr .nav-btn:hover{background:rgba(21,31,63,.08)}
+.hdr-links{display:flex;justify-content:center;gap:18px;list-style:none;margin:2px 0 0;padding:0;font-size:12.5px;font-weight:700;line-height:1.8}
+.hdr-links a{color:#151F3F;text-decoration:none;display:block;padding:2px 0 3px;border-bottom:2px solid transparent;white-space:nowrap}
+.hdr-links a[aria-current]{border-color:#151F3F}
+[id]{scroll-margin-top:108px}
+/* ヒーロー：明るい背景に、金の横浜市の輪郭 */
+.hero,.story-top{position:relative;isolation:isolate;overflow:hidden;background:#EEF3FA;color:#151F3F}
+.hero::before,.story-top::before{content:"";position:absolute;inset:auto;z-index:-1;opacity:1;right:-48px;top:12px;width:140px;height:185px;background:url(images/yoko_outline.svg) center/contain no-repeat;-webkit-mask:none;mask:none;pointer-events:none}
+.hero:has(.visual)::before{display:none}
+.hero:has(.hero-pr)::before{width:200px;height:264px;right:-22px;top:18px}
+.hero .visual{margin:46px auto 34px}
+.hero .visual::before{content:"";position:absolute;z-index:-1;left:50%;top:-38px;bottom:-38px;width:100%;transform:translateX(-50%);background:url(images/yoko_outline.svg) center/contain no-repeat}
+.hero .imgnote{position:relative;margin-top:-26px}
+.hero .imgnote+*{margin-top:22px}
+.hero h1,.hero .ttl,.hero .lead,.hero .lead strong{color:#151F3F}
+.hero h1,.story-top h1{font-weight:900;letter-spacing:.01em}
+.hero .ttl .l2,.hero h1 .pd{text-shadow:none}
+.hero .ttl .l1,.hero h1 .nm{letter-spacing:.02em}
+.hero .lead{color:#33405F}
+.crumb,.crumb a{color:#4A5573}
+.foil-edge{display:none}
+.hero .ribbon{background:#151F3F;color:#fff}
+.hero .imgnote,.hero .hero-pr figcaption,.hero .cta-note{color:#4A5573}
+.hero .prize em{color:#3C5FB5}
+.hero .price b{color:#151F3F}
+.hero .chips span{background:#fff;border-color:#C9D4E6}
+.hero .visual img,.hero-pr img{filter:drop-shadow(0 12px 18px rgba(21,31,63,.24))}
+.hero .visual .panel{background:none;box-shadow:none;padding:0}
+.hero .visual .panel img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px rgba(21,31,63,.24))}
+/* 見出しと面 */
+h2,.hd h2{font-weight:900;letter-spacing:0}
+.hd small{display:none}
+.step,.feats li,.shop,.quiz img,.si,.movie{box-shadow:0 6px 18px rgba(21,31,63,.08)}
+/* ボタン：トップと同じ丸ボタン */
+.btn{border-radius:999px;font-weight:900}
+.btn-foil,.cta{background:#E9C46A;color:#151F3F;box-shadow:0 4px 0 #B8923A}
+.btn-foil:active,.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #B8923A}
+.sns{border-radius:999px}
+/* 締めの面とフッター */
+.contact,.apply{background-color:#151F3F}
+.ftr{background:#151F3F;border-top:1px solid rgba(255,255,255,.12)}
+/* カードの特徴：追従する小さなカード */
+.mini{top:92px}
+.point[id]{scroll-margin-top:262px}
+/* 想い */
+.story-top{padding:34px 0 40px}
+.story-top h1{font-size:38px;line-height:1.3}
+.story-top::before{width:104px;height:137px;right:-26px;top:4px}
+.story-top{min-height:200px}
+.kids{background:#EEF3FA;color:#151F3F}
+.kids h2,.kids p{color:#151F3F}
+@media (min-width:760px){
+  .hdr.site-hdr{padding:12px 28px}
+  .hdr-in{max-width:1080px;flex-wrap:nowrap}
+  .hdr-links{font-size:14px;gap:26px;margin:0}
+  .hero::before{right:calc(50% - 360px);width:165px;height:218px;top:24px}
+  .hero:has(.hero-pr)::before{right:calc(50% - 372px);width:270px;height:356px}
+  .story-top::before{right:calc(50% - 340px);width:170px;height:225px;top:6px}
+}
+@media (max-width:759px){.hdr-in{flex-wrap:wrap;row-gap:0}.hdr-links{flex:1 0 100%;order:3}}
+@media (max-width:359px){.hdr .brand span{font-size:15px}.hdr-links{gap:12px}}
+@media (max-width:374px){.hdr.site-hdr{padding-left:14px;padding-right:14px}.hdr-in{column-gap:6px}.hdr .brand{gap:6px}.hdr .brand img{width:36px;height:36px}.hdr .brand span{font-size:14px}.hdr-shop{padding:2px 9px;font-size:12px}.hero::before{opacity:.45}}

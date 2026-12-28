@@ -238,6 +238,7 @@ a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(
   gtag('js', new Date());
   gtag('config', 'G-2EPR92X772');
 </script>
+<link rel="stylesheet" href="tone.css">
 </head>
 <body>
 
@@ -262,13 +263,11 @@ a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(
 </div>
 
 <!-- ヘッダー（現行と同じ） -->
-<header class="site-hdr" style="background:#3C5FB5;padding:12px 20px">
-  <div style="max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px">
-    <a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff">
-      <img src="images/logo.png" alt="" style="width:36px;height:36px;border-radius:50%">
-      <span style="font-weight:700;font-size:15px;letter-spacing:.06em;color:#fff">THE YOKOHAMA CARD</span>
-    </a>
-    <button class="nav-btn" id="nav-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<header class="hdr site-hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="images/logo.png" alt=""><span>THE YOKOHAMA<br>CARD</span></a>
+    <ul class="hdr-links"><li><a href="./">ホーム</a></li><li><a href="story.html" aria-current="page">想い</a></li><li><a href="features.html">特徴</a></li><li><a href="startdeck.html">スタートデッキ</a></li><li><a href="pr.html">PRカード</a></li></ul>
+    <div class="hdr-act"><a class="hdr-shop" href="https://yokohamacard.base.shop/" target="_blank" rel="noopener">ショップ</a><button class="nav-btn" id="nav-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
   </div>
 </header>
 
@@ -319,16 +318,16 @@ a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(
       <p class="lead">横浜の場所・人・出来事を描くトレーディングカードです。カードを手にした人が、その場所に実際に行ってみたくなる。そんなきっかけを作ります。</p>
     </div>
     <div class="rail" tabindex="0" role="region" aria-label="カード一覧（横にスクロールできます）">
-      <img loading="lazy" src="images/hist_01.webp" alt="鉄道創業の地" width="600" height="834">
-      <img loading="lazy" src="images/card_04.webp" alt="横浜市開港記念会館（The Jack）" width="600" height="834">
-      <img src="images/hist_03.webp" alt="日本で最初のガス灯" width="600" height="834">
-      <img loading="lazy" src="images/card_01.webp" alt="万国橋からのみなとみらい" width="600" height="834">
-      <img loading="lazy" src="images/hist_04.webp" alt="近代のパン発祥の地" width="600" height="834">
-      <img loading="lazy" src="images/card_03.webp" alt="横浜税関（The Queen）" width="600" height="834">
-      <img loading="lazy" src="images/hist_02.webp" alt="日刊新聞発祥の地" width="600" height="834">
-      <img loading="lazy" src="images/card_05.webp" alt="神奈川県庁本庁舎（The King）" width="600" height="834">
-      <img loading="lazy" src="images/card_02.webp" alt="横浜赤レンガ倉庫" width="600" height="834">
-      <img loading="lazy" src="images/card_06.webp" alt="横浜市庁舎" width="600" height="834">
+      <img loading="lazy" src="top/cards/ward_04.webp" alt="中区" width="600" height="835">
+      <img loading="lazy" src="top/cards/sr_k.webp" alt="キングの塔（神奈川県庁本庁舎）" width="600" height="835">
+      <img loading="lazy" src="top/cards/ward_03.webp" alt="西区" width="600" height="835">
+      <img loading="lazy" src="top/cards/sr_q.webp" alt="クイーンの塔（横浜税関）" width="600" height="835">
+      <img loading="lazy" src="top/cards/ward_08.webp" alt="金沢区" width="600" height="835">
+      <img loading="lazy" src="top/cards/sr_j.webp" alt="ジャックの塔（横浜市開港記念会館）" width="600" height="835">
+      <img loading="lazy" src="top/cards/ward_01.webp" alt="鶴見区" width="600" height="835">
+      <img loading="lazy" src="top/cards/ward_09.webp" alt="港北区" width="600" height="835">
+      <img loading="lazy" src="top/cards/ward_10.webp" alt="戸塚区" width="600" height="835">
+      <img loading="lazy" src="top/cards/ward_13.webp" alt="緑区" width="600" height="835">
     </div>
     <p class="rail-hint">横にスクロールしてカードを見る</p>
     <p class="rail-note">※掲載カードはイメージです</p>
@@ -345,7 +344,7 @@ a.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(
           <p>小学生でも読めるように。説明文は、その場所の歴史や見どころを3行にぎゅっとまとめています。</p>
         </li>
         <li>
-          <img class="fan3" src="images/fan_santo.webp" alt="横浜三塔のカード：キング・ジャック・クイーン" width="1200" height="711" loading="lazy">
+          <img class="fan3" src="images/fan_santo_sr.webp" alt="横浜三塔のカード：キング・ジャック・クイーン" width="1200" height="711" loading="lazy">
           <h3>横浜三塔で、遊べるカードに</h3>
           <p>キング・クイーン・ジャックの「横浜三塔」をモチーフにしたマークと数字が、右下に入っています。友達と遊べる「横浜三塔バトルゲーム」のルールも公開しています。</p>
           <a class="tlink" href="santo-game.html">横浜三塔バトルゲームの遊び方を見る ›</a>
