@@ -112,6 +112,7 @@ a{color:inherit}
 .foot{background:#0E1530;color:#C9D4E6;text-align:center;padding:36px 20px 70px;font-size:13px;line-height:2}
 .foot img{width:44px;height:44px;border-radius:50%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#cardName{text-shadow:0 0 3px #EEF3FA,0 0 3px #EEF3FA,0 0 6px #EEF3FA,0 0 6px #EEF3FA,0 0 10px #EEF3FA}
 </style>
 </head>
 <body>
@@ -278,7 +279,7 @@ function runSplash(){
   const tail=[...Array(12)].map(()=>({u:rnd()*1.4,v:.3+rnd()*.7,s:.05+rnd()*.08,j:rnd()-.5}));
   const ringDrops=[...Array(34)].map(()=>({a:rnd()*Math.PI*2,v:.25+rnd()*.6,s:.06+rnd()*.12,d:rnd()*.25}));
   const KN=[[1.16,.157],[1.24,.383],[1.32,.436],[1.40,.523],[1.48,.575],[1.56,.784],[1.64,.871],[1.80,1.08],[2.05,1.40]];
-  const BANDS=[[1,0,'#8A6A22'],[.86,-.03,'#C9A13E'],[.5,-.1,'#E9C46A'],[.14,-.24,'rgba(255,248,226,.92)']];
+  const BANDS=[[1,0,'#00508F'],[.86,-.03,'#0078C8'],[.5,-.1,'#38A8E8'],[.14,-.24,'rgba(232,246,255,.92)']];
   function band(pts,ws,closed){ // pts:[x,y], ws: width
     const n=pts.length, nx=[],ny=[];
     for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;nx.push(-dy/l);ny.push(dx/l);}
@@ -294,7 +295,7 @@ function runSplash(){
       ctx.fill(closed?'evenodd':'nonzero'); ctx.shadowBlur=0;
     });
   }
-  function blob(x,y,s,ang){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle='#C9A13E';ctx.beginPath();ctx.ellipse(0,0,1.35*s,s,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,248,226,.85)';ctx.beginPath();ctx.arc(-.3*s,-.32*s,.28*s,0,Math.PI*2);ctx.fill();ctx.restore();}
+  function blob(x,y,s,ang){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle='#0078C8';ctx.beginPath();ctx.ellipse(0,0,1.35*s,s,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(232,246,255,.85)';ctx.beginPath();ctx.arc(-.3*s,-.32*s,.28*s,0,Math.PI*2);ctx.fill();ctx.restore();}
   function frame(ts){
     if(t0===null){t0=ts;splash.style.background='transparent';}
     const t=(ts-t0)/1000;
@@ -322,9 +323,9 @@ function runSplash(){
       if(logo.complete)ctx.drawImage(logo,cx-Rd*.86,cy-Rd*.86,Rd*1.72,Rd*1.72);
       const g=ctx.createRadialGradient(cx-.3*Rd,cy-.35*Rd,.1*Rd,cx,cy,Rd);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.75,'rgba(60,95,181,.12)');g.addColorStop(1,'rgba(10,20,50,.55)');ctx.fillStyle=g;ctx.fillRect(cx-Rd,cy-Rd,2*Rd,2*Rd);
       ctx.restore();
-      ctx.save();ctx.globalAlpha=.8*dA;ctx.strokeStyle='rgba(255,240,200,.75)';ctx.lineWidth=Math.max(1,.04*Rd);ctx.beginPath();ctx.arc(cx,cy,Rd*.98,.95*Math.PI,1.6*Math.PI);ctx.stroke();ctx.restore();
+      ctx.save();ctx.globalAlpha=.8*dA;ctx.strokeStyle='rgba(214,238,255,.75)';ctx.lineWidth=Math.max(1,.04*Rd);ctx.beginPath();ctx.arc(cx,cy,Rd*.98,.95*Math.PI,1.6*Math.PI);ctx.stroke();ctx.restore();
     }
-    // 横浜市の輪郭を、金の箔でなぞる
+    // 横浜市の輪郭を、マリンブルーの線でなぞる
     const base=3.1*Rd;                       // 輪郭の大きさ（ロゴを囲む）
     const sc=t<1.18?base:Math.max(base,knots(t,KN)*diag*1.18);
     const NP=YOKO.length;
@@ -347,7 +348,7 @@ function runSplash(){
         ws.push(bw*head*(1+(t>=1.18?.25*Math.sin(i*.13+2*t):0)));}
       ctx.save();ctx.globalAlpha=lA;band(pts,ws,closed&&t>=1.18);
       if(!closed){const hp=pts[pts.length-1];blob(hp[0],hp[1],bw*.75,0);
-        // 先端からこぼれる金の粒
+        // 先端からこぼれるしずく
         for(let k=1;k<=5;k++){const j=Math.max(0,n-k*3),p=P(j),r=s=>((Math.sin(j*12.9898+k*78.233)*43758.5453)%1+1)%1;
           blob(p[0]+(r()-.5)*Rd*.5,p[1]+(r()-.5)*Rd*.5+k*Rd*.05,bw*.28*(1-k/6),0);}}
       ctx.restore();
@@ -470,8 +471,8 @@ const ring=(()=>{
     float vis=smoothstep(lo,lo+.02,u)*(1.-smoothstep(hi-.004,hi,u));float ends=1.;
     float flow=.62+.38*pow(.5+.5*sin((3.*u-.32*time)*6.2831),5.);float hd=exp(-pow((hi-u)*70.,2.))*step(hi,.999);
     gl_FragColor=vec4(col+hd*.4,op*(vis*ends*flow+1.6*hd));}`;
-  const lineMats=[[2.4,0xFFF8E6,1],[6,0xF0CF7A,.45],[13,0xE9C46A,.16]].map(([rad,c,op])=>{
-    const m=new THREE.ShaderMaterial({uniforms:{...U,op:{value:op},col:{value:new THREE.Color(c)}},vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false});
+  const lineMats=[[2.4,0x0078C8,1],[6,0x2E9BE0,.45],[13,0x5CBCF0,.18]].map(([rad,c,op])=>{
+    const m=new THREE.ShaderMaterial({uniforms:{...U,op:{value:op},col:{value:new THREE.Color().setHex(c,THREE.LinearSRGBColorSpace)}},vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false});
     m.userData.base=op; const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,900,rad,10,false),m); mesh.renderOrder=3; scene.add(mesh); return m;});
   // ラベルとページャ
   const arcs=document.getElementById('arcs'), pager=document.getElementById('pager'), cta=document.getElementById('cta'), name=document.getElementById('cardName');

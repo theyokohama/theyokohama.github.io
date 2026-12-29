@@ -15,7 +15,7 @@
 .hdr-links a{color:#151F3F;text-decoration:none;display:block;padding:2px 0 3px;border-bottom:2px solid transparent;white-space:nowrap}
 .hdr-links a[aria-current]{border-color:#151F3F}
 [id]{scroll-margin-top:108px}
-/* ヒーロー：明るい背景に、金の横浜市の輪郭 */
+/* ヒーロー：明るい背景に、マリンブルーの横浜市の輪郭 */
 .hero,.story-top{position:relative;isolation:isolate;overflow:hidden;background:#EEF3FA;color:#151F3F}
 .hero::before,.story-top::before{content:"";position:absolute;inset:auto;z-index:-1;opacity:1;right:-48px;top:12px;width:140px;height:185px;background:url(images/yoko_outline.svg) center/contain no-repeat;-webkit-mask:none;mask:none;pointer-events:none}
 .hero:has(.visual)::before{display:none}
