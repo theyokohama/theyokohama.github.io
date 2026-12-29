@@ -100,6 +100,10 @@ h1,h2,h3,p{margin:0}
 .r-no b{font-size:28px;margin:0 2px;line-height:1}
 .r-tag{font-size:12px;font-weight:900;border-radius:999px;padding:2px 12px;background:#E0457B;color:#fff}
 .r-tag.done{background:#8A93A8}
+.r-tag.wait{background:#4A5573}
+.round.tbd{border-style:dashed;border-color:#AFC0DE}
+.round.tbd .r-date{font-size:22px;line-height:1.35;white-space:normal;margin-top:8px}
+.round.tbd .r-ann{line-height:1.7}
 .r-date{margin-top:4px;font-size:28px;font-weight:900;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
 .r-date small{font-size:13px;margin-left:1px}
 .r-date span{margin:0 6px;font-size:18px;color:var(--blue)}
@@ -196,7 +200,7 @@ details[open] summary::after{content:"－"}
       </div>
       <p class="imgnote">※画像はイメージです</p>
       <p class="prize">横浜18区地図カード<br><em>ランダム3枚セット</em>が当たる！</p>
-      <div class="chips"><span>全4弾</span><span>12/10〜2/24</span><span>3枚すべて違う区</span></div>
+      <div class="chips"><span>全4弾</span><span>3枚すべて違う区</span></div>
       <div class="live" aria-live="polite"><span class="dot"></span><div><strong id="st-title">全4弾で開催します</strong><p id="st-text">日程は下の一覧をご覧ください。</p></div></div>
       <a class="cta" href="#apply">応募方法を見る ▼</a>
     </div>
@@ -218,7 +222,7 @@ details[open] summary::after{content:"－"}
 
   <section class="sec">
     <div class="wrap">
-      <div class="hd"><small>SCHEDULE</small><h2>全4弾の日程</h2></div>
+      <div class="hd"><small>SCHEDULE</small><h2>開催スケジュール</h2></div>
       <ol class="rounds">
       <li class="round">
         <div class="r-top"><span class="r-no">第<b>1</b>弾</span><span class="r-tag" hidden></span></div>
@@ -226,26 +230,13 @@ details[open] summary::after{content:"－"}
         <p class="r-theme"><span>テーマ</span>いちばん好きな区と、その理由</p>
         <p class="r-ann">当選発表 12/29(火)〜12/31(木)</p>
       </li>
-      <li class="round">
-        <div class="r-top"><span class="r-no">第<b>2</b>弾</span><span class="r-tag" hidden></span></div>
-        <p class="r-date">1/7<small>(木)</small><span>〜</span>1/13<small>(水)</small></p>
-        <p class="r-theme soon" data-open="2027-01-07T20:00:00+09:00" data-t="MjAyN+W5tOOBq+ihjOOBjeOBn+OBhOaoqua1nOOBruWMuuODu+WgtOaJgA=="><span>テーマ</span><b class="th">1月7日（木）20:00に発表</b></p>
-        <p class="r-ann">当選発表 1/15(金)〜1/16(土)</p>
-      </li>
-      <li class="round">
-        <div class="r-top"><span class="r-no">第<b>3</b>弾</span><span class="r-tag" hidden></span></div>
-        <p class="r-date">1/28<small>(木)</small><span>〜</span>2/3<small>(水)</small></p>
-        <p class="r-theme soon" data-open="2027-01-28T20:00:00+09:00" data-t="5L2P44KT44Gn44GE44KL5Yy644O75Zyw5YWD44Gu5Yy644Gu6Ieq5oWi"><span>テーマ</span><b class="th">1月28日（木）20:00に発表</b></p>
-        <p class="r-ann">当選発表 2/5(金)〜2/6(土)</p>
-      </li>
-      <li class="round">
-        <div class="r-top"><span class="r-no">第<b>4</b>弾</span><span class="r-tag" hidden></span></div>
-        <p class="r-date">2/18<small>(木)</small><span>〜</span>2/24<small>(水)</small></p>
-        <p class="r-theme soon" data-open="2027-02-18T20:00:00+09:00" data-t="44Kr44O844OJ44Gr44GX44Gm44G744GX44GE5qiq5rWc44Gu5aC05omA"><span>テーマ</span><b class="th">2月18日（木）20:00に発表</b></p>
-        <p class="r-ann">当選発表 2/26(金)〜2/27(土)</p>
+      <li class="round tbd">
+        <div class="r-top"><span class="r-no">第<b>2</b>弾 〜 第<b>4</b>弾</span><span class="r-tag wait">日程調整中</span></div>
+        <p class="r-date">日程は、決まり次第<br>お知らせします</p>
+        <p class="r-ann">各回25名さま。テーマは開始と同時に発表します。</p>
       </li>
       </ol>
-      <p class="yr">第1弾は2026年、第2〜4弾は2027年／各回 20:00開始・最終日23:59締切</p>
+      <p class="yr">最新の日程は、Instagram・Threadsと<br>このページでお知らせします。</p>
       <p class="yr" style="margin-top:4px;font-size:12px">※キャンペーンの期間は、変更となる場合がございます。あらかじめご了承ください。</p>
     </div>
   </section>
@@ -325,44 +316,16 @@ details[open] summary::after{content:"－"}
 </footer>
 <script src="menu.js"></script>
 <script>
-/* 日本時間の現在時刻に合わせて、開催状況の表示を切り替える */
+/* 日本時間の現在時刻に合わせて、第1弾の状況を切り替える。第2弾以降は日程が決まってから追加する */
 (function(){
-  var R=[
-    ['第1弾','2026-12-10','2026-12-29','2027-01-01','12月10日（木）','12月28日（月）','12月29日（火）〜31日（木）'],
-    ['第2弾','2027-01-07','2027-01-14','2027-01-17','1月7日（木）','1月13日（水）','1月15日（金）〜16日（土）'],
-    ['第3弾','2027-01-28','2027-02-04','2027-02-07','1月28日（木）','2月3日（水）','2月5日（金）〜6日（土）'],
-    ['第4弾','2027-02-18','2027-02-25','2027-02-28','2月18日（木）','2月24日（水）','2月26日（金）〜27日（土）']];
-  function at(d,t){return Date.parse(d+'T'+t+':00+09:00');}
-  var now=Date.now(), title, text, i, cur=-1, label='';
-  var cards=document.querySelectorAll('.round');
-  for(i=0;i<R.length;i++){
-    var r=R[i], start=at(r[1],'20:00'), end=at(r[2],'00:00'), ann=at(r[3],'00:00');
-    var tag=cards[i].querySelector('.r-tag');
-    if(now>=ann){tag.textContent='終了';tag.className='r-tag done';tag.hidden=false;cards[i].classList.add('done');continue;}
-    cur=i;
-    if(now<start){label='次回';title=r[0]+'は'+r[4]+'20:00開始';text=(i?R[i-1][0]+'の当選発表は終わりました。次の回をお待ちください。':'開始まで、アカウントをフォローしてお待ちください。');}
-    else if(now<end){label='受付中';title=r[0]+' 応募受付中';text='締切は'+r[5]+'23:59です。';}
-    else{label='発表待ち';title=r[0]+'の応募は締め切りました';text='当選発表は'+r[6]+'です。';}
-    tag.textContent=label;tag.hidden=false;cards[i].classList.add('now');
-    break;
-  }
-  if(cur<0){title='全4弾の応募は終了しました';text='たくさんのご応募ありがとうございました。';}
+  var now=Date.now(), at=function(s){return Date.parse(s+'+09:00');};
+  var card=document.querySelector('.round'), tag=card.querySelector('.r-tag'), title, text;
+  if(now<at('2026-12-29T00:00:00')){tag.textContent='受付中';card.classList.add('now');title='第1弾 応募受付中';text='締切は12月28日（月）23:59です。';}
+  else if(now<at('2027-01-01T00:00:00')){tag.textContent='発表待ち';card.classList.add('now');title='第1弾の応募は締め切りました';text='当選発表は12月29日（火）〜31日（木）です。';}
+  else{tag.textContent='終了';tag.className='r-tag done';card.classList.add('done');title='第2弾の日程は調整中です';text='決まり次第お知らせします。アカウントをフォローしてお待ちください。';}
+  tag.hidden=false;
   document.getElementById('st-title').textContent=title;
   document.getElementById('st-text').textContent=text;
-})();
-</script>
-<script>
-/* 第2弾以降のテーマは、各回の開始時刻（20:00）に表示する */
-(function(){
-  document.querySelectorAll('.r-theme[data-open]').forEach(function(p){
-    if(Date.now()<Date.parse(p.getAttribute('data-open'))) return;
-    try{
-      var b=atob(p.getAttribute('data-t')),u=new Uint8Array(b.length);
-      for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-      p.querySelector('.th').textContent=new TextDecoder().decode(u);
-      p.classList.remove('soon');
-    }catch(e){}
-  });
 })();
 </script>
 </body>
