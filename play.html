@@ -441,7 +441,7 @@ button,select,input{font-family:inherit}
   }
   function scoreTile(t,p){
     var o='<option value="">点数</option>';for(var i=6;i<=13;i++)o+='<option value="'+i+'">'+i+'点</option>';
-    var c='<option value="">－</option>';for(var k=0;k<=4;k++)c+='<option value="'+k+'">'+k+'枚</option>';
+    var c='<option value="">－</option>';for(var k=0;k<=3;k++)c+='<option value="'+k+'">'+k+'枚</option>';
     return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><div class="hd">'+ICON[t.id]+towerName(t)+'<span class="res hide" id="r'+t.id+p+'"></span></div>'+
       '<div class="sc"><select id="s'+t.id+p+'" aria-label="'+esc(P[p])+'さんの'+t.id+'塔の合計点">'+o+'</select>'+
       '<label class="tie hide" id="tl'+t.id+p+'">同点！'+t.id+'は<select id="c'+t.id+p+'">'+c+'</select></label></div></div>';
