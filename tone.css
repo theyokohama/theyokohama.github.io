@@ -15,13 +15,13 @@
 .hdr-links a{color:#151F3F;text-decoration:none;display:block;padding:2px 0 3px;border-bottom:2px solid transparent;white-space:nowrap}
 .hdr-links a[aria-current]{border-color:#151F3F}
 [id]{scroll-margin-top:108px}
-/* ヒーロー：明るい背景に、マリンブルーの横浜市の輪郭 */
+/* ヒーロー：明るい背景に、マリンブルーの線で描くTYCロゴのいかり */
 .hero,.story-top{position:relative;isolation:isolate;overflow:hidden;background:#EEF3FA;color:#151F3F}
-.hero::before,.story-top::before{content:"";position:absolute;inset:auto;z-index:-1;opacity:1;right:-48px;top:12px;width:140px;height:185px;background:url(images/yoko_outline.svg) center/contain no-repeat;-webkit-mask:none;mask:none;pointer-events:none}
+.hero::before,.story-top::before{content:"";position:absolute;inset:auto;z-index:-1;opacity:1;right:16px;top:12px;width:78px;height:70px;background:url(images/tyc_line.svg) center/contain no-repeat;-webkit-mask:none;mask:none;pointer-events:none}
 .hero:has(.visual)::before{display:none}
-.hero:has(.hero-pr)::before{width:200px;height:264px;right:-22px;top:18px}
+.hero:has(.hero-pr)::before{width:72px;height:65px;right:38px;top:8px}
 .hero .visual{margin:46px auto 34px}
-.hero .visual::before{content:"";position:absolute;z-index:-1;left:50%;top:-38px;bottom:-38px;width:100%;transform:translateX(-50%);background:url(images/yoko_outline.svg) center/contain no-repeat}
+.hero .visual::before{content:"";position:absolute;z-index:-1;left:50%;top:-38px;bottom:-54px;width:118%;transform:translateX(-50%);background:url(images/tyc_anchor_line.svg) center/contain no-repeat}
 .hero .imgnote{position:relative;margin-top:-26px}
 .hero .imgnote+*{margin-top:22px}
 .hero h1,.hero .ttl,.hero .lead,.hero .lead strong{color:#151F3F}
@@ -57,7 +57,7 @@ h2,.hd h2{font-weight:900;letter-spacing:0}
 /* 想い */
 .story-top{padding:34px 0 40px}
 .story-top h1{font-size:38px;line-height:1.3}
-.story-top::before{width:104px;height:137px;right:-26px;top:4px}
+.story-top::before{width:96px;height:86px;right:16px;top:18px}
 .story-top{min-height:200px}
 .kids{background:#EEF3FA;color:#151F3F}
 .kids h2,.kids p{color:#151F3F}
@@ -65,9 +65,9 @@ h2,.hd h2{font-weight:900;letter-spacing:0}
   .hdr.site-hdr{padding:12px 28px}
   .hdr-in{max-width:1080px;flex-wrap:nowrap}
   .hdr-links{font-size:14px;gap:26px;margin:0}
-  .hero::before{right:calc(50% - 360px);width:165px;height:218px;top:24px}
-  .hero:has(.hero-pr)::before{right:calc(50% - 372px);width:270px;height:356px}
-  .story-top::before{right:calc(50% - 340px);width:170px;height:225px;top:6px}
+  .hero::before{right:calc(50% - 360px);width:190px;height:171px;top:34px}
+  .hero:has(.hero-pr)::before{right:calc(50% - 505px);width:180px;height:162px;top:70px}
+  .story-top::before{right:calc(50% - 340px);width:170px;height:153px;top:22px}
 }
 @media (max-width:759px){.hdr-in{flex-wrap:wrap;row-gap:0}.hdr-links{flex:1 0 100%;order:3}}
 @media (max-width:359px){.hdr .brand span{font-size:15px}.hdr-links{gap:12px}}
