@@ -135,6 +135,10 @@ button,select,input{font-family:inherit}
 .mc{width:30px;height:42px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:900;font-size:15px;border:2px solid #fff}
 .mt{height:42px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:3px;color:var(--ink);font-weight:900;font-size:12px;white-space:nowrap}
 .mc svg,.mt svg{width:22px;height:22px}
+.tn{position:relative;display:inline-block;padding-top:9px;line-height:1.1;white-space:nowrap}
+.tn ruby,.tn rt{display:inline}
+.tn rt{position:absolute;left:0;top:0;font-size:9px;font-weight:700;line-height:1}
+.mt .tn rt{font-size:8px}
 .pt .p{justify-self:end;text-align:right;line-height:1.35}
 .pt .p b{display:block;font-size:20px;font-weight:900;color:var(--foil)}
 .more{margin-top:12px;font-size:13px}
@@ -216,10 +220,10 @@ button,select,input{font-family:inherit}
     <div class="card">
       <h2>点数のつけ方</h2>
       <div class="pts">
-        <div class="pt"><span class="cs"><i class="mc k" data-ic="K"></i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">同じモチーフ<b>＋2</b></span></div>
-        <div class="pt"><span class="cs"><i class="mc q" data-ic="Q"></i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">ほかのモチーフ<b>＋1</b></span></div>
-        <div class="pt"><span class="cs"><i class="mc n">N</i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">ボーナスなし<b>＋0</b></span></div>
-        <div class="pt"><span class="cs"><i class="mc n">N</i><i class="mc n">N</i><i class="mc n">N</i></span><span>→</span><span class="mt k" data-ic="K">塔</span><span class="p">横浜市民パワー<b>＋3</b></span></div>
+        <div class="pt"><span class="cs"><i class="mc k" data-ic="K"></i></span><span>→</span><span class="mt k" data-ic="K"><span class="tn"><ruby>K<rt>キング</rt></ruby>塔</span></span><span class="p">同じモチーフ<b>＋2</b></span></div>
+        <div class="pt"><span class="cs"><i class="mc q" data-ic="Q"></i></span><span>→</span><span class="mt k" data-ic="K"><span class="tn"><ruby>K<rt>キング</rt></ruby>塔</span></span><span class="p">ほかのモチーフ<b>＋1</b></span></div>
+        <div class="pt"><span class="cs"><i class="mc n">N</i></span><span>→</span><span class="mt k" data-ic="K"><span class="tn"><ruby>K<rt>キング</rt></ruby>塔</span></span><span class="p">ボーナスなし<b>＋0</b></span></div>
+        <div class="pt"><span class="cs"><i class="mc n">N</i><i class="mc n">N</i><i class="mc n">N</i></span><span>→</span><span class="mt k" data-ic="K"><span class="tn"><ruby>K<rt>キング</rt></ruby>塔</span></span><span class="p">横浜市民パワー<b>＋3</b></span></div>
       </div>
       <details class="more"><summary>ルールを文字で読む</summary>
       <p class="rules">
@@ -299,9 +303,9 @@ button,select,input{font-family:inherit}
 (function(){
   'use strict';
   var LIMIT=15, ROUNDS=12, LEAD=0.45;
-  var TW=[{id:'Q',name:'クイーン塔',cls:'q',same:'クイーン',other:'キング・ジャック'},
-          {id:'K',name:'キング塔',cls:'k',same:'キング',other:'クイーン・ジャック'},
-          {id:'J',name:'ジャック塔',cls:'j',same:'ジャック',other:'キング・クイーン'}];
+  var TW=[{id:'Q',kana:'クイーン',cls:'q',other:'K・J'},
+          {id:'K',kana:'キング',cls:'k',other:'Q・J'},
+          {id:'J',kana:'ジャック',cls:'j',other:'K・Q'}];
   var ICON={K:'<svg viewBox="0 0 64 64"><g fill="#151F3F"><path d="M30.5 7h3v4h-3z"/><path d="M25 17l7-7 7 7z"/><rect x="26" y="17" width="12" height="6"/><rect x="24" y="23" width="16" height="31"/><rect x="9" y="38" width="15" height="16"/><rect x="40" y="38" width="15" height="16"/><rect x="6" y="54" width="52" height="4" rx="1"/></g></svg>',
             Q:'<svg viewBox="0 0 64 64"><g fill="#151F3F"><rect x="31" y="5" width="2" height="5"/><path d="M25 19a7 8 0 0 1 14 0z"/><rect x="24" y="19" width="16" height="3"/><rect x="26" y="22" width="12" height="32"/><path d="M8 54V44h6v-4h12v14z"/><path d="M38 54V40h12v4h6v10z"/><rect x="6" y="54" width="52" height="4" rx="1"/></g></svg>',
             J:'<svg viewBox="0 0 64 64"><g fill="#151F3F"><rect x="35.25" y="3" width="1.5" height="5"/><path d="M30 17l6-10 6 10z"/><rect x="29" y="17" width="14" height="3"/><rect x="30" y="20" width="12" height="34"/><path d="M8 54V40l8-7 8 7v14z"/><rect x="24" y="42" width="6" height="12"/><rect x="42" y="44" width="12" height="10"/><rect x="6" y="54" width="52" height="4" rx="1"/></g></svg>'};
@@ -384,7 +388,7 @@ button,select,input{font-family:inherit}
     },reduce?50:3300);
   });
   $('toPlace').addEventListener('click',function(){$('pf').textContent=names[first];goStep(4);});
-  [].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.innerHTML=ICON[e.getAttribute('data-ic')]+e.textContent;});
+  [].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.innerHTML=ICON[e.getAttribute('data-ic')]+e.innerHTML;});
   function sceneReset(){['sc1','sc2'].forEach(function(i){$(i).classList.remove('go','end');});$('sw1').textContent='自分';$('sw2').textContent='相手';}
   goStep(0);
 
@@ -397,16 +401,18 @@ button,select,input{font-family:inherit}
 
   // 奥の人の側は並びを逆にして、同じ塔どうしが向かい合うようにする
   function ord(p){return p===1?TW.slice().reverse():TW;}
+  // 塔の名前は「K塔」と書き、K・Q・Jにふりがな（キング・クイーン・ジャック）を付ける
+  function towerName(t){return '<span class="tn"><ruby>'+t.id+'<rt>'+t.kana+'</rt></ruby>塔</span>';}
   function towerTile(t){
-    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><b>'+ICON[t.id]+t.name+'</b>'+
-      '<small>'+t.same+' ＋2／'+t.other+' ＋1<br>N ＋0（3枚で＋3）</small><span class="down">↓ここに置く</span></div>';
+    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><b>'+ICON[t.id]+towerName(t)+'</b>'+
+      '<small>'+t.id+' ＋2／'+t.other+' ＋1<br>N ＋0（3枚で＋3）</small><span class="down">↓ここに置く</span></div>';
   }
   function scoreTile(t,p){
     var o='<option value="">点数</option>';for(var i=6;i<=13;i++)o+='<option value="'+i+'">'+i+'点</option>';
     var c='<option value="">－</option>';for(var k=0;k<=4;k++)c+='<option value="'+k+'">'+k+'枚</option>';
-    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><b>'+ICON[t.id]+t.name+'</b><span class="res hide" id="r'+t.id+p+'"></span>'+
-      '<select id="s'+t.id+p+'" aria-label="'+esc(P[p])+'さんの'+t.name+'の合計点">'+o+'</select>'+
-      '<label class="tie hide" id="tl'+t.id+p+'">同点！'+t.same+'のカードは<select id="c'+t.id+p+'">'+c+'</select></label></div>';
+    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><b>'+ICON[t.id]+towerName(t)+'</b><span class="res hide" id="r'+t.id+p+'"></span>'+
+      '<select id="s'+t.id+p+'" aria-label="'+esc(P[p])+'さんの'+t.id+'塔の合計点">'+o+'</select>'+
+      '<label class="tie hide" id="tl'+t.id+p+'">同点！'+t.id+'のカードは<select id="c'+t.id+p+'">'+c+'</select></label></div>';
   }
   function buildHalves(){
     for(var p=0;p<2;p++){
