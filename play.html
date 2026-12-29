@@ -303,6 +303,10 @@ button,select,input{font-family:inherit}
 .rotate svg{width:96px;height:96px}
 .rotate p{font-size:20px;font-weight:900;line-height:1.7}
 @media (max-width:700px){.bar button{padding:0 10px;font-size:13px}.bar{gap:6px}.tw{padding-left:7px;padding-right:7px}.bn{gap:3px}.bn span{padding:2px 4px;gap:2px;font-size:min(3.6vh,13px)}.bn em{font-size:min(4.6vh,17px)}}
+.nw{display:none}
+/* 横幅がせまいスマホ：同点のときも、塔の名前・結果・点数・枚数が枠におさまるように */
+@media (max-width:800px){.nw{display:inline}.tw .res{line-height:1.15;text-align:center}}
+@media (max-width:620px){.tw .res{padding:2px 7px}.tw .sc{gap:4px}.tw select{padding:0}.tw .tie{gap:2px}.tw .tie select{width:2.5em}}
 @media (orientation:portrait){#game .rotate{display:flex}}
 </style>
 <section id="game" class="hide" aria-label="ゲーム画面">
@@ -538,7 +542,7 @@ button,select,input{font-family:inherit}
         if(ca>cb)w=0;else if(cb>ca)w=1;
       }
       for(var r=0;r<2;r++){var e=$('r'+t.id+r);e.classList.remove('hide');
-        if(w<0){e.textContent='だれも取らない';e.className='res lose';}
+        if(w<0){e.innerHTML='だれも<br class="nw">取らない';e.className='res lose';}
         else if(w===r){e.textContent='ゲット！';e.className='res';}
         else{e.textContent='相手の塔';e.className='res lose';}}
       if(w>=0)won[w]++;
