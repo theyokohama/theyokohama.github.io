@@ -223,6 +223,99 @@ p,small,h2{text-wrap:pretty}
 .ftr{background:#0E1530;padding:28px 20px;text-align:center}
 .ftr img{width:44px;height:44px;border-radius:50%;margin:0 auto}
 .ftr p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
+.ph{display:inline-block}
+/* ===== 配置：スマホは空きを詰め、PCは左右2列 ===== */
+section{padding:48px 0}
+.kt{font-weight:900;font-size:17px;margin-top:22px}.kinds{margin-top:8px}
+.zoom{align-items:center;grid-template-columns:48% 1fr}
+.zoom .big .mk{font-size:clamp(26px,8.6vw,44px)}
+.cap{margin-top:14px;font-size:15px;font-weight:700;line-height:1.7;color:var(--sub)}
+.prep{grid-template-columns:1fr 1fr;gap:10px}
+.prep li{grid-template-columns:1fr;align-content:start;justify-items:center;text-align:center;gap:8px;padding:12px 10px 14px}
+.prep .pa{width:108px}
+.prep li:nth-child(5),.prep .mt{grid-column:1/-1}
+.prep li:nth-child(5){grid-template-columns:108px auto;justify-content:center;align-items:center;gap:18px;text-align:left}
+.prep b{font-size:17px}.prep .no{margin-right:6px}
+.prep .mt{gap:0;padding:16px 14px}.prep .mt>b{font-size:18px}
+.mat{width:100%;box-shadow:none;padding:0;margin-top:8px;border-radius:0}
+.mat .row small,.mat .row b{color:inherit}
+.flow{grid-template-columns:repeat(3,1fr);gap:8px}
+.fl{grid-template-columns:1fr;align-content:start;justify-items:center;text-align:center;gap:8px;padding:12px 5px 14px;min-height:0}
+.fl b{font-size:21px}.fl small{font-size:13px;line-height:1.55}
+.fl .art{width:100px;height:88px;margin:0}
+.fl .art img{width:46px}
+.d1 img:nth-child(1){left:4px;top:12px}.d1 img:nth-child(2){left:7px;top:9px}.d1 img:nth-child(3){left:51px;top:14px}
+.d2 img{width:38px!important;margin-left:-19px}
+.d2 .tw{gap:3px}.d2 .tw span{padding:4px 0}.d2 .tw .ic{width:24px;height:24px;padding:2px}
+.d3 svg{width:88px;height:88px}
+.set{grid-template-columns:repeat(3,1fr);margin-top:20px}
+.set .r{grid-template-columns:1fr;gap:8px;padding:12px 6px;justify-items:center;align-content:start}
+.set .r>span{font-size:16px}.set .r small{font-size:13px}
+.set .g{display:flex;justify-content:center}
+.set .g img{width:46%;box-shadow:0 2px 6px rgba(21,31,63,.28);border-radius:4px}
+.set .g img+img{margin-left:-19%}
+.set .n{grid-column:1/-1;padding:12px}
+.set .n>span{display:flex;align-items:center;gap:10px}.set .n>span br{display:none}.set .n small{display:inline-block}.set .n small::first-line{font-size:13px}
+.set .n .ic{margin:0}
+.set .n .g{flex-wrap:wrap;gap:6px}.set .n .g img{width:calc((100% - 24px)/5);margin:0}
+.vo{margin-top:14px}
+@media (min-width:640px){
+  .fl{padding:18px 12px}.fl .art{width:150px;height:120px}.fl .art img{width:62px}.fl b{font-size:26px}.fl small{font-size:15px}
+  .d1 img:nth-child(1){left:14px;top:18px}.d1 img:nth-child(2){left:18px;top:14px}.d1 img:nth-child(3){left:78px;top:22px}
+  .d2 img{width:50px!important;margin-left:-25px}.d2 .tw .ic{width:30px;height:30px}.d3 svg{width:112px;height:112px}
+  .prep{grid-template-columns:repeat(6,1fr);gap:14px}
+  .prep li,.prep li:nth-child(5){grid-column:span 2;grid-template-columns:1fr;text-align:center;justify-content:stretch;align-items:start;gap:10px;padding:20px 14px}
+  .prep li:nth-child(4),.prep li:nth-child(5){grid-column:span 3}
+  .prep .mt{grid-column:1/-1}
+  .set .n .g img{width:calc((100% - 48px)/9)}
+  .set .g img{width:34%}.set .g img+img{margin-left:-4%}.set .n .g img+img{margin-left:0}
+}
+@media (min-width:960px){
+  .wrap{max-width:1080px}
+  section{padding:72px 0}
+  h2{font-size:32px}.lead{font-size:17px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a s" "b s";grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
+  .da{grid-area:a}.db{grid-area:b}.duo>.stage,.ds{grid-area:s;align-self:center;width:100%}
+  .sg-hero{padding:40px 0 64px}.sg-hero h1{font-size:54px}
+  .duo>.stage{margin:84px auto 64px;max-width:480px}
+  .sg-hero .facts{margin-top:32px}
+  #look .zoom{margin-top:0;grid-template-columns:250px 1fr}#look .zoom .big{padding-left:32px}
+  #look .kinds{grid-template-columns:repeat(4,1fr);gap:10px}#look .kinds div{padding:18px 4px 14px;font-size:15px}
+  #look .db{align-self:start}#look .kt{margin-top:28px}
+  .prep{grid-template-columns:repeat(5,1fr) }
+  .prep li,.prep li:nth-child(4),.prep li:nth-child(5){grid-column:span 1;padding:20px 10px}
+  .prep b{font-size:18px}
+  .prep .mt{grid-column:1/-1;grid-template-columns:1fr 2.2fr;grid-template-rows:auto auto;text-align:left;justify-items:start;align-content:center;column-gap:32px;padding:22px 28px}
+  .prep .mt>b{font-size:24px;align-self:end}.prep .mt>small{font-size:16px;align-self:start}
+  .prep .mt .mat{grid-column:2;grid-row:1/3;margin:0}
+  .fin{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-top:12px}
+  .fin>*{margin-top:0}.fin .after{display:flex;flex-direction:column;justify-content:center;padding:24px 28px;font-size:16px}
+  .fin .after b{font-size:22px;line-height:1.5}
+  .pile{grid-template-columns:220px 1fr}.pile small{font-size:15px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:8px}
+  .two .cb>:first-child{margin-top:22px!important}
+  .two .pts div{padding:22px 4px}.two .bonus div{padding:16px 2px}
+  .two .board .o,.two .board .y{font-size:38px}.two .board div{padding:18px 6px}
+  .set .r{padding:20px}.set .r>span{font-size:18px}
+  .set .n{padding:20px 24px}
+  .set .n .g{width:100%}
+  #play .phone{margin-top:0;max-width:none}#play .tags{justify-content:flex-start;margin-top:24px}#play .btn{max-width:none}
+  .get .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}.get .btns{margin-top:0}
+}
+
+.prep small,.fl small,.ex,.vo{text-wrap:balance}
+.set .g{width:100%}
+.set .g img{flex:none;width:40%;position:relative}
+.set .g img+img{margin-left:-12%}
+.set .g img:nth-child(1){z-index:3}.set .g img:nth-child(2){z-index:2}
+.set .n .g img{width:calc((100% - 24px)/5)}.set .n .g img+img{margin-left:0}
+@media (min-width:640px){
+  .set .g{gap:3%}.set .g img{width:31%}.set .g img+img{margin-left:0}
+  .set .n .g{gap:6px}.set .n .g img{width:calc((100% - 48px)/9)}
+  .zoom{grid-template-columns:270px 1fr}
+}
+@media (min-width:960px){#look .duo{grid-template-rows:1fr 1fr}#look .da{align-self:end}#look .kt{margin-top:20px}}
+@media (max-width:359px){.fl small{font-size:12px}.fl .art{transform:scale(.88)}}
 </style>
 <link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="tone.css">
@@ -259,11 +352,11 @@ p,small,h2{text-wrap:pretty}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-k" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="10" fill="#fff"/><g fill="#2558A8"><path d="M30.5 7h3v4h-3z"/><path d="M25 17l7-7 7 7z"/><rect x="26" y="17" width="12" height="6"/><rect x="24" y="23" width="16" height="31"/><rect x="9" y="38" width="15" height="16"/><rect x="40" y="38" width="15" height="16"/><rect x="6" y="54" width="52" height="4" rx="1"/><g fill="#fff"><rect x="27.5" y="27" width="2" height="9"/><rect x="31" y="27" width="2" height="9"/><rect x="34.5" y="27" width="2" height="9"/><rect x="13" y="43" width="2.5" height="6"/><rect x="18" y="43" width="2.5" height="6"/><rect x="43.5" y="43" width="2.5" height="6"/><rect x="48.5" y="43" width="2.5" height="6"/></g></g></symbol><symbol id="i-q" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="10" fill="#fff"/><g fill="#2558A8"><rect x="31" y="5" width="2" height="5"/><path d="M25 19a7 8 0 0 1 14 0z"/><rect x="24" y="19" width="16" height="3"/><rect x="26" y="22" width="12" height="32"/><path d="M8 54V44h6v-4h12v14z"/><path d="M38 54V40h12v4h6v10z"/><rect x="6" y="54" width="52" height="4" rx="1"/><g fill="#fff"><rect x="30.5" y="26" width="3" height="3"/><rect x="30.5" y="33" width="3" height="3"/><rect x="30.5" y="40" width="3" height="3"/><rect x="17" y="45" width="3" height="4"/><rect x="44" y="45" width="3" height="4"/></g></g></symbol><symbol id="i-j" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="10" fill="#fff"/><g fill="#2558A8"><rect x="35.25" y="3" width="1.5" height="5"/><path d="M30 17l6-10 6 10z"/><rect x="29" y="17" width="14" height="3"/><rect x="30" y="20" width="12" height="34"/><path d="M8 54V40l8-7 8 7v14z"/><rect x="24" y="42" width="6" height="12"/><rect x="42" y="44" width="12" height="10"/><rect x="6" y="54" width="52" height="4" rx="1"/><g fill="#fff"><circle cx="36" cy="26" r="3"/><rect x="34.5" y="34" width="3" height="7"/><path d="M13.5 54v-6a2.5 2.5 0 0 1 5 0v6z"/><rect x="46" y="47" width="4" height="3"/></g></g></symbol><symbol id="i-n" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="9" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 5"/></symbol></svg>
 <main>
   <section class="sg-hero" id="top">
-    <div class="wrap">
-      <p class="crumb"><a href="./">トップ</a>　＞　横浜三塔バトルゲームの遊び方</p>
+    <div class="wrap duo">
+      <div class="da"><p class="crumb"><a href="./">トップ</a>　＞　横浜三塔バトルゲームの遊び方</p>
       <h1><small>2人で遊ぶ対戦ゲーム</small>横浜三塔<br>バトルゲームの<br>遊び方</h1>
-      <p class="lead">横浜の歴史ある3つの塔を、<br>カードで取り合おう。</p>
-      <div class="stage">
+      <p class="lead">横浜の歴史ある3つの塔を、<br>カードで取り合おう。</p></div>
+  <div class="stage">
         <svg class="yoko" viewBox="-104 -85 208 170" aria-hidden="true"><path d="M-51.8,-80.8L-49.2,-80.8L-46.5,-80.8L-43.9,-80.8L-41.2,-80.8L-38.6,-80.8L-35.9,-80.8L-33.2,-80.8L-30.6,-80.8L-27.9,-80.8L-25.3,-80.8L-22.6,-80.8L-21.3,-78.6L-20.1,-76.4L-18.8,-74.2L-17.6,-71.9L-16.3,-69.7L-15.0,-67.5L-13.8,-65.3L-12.5,-63.1L-11.2,-60.9L-10.0,-58.7L-8.7,-56.5L-7.4,-54.3L-6.2,-52.1L-4.9,-49.9L-3.7,-47.7L-2.4,-45.5L-1.1,-43.2L0.1,-41.0L1.5,-43.2L2.8,-45.5L4.1,-47.7L5.4,-49.9L6.8,-52.1L8.1,-54.3L9.4,-56.5L10.7,-58.7L12.0,-60.9L13.4,-63.1L14.7,-65.3L16.0,-67.5L17.3,-69.7L18.7,-71.9L20.0,-74.2L21.3,-76.4L22.7,-78.6L24.0,-80.8L26.5,-80.8L29.0,-80.8L31.6,-80.8L34.1,-80.8L36.6,-80.8L39.2,-80.8L41.7,-80.8L44.2,-80.8L46.8,-80.8L49.3,-80.8L51.8,-80.8L50.4,-78.6L49.0,-76.4L47.6,-74.2L46.1,-72.0L44.7,-69.8L43.3,-67.7L41.8,-65.5L40.4,-63.3L39.0,-61.1L37.5,-58.9L36.1,-56.7L34.7,-54.5L33.2,-52.3L31.8,-50.1L30.4,-48.0L28.9,-45.8L27.5,-43.6L26.1,-41.4L24.6,-39.2L23.2,-37.0L21.8,-34.8L20.3,-32.6L18.9,-30.5L17.5,-28.3L16.1,-26.1L14.6,-23.9L13.2,-21.7L11.8,-19.5L11.8,-17.0L11.8,-14.4L11.8,-11.8L11.8,-9.2L11.8,-6.7L11.8,-4.1L11.8,-1.5L11.8,1.1L11.8,3.7L11.8,6.2L11.8,8.8L11.8,11.4L11.9,14.0L11.9,16.5L11.9,19.1L11.9,21.7L11.9,24.3L11.9,26.9L11.9,29.4L11.9,32.0L14.3,32.0L16.7,32.0L19.1,32.0L21.5,32.0L23.9,32.0L26.0,31.9L28.1,31.8L30.3,31.7L32.4,31.5L34.4,31.2L36.5,31.0L38.5,30.5L40.6,30.1L42.6,29.7L44.5,29.1L46.5,28.5L48.5,28.0L50.4,27.2L52.3,26.5L54.2,25.8L56.0,24.9L57.8,24.0L59.6,23.1L61.4,22.1L63.1,21.1L64.8,20.1L66.5,19.0L68.2,17.8L69.8,16.7L71.4,15.4L72.9,14.2L74.5,12.9L75.9,11.5L77.4,10.1L78.8,8.8L80.2,7.3L81.5,5.8L82.9,4.3L84.1,2.7L85.3,1.1L86.5,-0.4L87.6,-2.1L88.7,-3.8L89.8,-5.5L90.8,-7.2L91.8,-9.0L92.7,-10.8L93.6,-12.6L94.4,-14.5L95.2,-16.3L95.9,-18.2L96.6,-20.2L97.3,-22.1L97.6,-20.7L97.9,-19.3L98.2,-17.8L98.5,-16.4L98.7,-15.0L98.9,-13.6L99.1,-12.1L99.3,-10.7L99.5,-9.2L99.6,-7.8L99.7,-6.3L99.8,-4.8L99.9,-3.3L100.0,-1.9L100.0,-0.4L100.0,1.1L100.0,3.6L99.9,6.1L99.7,8.6L99.5,11.1L99.2,13.5L98.9,16.0L98.5,18.4L98.1,20.8L97.5,23.1L97.0,25.5L96.4,27.8L95.7,30.1L95.0,32.4L94.2,34.6L93.4,36.9L92.5,39.1L92.0,36.7L91.4,34.4L90.8,32.0L90.2,29.6L89.7,27.3L89.1,24.9L88.5,22.6L87.9,20.2L87.4,17.9L86.5,19.5L85.6,21.2L84.7,22.8L83.5,24.4L82.3,26.0L81.2,27.6L79.7,29.0L78.3,30.4L76.9,31.8L75.3,33.1L73.7,34.4L72.1,35.6L70.3,36.8L68.5,38.0L66.7,39.2L64.8,40.3L62.9,41.4L61.0,42.5L59.0,43.5L57.0,44.6L54.9,45.6L52.8,46.7L50.7,47.7L48.5,48.8L46.4,49.8L44.2,50.8L42.1,51.9L40.0,52.9L37.8,54.0L35.7,55.0L33.5,56.1L31.4,57.3L29.2,58.4L27.1,59.6L24.9,60.8L22.8,62.0L20.7,63.3L18.7,64.7L16.6,66.0L14.6,67.5L12.7,68.9L10.7,70.4L8.8,72.0L7.0,73.7L5.1,75.3L3.4,77.1L1.7,78.9L-0.0,80.7L-1.7,78.9L-3.4,77.1L-5.1,75.3L-7.0,73.6L-8.8,72.0L-10.7,70.4L-12.6,68.9L-14.6,67.4L-16.6,66.0L-18.6,64.6L-20.7,63.3L-22.8,62.0L-24.9,60.8L-27.0,59.6L-29.1,58.4L-31.3,57.2L-33.5,56.1L-35.6,55.0L-37.8,53.9L-39.9,52.9L-42.1,51.9L-44.2,50.8L-46.4,49.8L-48.5,48.7L-50.6,47.7L-52.8,46.7L-54.9,45.6L-56.9,44.6L-59.0,43.5L-61.0,42.5L-62.9,41.4L-64.8,40.3L-66.7,39.2L-68.5,38.0L-70.3,36.8L-72.0,35.6L-73.7,34.3L-75.3,33.1L-76.9,31.8L-78.3,30.3L-79.7,28.9L-81.1,27.5L-82.3,25.9L-83.5,24.4L-84.7,22.8L-85.7,21.2L-86.6,19.5L-87.6,17.9L-88.2,20.3L-88.7,22.6L-89.2,25.0L-89.8,27.3L-90.3,29.7L-90.9,32.0L-91.4,34.4L-92.0,36.7L-92.5,39.1L-93.4,36.9L-94.2,34.6L-95.0,32.4L-95.7,30.1L-96.4,27.8L-97.0,25.5L-97.6,23.1L-98.1,20.8L-98.5,18.4L-98.9,16.0L-99.2,13.5L-99.5,11.1L-99.7,8.6L-99.9,6.1L-100.0,3.6L-100.0,1.1L-100.0,-0.4L-100.0,-1.9L-99.8,-4.1L-99.7,-6.3L-99.6,-7.8L-99.5,-9.2L-99.2,-11.4L-98.9,-13.6L-98.6,-15.8L-98.2,-17.9L-97.7,-20.0L-97.3,-22.1L-96.6,-20.2L-95.9,-18.3L-95.2,-16.4L-94.4,-14.5L-93.5,-12.7L-92.7,-10.8L-91.8,-9.0L-90.8,-7.3L-89.8,-5.5L-88.7,-3.8L-87.6,-2.1L-86.5,-0.5L-85.3,1.1L-84.1,2.7L-82.8,4.3L-81.5,5.8L-80.2,7.3L-78.8,8.8L-77.4,10.1L-75.9,11.5L-74.5,12.9L-72.9,14.1L-71.3,15.4L-69.8,16.7L-68.1,17.8L-66.5,18.9L-64.8,20.1L-63.1,21.1L-61.4,22.1L-59.6,23.1L-57.8,24.0L-56.0,24.9L-54.1,25.8L-52.2,26.5L-50.3,27.2L-48.4,27.9L-46.5,28.5L-44.5,29.1L-42.5,29.7L-40.5,30.1L-38.5,30.5L-36.5,31.0L-34.4,31.2L-32.3,31.5L-30.2,31.7L-28.1,31.8L-26.0,31.9L-23.8,32.0L-21.4,32.0L-19.0,31.9L-16.6,31.9L-14.2,31.9L-11.8,31.9L-11.8,29.3L-11.8,26.7L-11.8,24.1L-11.8,21.6L-11.8,19.0L-11.8,16.4L-11.8,13.8L-11.8,11.3L-11.8,8.7L-11.8,6.1L-11.8,3.5L-11.8,1.0L-11.8,-1.6L-11.8,-4.2L-11.8,-6.7L-11.8,-9.3L-11.8,-11.9L-11.8,-14.5L-11.8,-17.0L-11.8,-19.6L-13.2,-21.8L-14.6,-24.0L-16.1,-26.2L-17.5,-28.3L-18.9,-30.5L-20.4,-32.7L-21.8,-34.9L-23.2,-37.1L-24.7,-39.3L-26.1,-41.4L-27.5,-43.6L-28.9,-45.8L-30.4,-48.0L-31.8,-50.2L-33.2,-52.4L-34.7,-54.6L-36.1,-56.7L-37.5,-58.9L-39.0,-61.1L-40.4,-63.3L-41.8,-65.5L-43.3,-67.7L-44.7,-69.8L-46.1,-72.0L-47.6,-74.2L-49.0,-76.4L-50.4,-78.6Z"/></svg>
         <div class="lanes">
           <div class="lane q"><img src="top/cards/sr_q.webp" alt="クイーンの塔（横浜税関）のカード" width="600" height="835"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg><b><span class="tnm"><small>クイーン</small>Q塔</span></b><small class="bl"><span>横浜税関</span></small></div>
@@ -272,7 +365,7 @@ p,small,h2{text-wrap:pretty}
         </div>
         <p class="note">※画像はイメージです</p>
       </div>
-      <div class="facts">
+      <div class="db"><div class="facts">
         <div><b>2人</b><small>対戦</small></div>
         <div><b>約10分</b><small>1戦の目安</small></div>
         <div><b>18枚</b><small>1人のカード</small></div>
@@ -280,89 +373,90 @@ p,small,h2{text-wrap:pretty}
       <div class="btns">
         <a class="btn btn-foil" href="play.html" target="_blank" rel="noopener">ゲーム画面をひらく ›</a>
         <a class="btn btn-line" href="#look">遊び方を見る ›</a>
-      </div>
-    </div>
+      </div></div>
+  </div>
   </section>
 
-  <section class="w" id="look" aria-labelledby="look-h"><div class="wrap">
-  <h2 id="look-h">見るのは、<br>カードの右下だけ。</h2>
-  <div class="zoom"><div class="c"><img src="top/cards/ward_08.webp" alt="金沢区のカード。右下にキングのモチーフとK2" width="600" height="835" loading="lazy"></div>
-    <div class="big"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg><i>K2</i></span><div class="lab"><span>モチーフ</span><span>数字</span></div></div></div>
-  <p class="note">※画像はイメージです</p>
-  <div class="kinds"><div class="k"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg>K<br>キング</div><div class="q"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg>Q<br>クイーン</div><div class="j"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg>J<br>ジャック</div><div class="n"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg>N<br>ノーマーク</div></div>
-</div></section>
+  <section class="w" id="look" aria-labelledby="look-h"><div class="wrap duo">
+  <div class="da"><h2 id="look-h">見るのは、<br>カードの右下だけ。</h2></div>
+  <div class="ds"><div class="zoom"><div class="c"><img src="top/cards/ward_08.webp" alt="金沢区のカード。右下にキングのモチーフとK2" width="600" height="835" loading="lazy"></div>
+    <div class="big"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg><i>K2</i></span><div class="lab"><span>モチーフ</span><span>数字</span></div><p class="cap">この見本は「K2」。<br>キングのカードで、<br>数字は2です。</p></div></div>
+  <p class="note">※画像はイメージです</p></div>
+  <div class="db"><p class="kt">モチーフは4種類</p><div class="kinds"><div class="k"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg>K<br>キング</div><div class="q"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg>Q<br>クイーン</div><div class="j"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg>J<br>ジャック</div><div class="n"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg>N<br>ノーマーク</div></div></div>
+  </div></section>
 
 <section aria-labelledby="prep-h"><div class="wrap">
   <h2 id="prep-h">始める前に</h2>
   <ol class="prep">
-    <li><div class="pa p1"><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""></div><div><b><span class="no">1</span>よく切る</b><small>自分のデッキ18枚を混ぜる</small></div></li>
-    <li><div class="pa p2"><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""></div><div><b><span class="no">2</span>相手も切る</b><small>順番がわからないようにする</small></div></li>
-    <li><div class="pa p5"><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""></div><div><b><span class="no">3</span>山札にする</b><small>裏向きのまま自分の前に置く</small></div></li>
-    <li><div class="pa p4"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="43" r="32" fill="#E9C46A"/><path d="M40 43L62.6 20.4A32 32 0 0 1 72 43Z" fill="#3C5FB5"/><path d="M40 43L62.6 65.6A32 32 0 0 1 40 75Z" fill="#3C5FB5"/><path d="M40 43L17.4 65.6A32 32 0 0 1 8 43Z" fill="#3C5FB5"/><path d="M40 43L17.4 20.4A32 32 0 0 1 40 11Z" fill="#3C5FB5"/><circle cx="40" cy="43" r="8" fill="#fff"/><circle cx="40" cy="43" r="5" fill="#151F3F"/><path d="M32 2h16l-8 13z" fill="#151F3F"/></svg></div><div><b><span class="no">4</span>先攻を決める</b><small>ゲーム画面のルーレットか、ジャンケンで</small></div></li>
+    <li><div class="pa p1"><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""></div><div><b><span class="no">1</span>よく切る</b><small><span class="ph">自分のデッキ</span><span class="ph">18枚を混ぜる</span></small></div></li>
+    <li><div class="pa p2"><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""></div><div><b><span class="no">2</span>相手も切る</b><small><span class="ph">順番が</span><span class="ph">わからないようにする</span></small></div></li>
+    <li><div class="pa p5"><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""></div><div><b><span class="no">3</span>山札にする</b><small><span class="ph">裏向きのまま</span><span class="ph">自分の前に置く</span></small></div></li>
+    <li><div class="pa p4"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="43" r="32" fill="#E9C46A"/><path d="M40 43L62.6 20.4A32 32 0 0 1 72 43Z" fill="#3C5FB5"/><path d="M40 43L62.6 65.6A32 32 0 0 1 40 75Z" fill="#3C5FB5"/><path d="M40 43L17.4 65.6A32 32 0 0 1 8 43Z" fill="#3C5FB5"/><path d="M40 43L17.4 20.4A32 32 0 0 1 40 11Z" fill="#3C5FB5"/><circle cx="40" cy="43" r="8" fill="#fff"/><circle cx="40" cy="43" r="5" fill="#151F3F"/><path d="M32 2h16l-8 13z" fill="#151F3F"/></svg></div><div><b><span class="no">4</span>先攻を決める</b><small><span class="ph">ルーレットか、</span><span class="ph">ジャンケンで</span></small></div></li>
     <li><div class="pa p3"><img src="top/cards/ward_05.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_03.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_17.webp" alt="" width="600" height="835" loading="lazy"></div><div><b><span class="no">5</span>3枚引く</b><small>引いた3枚が手札になる</small></div></li>
-    </ol>
-  <div class="mat" role="img" aria-label="塔の並べ方。手前から見て左からQ塔、K塔、J塔。相手と同じ塔どうしが向かい合う">
+    <li class="mt"><b>塔の並べ方</b><small>同じ塔どうしが向かい合うように並べる</small><div class="mat" role="img" aria-label="塔の並べ方。手前から見て左からQ塔、K塔、J塔。相手と同じ塔どうしが向かい合う">
     <p class="who">相手</p>
     <div class="row up"><span class="q"><span class="tnm"><small>クイーン</small>Q塔</span></span><span class="k"><span class="tnm"><small>キング</small>K塔</span></span><span class="j"><span class="tnm"><small>ジャック</small>J塔</span></span></div>
     <div class="mid">真ん中にスマホを置く</div>
     <div class="row"><span class="q"><span class="tnm"><small>クイーン</small>Q塔</span></span><span class="k"><span class="tnm"><small>キング</small>K塔</span></span><span class="j"><span class="tnm"><small>ジャック</small>J塔</span></span></div>
     <p class="who" style="margin-top:4px">あなた</p>
-  </div>
-  <p class="lead" style="font-size:15px">塔は、同じ塔どうしが向かい合うように並べます。</p>
+  </div></li>
+    </ol>
 </div></section>
 
 <section class="w" aria-labelledby="flow-h"><div class="wrap">
   <h2 id="flow-h">引いて、出して、交代。</h2>
   <div class="flow">
     <div class="fl"><div class="art d1"><img src="images/card_back.webp" alt=""><img src="images/card_back.webp" alt=""><img src="top/cards/ward_06.webp" alt="" width="600" height="835" loading="lazy"></div><div><b>引く</b><small>山札から1枚。<br>ここから15秒</small></div></div>
-    <div class="fl"><div class="art d2"><div class="tw"><span class="q"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg></span><span class="k"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg></span><span class="j"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg></span></div><img src="top/cards/ward_05.webp" alt="" width="600" height="835" loading="lazy"></div><div><b>出す</b><small>手札から1枚、<br>好きな塔に表向きで</small></div></div>
+    <div class="fl"><div class="art d2"><div class="tw"><span class="q"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg></span><span class="k"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg></span><span class="j"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg></span></div><img src="top/cards/ward_05.webp" alt="" width="600" height="835" loading="lazy"></div><div><b>出す</b><small>手札から1枚、<br><span class="ph">好きな塔に</span><span class="ph">表向きで</span></small></div></div>
     <div class="fl"><div class="art d3"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="32" fill="none" stroke="#C9D4E6" stroke-width="7"/><circle cx="38" cy="38" r="32" fill="none" stroke="#E9C46A" stroke-width="7" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="60" transform="rotate(-90 38 38)"/><text x="38" y="42" text-anchor="middle" font-size="24" font-weight="900" fill="#151F3F">15</text><text x="38" y="54" text-anchor="middle" font-size="9" font-weight="900" fill="#151F3F">秒</text></svg></div><div><b>交代</b><small>15秒たったら<br>相手の番</small></div></div>
   </div>
-  <div class="pile"><div class="stack" role="img" aria-label="右下のモチーフと数字が見えるように、4枚のカードをずらして重ねた図"><img src="top/cards/ward_08.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_01.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_17.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_10.webp" alt="" width="600" height="835" loading="lazy"></div><div><b>1つの塔に<br>4枚まで</b><small>1枚目がいちばん下。次のカードは上に重ね、下のカードの右下が見えるように相手側へずらす</small></div></div>
-  <p class="after"><b>12枚ずつ出したら終了</b>（15秒ずつで約6分）。引いてから出すので、手札はいつも3枚。最後に残った3枚は使いません。</p>
-</div></section>
+  <div class="fin"><div class="pile"><div class="stack" role="img" aria-label="右下のモチーフと数字が見えるように、4枚のカードをずらして重ねた図"><img src="top/cards/ward_08.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_01.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_17.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_10.webp" alt="" width="600" height="835" loading="lazy"></div><div><b>1つの塔に<br>4枚まで</b><small>1枚目がいちばん下。次のカードは上に重ね、下のカードの右下が見えるように相手側へずらす</small></div></div>
+  <p class="after"><b>12枚ずつ出したら終了</b>（15秒ずつで約6分）。引いてから出すので、手札はいつも3枚。最後に残った3枚は使いません。</p></div>
+  </div></section>
 
 <section aria-labelledby="pt-h"><div class="wrap">
   <h2 id="pt-h">同じモチーフの塔に出すと、<br>点が高い。</h2>
   <p class="lead">カードを押して、点数を見てみよう。</p>
-  <div class="pick" id="pick"><button type="button" data-k="K" data-n="2" aria-pressed="true"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg><i>K2</i></span></button><button type="button" data-k="Q" data-n="1" aria-pressed="false"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg><i>Q1</i></span></button><button type="button" data-k="J" data-n="1" aria-pressed="false"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg><i>J1</i></span></button><button type="button" data-k="N" data-n="2" aria-pressed="false"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg><i>N2</i></span></button></div>
+  <div class="two"><div class="ca"><div class="pick" id="pick"><button type="button" data-k="K" data-n="2" aria-pressed="true"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg><i>K2</i></span></button><button type="button" data-k="Q" data-n="1" aria-pressed="false"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg><i>Q1</i></span></button><button type="button" data-k="J" data-n="1" aria-pressed="false"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg><i>J1</i></span></button><button type="button" data-k="N" data-n="2" aria-pressed="false"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg><i>N2</i></span></button></div>
   <div class="arrow" aria-hidden="true"></div>
-  <div class="pts" id="pts" aria-live="polite"><div class="q" data-t="Q"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg><span style="display:block;font-size:17px;line-height:1.3;margin-top:8px"><span class="tnm"><small>クイーン</small>Q塔</span></span><strong>3<small>点</small></strong><em>2＋1</em></div><div class="k" data-t="K"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg><span style="display:block;font-size:17px;line-height:1.3;margin-top:8px"><span class="tnm"><small>キング</small>K塔</span></span><strong>4<small>点</small></strong><em>2＋2</em></div><div class="j" data-t="J"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg><span style="display:block;font-size:17px;line-height:1.3;margin-top:8px"><span class="tnm"><small>ジャック</small>J塔</span></span><strong>3<small>点</small></strong><em>2＋1</em></div></div>
-  <p class="lead" style="margin-top:20px;font-weight:900;color:var(--navy)">1枚の点数 ＝ 数字 ＋ ボーナスポイント</p>
+  <div class="pts" id="pts" aria-live="polite"><div class="q" data-t="Q"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg><span style="display:block;font-size:17px;line-height:1.3;margin-top:8px"><span class="tnm"><small>クイーン</small>Q塔</span></span><strong>3<small>点</small></strong><em>2＋1</em></div><div class="k" data-t="K"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg><span style="display:block;font-size:17px;line-height:1.3;margin-top:8px"><span class="tnm"><small>キング</small>K塔</span></span><strong>4<small>点</small></strong><em>2＋2</em></div><div class="j" data-t="J"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg><span style="display:block;font-size:17px;line-height:1.3;margin-top:8px"><span class="tnm"><small>ジャック</small>J塔</span></span><strong>3<small>点</small></strong><em>2＋1</em></div></div></div>
+  <div class="cb"><p class="lead" style="margin-top:20px;font-weight:900;color:var(--navy)">1枚の点数 ＝ 数字 ＋ ボーナスポイント</p>
   <div class="bonus" style="margin-top:8px"><div>同じモチーフ<b>＋2</b></div><div>ほかのモチーフ<b>＋1</b></div><div>ノーマーク<b>＋0</b></div></div>
   <div class="power"><div class="ns"><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg><i>N1</i></span><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg><i>N1</i></span><span class="mk "><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg><i>N1</i></span><span class="eq">＋3</span></div><b>横浜市民パワー</b><p>1つの塔にノーマーク（N）を3枚以上出すと、<br>その塔に＋3点（1つの塔につき1回）</p></div>
-  <p class="ex"><b style="font-weight:900">塔の合計</b>は、出した自分の4枚の点数に、横浜市民パワーを足した数です。<br>1つの塔は6〜13点になります。</p>
+  <p class="ex"><b style="font-weight:900">塔の合計</b>は、出した自分の4枚の点数に、横浜市民パワーを足した数です。<br>1つの塔は6〜13点になります。</p></div>
+  </div>
 </div></section>
 
 <section class="w" aria-labelledby="win-h"><div class="wrap">
   <h2 id="win-h">塔を多く取った方の勝ち。</h2>
   <p class="lead">塔ごとに合計点を比べて、高い方がその塔を取ります。</p>
-  <div class="side" style="justify-content:center"><span>相手</span></div>
+  <div class="two"><div class="ca"><div class="side" style="justify-content:center"><span>相手</span></div>
   <div class="board" style="margin-top:6px" role="group" aria-label="例：Q塔はあなた7対相手6、K塔はあなた8対相手6、J塔はあなた6対相手10">
     <div class="q"><span class="o">6</span><span class="tn"><span class="tnm"><small>クイーン</small>Q塔</span></span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg><span class="y win">7</span></div><div class="k"><span class="o">6</span><span class="tn"><span class="tnm"><small>キング</small>K塔</span></span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg><span class="y win">8</span></div><div class="j"><span class="o win">10</span><span class="tn"><span class="tnm"><small>ジャック</small>J塔</span></span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg><span class="y">6</span></div>
   </div>
-  <div class="side" style="justify-content:center;margin-top:6px"><span>あなた</span></div>
-  <div class="result"><span class="who">2塔 対 1塔</span><strong>あなたの勝ち！</strong><p>合計は21対22で相手の方が上。<br>でも、塔の数が違うときは塔の数で決まります。</p></div>
-  <div class="ties"><div><b>塔の点数が同じとき</b>その塔と同じモチーフのカードを多く出した方が取ります。それも同じなら、だれも取りません。</div><div><b>取った塔の数が同じとき</b>3つの塔の合計点が高い方の勝ち。それも同じなら引き分けです。</div></div>
+  <div class="side" style="justify-content:center;margin-top:6px"><span>あなた</span></div></div>
+  <div class="cb"><div class="result"><span class="who">2塔 対 1塔</span><strong>あなたの勝ち！</strong><p>合計は21対22で相手の方が上。<br>でも、塔の数が違うときは塔の数で決まります。</p></div>
+  <div class="ties"><div><b>塔の点数が同じとき</b>その塔と同じモチーフのカードを多く出した方が取ります。それも同じなら、だれも取りません。</div><div><b>取った塔の数が同じとき</b>3つの塔の合計点が高い方の勝ち。それも同じなら引き分けです。</div></div></div>
+  </div>
 </div></section>
 
 <section aria-labelledby="deck-h"><div class="wrap">
   <h2 id="deck-h">1人18枚の組み合わせ</h2>
   <p class="lead">2人とも同じ組み合わせで遊びます。</p>
-  <div class="set"><div class="r k"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg>K 3枚<small>1・1・2</small></span><div class="g"><img src="top/cards/ward_06.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_17.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_08.webp" alt="" width="600" height="835" loading="lazy"></div></div><div class="r q"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg>Q 3枚<small>1・1・2</small></span><div class="g"><img src="top/cards/ward_10.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_13.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_05.webp" alt="" width="600" height="835" loading="lazy"></div></div><div class="r j"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg>J 3枚<small>1・1・2</small></span><div class="g"><img src="top/cards/ward_11.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_15.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_14.webp" alt="" width="600" height="835" loading="lazy"></div></div><div class="r n"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg>N 9枚<small>1が6枚<br>2が3枚</small></span><div class="g"><img src="top/cards/ward_01.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_02.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_03.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_07.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_09.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_18.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_04.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_12.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_16.webp" alt="" width="600" height="835" loading="lazy"></div></div></div>
+  <div class="set"><div class="r k"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-k"/></svg>K 3枚<small>1・1・2</small></span><div class="g"><img src="top/cards/ward_06.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_17.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_08.webp" alt="" width="600" height="835" loading="lazy"></div></div><div class="r q"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-q"/></svg>Q 3枚<small>1・1・2</small></span><div class="g"><img src="top/cards/ward_10.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_13.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_05.webp" alt="" width="600" height="835" loading="lazy"></div></div><div class="r j"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-j"/></svg>J 3枚<small>1・1・2</small></span><div class="g"><img src="top/cards/ward_11.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_15.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_14.webp" alt="" width="600" height="835" loading="lazy"></div></div><div class="r n"><span><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-n"/></svg>N 9枚<small>1が6枚・2が3枚</small></span><div class="g"><img src="top/cards/ward_01.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_02.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_03.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_07.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_09.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_18.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_04.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_12.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_16.webp" alt="" width="600" height="835" loading="lazy"></div></div></div>
   <p class="note">※画像はイメージです</p>
   <p class="after">名前や写真、シリーズは勝負に関係ありません。違うシリーズを混ぜても、枚数と数字を上の組み合わせにそろえれば遊べます。</p>
 </div></section>
 
-<section class="app" id="play" aria-labelledby="app-h"><div class="wrap">
-  <h2 id="app-h">スマホを真ん中に置いて、<br>始めよう。</h2>
-  <p class="lead">スマホ1台を横向きにして、<br>向かい合って遊べます。</p>
-  <div class="phone"><img src="images/play_screen.webp" alt="ゲーム画面。手前と奥に、3つの塔の置き場所が並ぶ" width="1688" height="780" loading="lazy"></div>
-  <p class="note">※画面はイメージです</p>
-  <ul class="tags"><li>先攻ルーレット</li><li>15秒タイマー</li><li>点数の集計</li></ul>
+<section class="app" id="play" aria-labelledby="app-h"><div class="wrap duo">
+  <div class="da"><h2 id="app-h">スマホを真ん中に置いて、<br>始めよう。</h2>
+  <p class="lead">スマホ1台を横向きにして、<br>向かい合って遊べます。</p></div>
+  <div class="ds"><div class="phone"><img src="images/play_screen.webp" alt="ゲーム画面。手前と奥に、3つの塔の置き場所が並ぶ" width="1688" height="780" loading="lazy"></div>
+  <p class="note">※画面はイメージです</p></div>
+  <div class="db"><ul class="tags"><li>先攻ルーレット</li><li>15秒タイマー</li><li>点数の集計</li></ul>
   <a class="btn btn-foil" href="play.html" target="_blank" rel="noopener">ゲーム画面をひらく ›</a>
-  <p class="note" style="margin-top:14px">英語の音声でカウントダウンします。マナーモードだと音が出ないことがあります。</p>
-</div></section>
+  <p class="note vo">英語の音声でカウントダウンします。マナーモードだと音が出ないことがあります。</p></div>
+  </div></section>
 
 <section class="get w" aria-labelledby="get-h"><div class="wrap">
   <h2 id="get-h">スタートデッキ1つで、<br>1人分の18枚がそろう。</h2>
