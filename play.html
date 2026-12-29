@@ -213,6 +213,11 @@ button,select,input{font-family:inherit}
           <span class="imgnote">※画像はイメージです</span>
         </div>
       </div>
+      <fieldset class="tm" id="tm">
+        <legend>1ターンの持ち時間</legend>
+        <label><input type="radio" name="tm" value="15" checked><span><b>15秒</b><small>公式ルール</small></span></label>
+        <label><input type="radio" name="tm" value="5"><span><b>5秒</b><small>慣れた人の早出し</small></span></label>
+      </fieldset>
       <button class="big-btn" id="toGame" type="button" style="margin-top:14px">ゲーム開始</button>
     </div>
 
@@ -226,7 +231,7 @@ button,select,input{font-family:inherit}
       </div>
       <details class="more"><summary>ルールを文字で読む</summary>
       <p class="rules">
-        デッキはよく切り、相手にも切ってもらってから山札にします。はじめの手札は3枚。自分の番は、山札から1枚引いて、<b>15秒</b>の間に1枚を表向きで出します。2人で12回ずつ出したら終わり。<br>
+        デッキはよく切り、相手にも切ってもらってから山札にします。はじめの手札は3枚。自分の番は、山札から1枚引いて、<b>15秒</b>の間に1枚を表向きで出します。2人で12回ずつ出したら終わり。15秒が公式ルールですが、慣れたら5秒で早出し、慣れないうちは時間を決めずにゆっくり、と変えて遊べます。<br>
         <b>1枚の点数＝数字＋ボーナス</b>：塔と同じモチーフ<b>＋2</b>、ほかのモチーフ<b>＋1</b>、N（ノーマーク）は＋0。<br>
         <b>横浜市民パワー</b>：1つの塔にNを3枚以上出すと、その塔に<b>＋3点</b>（1つの塔につき1回）。<br>
         塔ごとに合計が高い方がその塔を取ります（同点なら、その塔と同じモチーフのカードが多い方。それも同じなら、だれも取りません）。取った塔が多い方の勝ち。同じ数なら3つの塔の合計点で決め、それも同じなら引き分けです。
@@ -238,6 +243,17 @@ button,select,input{font-family:inherit}
 
 <!-- ============ ゲーム画面（横向き・対面） ============ -->
 <style>
+/* 持ち時間の選択 */
+.tm{border:0;padding:0;margin:18px 0 0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm legend{font-size:17px;font-weight:900;margin-bottom:8px;padding:0}
+.tm label{position:relative;cursor:pointer}
+.tm input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tm span{display:block;text-align:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 4px 12px}
+.tm b{display:block;font-size:26px;font-weight:900;line-height:1.3}
+.tm small{display:block;font-size:14px;font-weight:700;color:var(--sub);line-height:1.4}
+.tm input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
+.tm input:checked+span small{color:#fff}
+.tm input:focus-visible+span{outline:3px solid var(--foil);outline-offset:2px}
 #game{position:fixed;inset:0;background:var(--mist);color:var(--ink);user-select:none;-webkit-user-select:none;--bar:42px;--sx:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}
 .half{position:absolute;left:0;right:0;height:calc(50% - var(--bar)/2);display:flex;flex-direction:column;overflow:hidden;transition:background .2s}
 .half.far{top:0;transform:rotate(180deg)}
@@ -335,6 +351,9 @@ button,select,input{font-family:inherit}
 (function(){
   'use strict';
   var LIMIT=15, ROUNDS=12, LEAD=0.45;
+  // 持ち時間5秒のとき：声は3から、赤くなるのは残り2秒から（15秒のときはどちらも5から）
+  function redAt(){return LIMIT<=5?2:5;}
+  function sayFrom(){return LIMIT<=5?3:5;}
   var TW=[{id:'Q',kana:'クイーン',cls:'q',other:'K・J'},
           {id:'K',kana:'キング',cls:'k',other:'Q・J'},
           {id:'J',kana:'ジャック',cls:'j',other:'K・Q'}];
@@ -377,6 +396,12 @@ button,select,input{font-family:inherit}
   readNames();
   $('n1').addEventListener('input',readNames);
   $('n2').addEventListener('input',readNames);
+
+  /* 持ち時間の選択 */
+  function readLimit(){var r=document.querySelector('input[name="tm"]:checked');LIMIT=r?+r.value:15;}
+  readLimit();
+  $('tm').addEventListener('change',readLimit);
+  $('toGame').addEventListener('click',readLimit);
 
   /* 手順の切り替え */
   var STEPS=['st-shuf1','st-shuf2','st-names','st-rl','st-place'];
@@ -456,7 +481,7 @@ button,select,input{font-family:inherit}
   var ACT='<svg viewBox="0 0 176 48" role="img" aria-label="1枚引いて、表向きで出す"><rect x="7" y="7" width="27" height="38" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2.5"/><rect x="2" y="3" width="27" height="38" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2.5"/><text x="39" y="32" font-size="20" font-weight="900" fill="#fff">引く</text><path d="M85 24h13M92 17l7 7-7 7" fill="none" stroke="#E9C46A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="106" y="4" width="27" height="38" rx="4" fill="#fff"/><text x="119.5" y="28" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text><text x="138" y="32" font-size="20" font-weight="900" fill="#fff">出す</text></svg>';
   function statusHTML(p){
     if(S.phase==='ready'){
-      return p===F?'<div class="start"><span class="msg">'+esc(P[F])+'さん（先攻）から。<br>押したらすぐ15秒です</span><button type="button" class="goBtn">スタート</button></div>'
+      return p===F?'<div class="start"><span class="msg">'+esc(P[F])+'さん（先攻）から。<br>押したらすぐ'+LIMIT+'秒です</span><button type="button" class="goBtn">スタート</button></div>'
                   :'<div class="start"><span class="msg">'+esc(P[F])+'さんが先攻です。<br>スタートを押してもらおう</span></div>';
     }
     if(S.phase==='score'){return '<div class="verdict" id="vd'+p+'"><b>点数を入れよう</b><span>自分の3つの塔の合計点を選んでね</span></div>';}
@@ -511,10 +536,10 @@ button,select,input{font-family:inherit}
     var el=(performance.now()-S.t0)/1000, rem=LIMIT-el;
     if(rem<=0){nextTurn();return;}
     var w=Math.ceil(rem);
-    for(var p=0;p<2;p++){var cd=$('cd'+p);if(cd){cd.textContent=w;cd.classList.toggle('low',rem<=5);}}
-    var rg=$('rg'+seatOf(S.who));if(rg){rg.style.width=(100*el/LIMIT)+'%';rg.classList.toggle('low',rem<=5);}
+    for(var p=0;p<2;p++){var cd=$('cd'+p);if(cd){cd.textContent=w;cd.classList.toggle('low',rem<=redAt());}}
+    var rg=$('rg'+seatOf(S.who));if(rg){rg.style.width=(100*el/LIMIT)+'%';rg.classList.toggle('low',rem<=redAt());}
     if(rem<=7&&!S.spk.warm){S.spk.warm=1;try{if(soundOn){var wu=new SpeechSynthesisUtterance('.');wu.volume=0;wu.rate=2;if(voice)wu.voice=voice;speechSynthesis.speak(wu);}}catch(e){}}
-    for(var n=5;n>=1;n--){var ld=n===5?LEAD-0.25:LEAD;if(!S.spk[n]&&rem<=n+ld&&rem>n-1+LEAD){S.spk[n]=1;if(!say(String(n)))beep(880,.12,.18);}}
+    for(var n=sayFrom();n>=1;n--){var ld=n===5?LEAD-0.25:LEAD;if(!S.spk[n]&&rem<=n+ld&&rem>n-1+LEAD){S.spk[n]=1;if(!say(String(n)))beep(880,.12,.18);}}
     if(!S.spk.end&&rem<=LEAD){S.spk.end=1;if(!say(last()?'Finish!':'Next!'))beep(440,.35,.22);}
   }
   function togglePause(){

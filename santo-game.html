@@ -317,6 +317,15 @@ section{padding:48px 0}
 @media (min-width:960px){#look .duo{grid-template-rows:1fr 1fr}#look .da{align-self:end}#look .kt{margin-top:20px}}
 @media (max-width:359px){.fl small{font-size:12px}.fl .art{transform:scale(.88)}}
 html{overflow-x:clip}body{overflow-x:clip}
+/* 持ち時間の3つの遊び方 */
+.tempo{margin-top:36px}.tempo h3{font-size:22px;font-weight:900;line-height:1.4}
+.tp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.tp div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 5px;text-align:center}
+.tp small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.tp b{display:block;font-size:clamp(20px,6.2vw,34px);font-weight:900;line-height:1.5;white-space:nowrap}
+.tp p{font-size:13px;font-weight:700;line-height:1.55}
+.tp .of{background:var(--navy);border-color:var(--navy);color:#fff}.tp .of small{color:var(--foil,#E9C46A)}
+@media (min-width:640px){.tempo h3{font-size:26px}.tp{gap:12px}.tp div{padding:20px 12px}.tp small,.tp p{font-size:16px}}
 </style>
 <link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="tone.css">
@@ -413,6 +422,15 @@ html{overflow-x:clip}body{overflow-x:clip}
   </div>
   <div class="fin"><div class="pile"><div class="stack" role="img" aria-label="右下のモチーフと数字が見えるように、4枚のカードをずらして重ねた図"><img src="top/cards/ward_08.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_01.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_17.webp" alt="" width="600" height="835" loading="lazy"><img src="top/cards/ward_10.webp" alt="" width="600" height="835" loading="lazy"></div><div><b>1つの塔に<br>4枚まで</b><small>1枚目がいちばん下。次のカードは上に重ね、下のカードの右下が見えるように相手側へずらす</small></div></div>
   <p class="after"><b>12枚ずつ出したら終了</b>（15秒ずつで約6分）。引いてから出すので、手札はいつも3枚。最後に残った3枚は使いません。</p></div>
+  <div class="tempo">
+    <h3>持ち時間は、変えて遊べる。</h3>
+    <p class="lead">公式ルールは15秒。慣れ具合に合わせて、始める前に2人で決めよう。</p>
+    <div class="tp">
+      <div><small>慣れないうちは</small><b>時間なし</b><p><span class="ph">ゆっくり</span><span class="ph">考えて出す</span></p></div>
+      <div class="of"><small>公式ルール</small><b>15秒</b><p><span class="ph">1ゲーム</span><span class="ph">約6分</span></p></div>
+      <div><small>慣れてきたら</small><b>5秒</b><p>どんどん出す<span class="ph">早出し勝負</span></p></div>
+    </div>
+  </div>
   </div></section>
 
 <section aria-labelledby="pt-h"><div class="wrap">
@@ -454,7 +472,7 @@ html{overflow-x:clip}body{overflow-x:clip}
   <p class="lead">スマホ1台を横向きにして、<br>向かい合って遊べます。</p></div>
   <div class="ds"><div class="phone"><img src="images/play_screen.webp" alt="ゲーム画面。手前と奥に、3つの塔の置き場所が並ぶ" width="1688" height="780" loading="lazy"></div>
   <p class="note">※画面はイメージです</p></div>
-  <div class="db"><ul class="tags"><li>先攻ルーレット</li><li>15秒タイマー</li><li>点数の集計</li></ul>
+  <div class="db"><ul class="tags"><li>先攻ルーレット</li><li>15秒・5秒タイマー</li><li>点数の集計</li></ul>
   <a class="btn btn-foil" href="play.html" target="_blank" rel="noopener">ゲーム画面をひらく ›</a>
   <p class="note vo">英語の音声でカウントダウンします。マナーモードだと音が出ないことがあります。</p></div>
   </div></section>
