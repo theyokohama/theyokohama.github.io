@@ -6,7 +6,7 @@
 <title>横浜三塔バトルゲーム｜スマホで遊ぶ｜THE YOKOHAMA CARD</title>
 <meta name="description" content="横浜三塔バトルゲームをスマホ1台で遊ぶためのゲーム画面。名前を入れて先攻を決め、スマホを横向きにテーブルに置いて、持ち時間15秒のタイマーと点数の集計まで使えます。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#151F3F">
+<meta name="theme-color" content="#EEF3FA">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,15 +22,15 @@
 <style>
 /* layout: setup screen (any orientation) -> landscape table screen split into two mirrored halves, one per player; columns = K / Q / J towers */
 :root{
-  --ink:#151F3F; --blue:#3C5FB5; --deep:#1E3B82; --mist:#EAF5FB; --foil:#E9C46A; --sub:#4A5573;
+  --ink:#151F3F; --blue:#3C5FB5; --deep:#1E3B82; --mist:#EEF3FA; --line:#C9D4E6; --marine:#0078C8; --body:#33405F; --foil:#E9C46A; --sub:#4A5573;
   --tk:#E9C46A; --tq:#EE8FAE; --tj:#6DB3EA; --tn:#D3D9E2; --go:#3BB273; --warn:#F29E38; --bad:#E5533F;
   --font:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--ink);color:#fff;font-family:var(--font);font-weight:500;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow:hidden}
+body{background:var(--mist);color:var(--ink);font-family:var(--font);font-weight:500;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow:hidden}
 button,select,input{font-family:inherit}
-:focus-visible{outline:3px solid var(--foil);outline-offset:2px}
+:focus-visible{outline:3px solid var(--marine);outline-offset:2px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -41,56 +41,57 @@ button,select,input{font-family:inherit}
 <style>
 #setup{height:100%;overflow:auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .su{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.su-head{display:flex;align-items:center;gap:10px}
-.su-head img{width:40px;height:40px;border-radius:8px;background:#fff}
-.su-head p{font-size:11px;letter-spacing:.2em;color:var(--foil);font-weight:700}
-.su-head h1{font-size:22px;font-weight:900;line-height:1.25}
-.card{background:#1d2a52;border-radius:14px;padding:14px 16px}
-.card h2{font-size:15px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.card h2 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--foil);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.su-head{position:relative;display:flex;align-items:center;gap:12px;padding:4px 92px 4px 0;min-height:76px}
+.su-head::after{content:"";position:absolute;right:0;top:0;width:84px;height:76px;background:url(images/tyc_line.svg) center/contain no-repeat}
+.su-head img{width:44px;height:44px;border-radius:50%}
+.su-head p{font-size:12px;letter-spacing:.04em;color:var(--sub);font-weight:900}
+.su-head h1{white-space:nowrap;font-size:clamp(17px,5.2vw,23px);font-weight:900;line-height:1.25}
+.card{background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 6px 18px rgba(21,31,63,.08)}
+.card h2{font-size:18px;font-weight:900;line-height:1.45;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 i{font-style:normal;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.names label{font-size:12px;color:#C9D3EC;display:flex;flex-direction:column;gap:4px}
-.names input{width:100%;padding:10px 12px;border:2px solid transparent;border-radius:10px;font-size:17px;font-weight:700;color:var(--ink)}
+.names label{font-size:14px;font-weight:700;color:var(--body);display:flex;flex-direction:column;gap:4px}
+.names input{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:18px;font-weight:700;color:var(--ink)}
 .wheel-box{display:flex;flex-direction:column;align-items:center;gap:10px}
 .wheel{position:relative;width:min(70vw,220px);aspect-ratio:1}
 .wheel svg{width:100%;height:100%}
-.wheel .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid #fff;z-index:2}
+.wheel .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--ink);z-index:2}
 #wg{transform-origin:150px 150px}
-.big-btn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--foil);color:var(--ink);font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #B8923A}
+.big-btn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--foil);color:var(--ink);font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #B8923A}
 .big-btn:active{transform:translateY(2px);box-shadow:0 3px 0 #B8923A}
 .big-btn:disabled{opacity:.45}
-.big-btn.sub{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);box-shadow:none;min-height:46px;font-size:15px}
-.rl-out{min-height:28px;font-weight:900;font-size:18px;text-align:center;color:var(--foil)}
-.rules{font-size:13.5px;line-height:1.85;color:#DDE4F5}
-.rules b{color:#fff}
+.big-btn.sub{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none;min-height:46px;font-size:15px}
+.rl-out{min-height:28px;font-weight:900;font-size:18px;text-align:center;color:var(--blue)}
+.rules{font-size:15px;line-height:1.85;color:var(--body)}
+.rules b{color:var(--ink)}
 .rules .t{display:inline-block;padding:0 8px;border-radius:999px;color:var(--ink);font-weight:700;font-size:12px}
 .k{background:var(--tk)}.q{background:var(--tq)}.j{background:var(--tj)}.n{background:var(--tn)}
 .place{display:flex;gap:12px;align-items:center;margin-top:8px}
 .place svg{flex:0 0 96px}
 .steps{display:flex;gap:4px;list-style:none;counter-reset:s}
-.steps li{flex:1;text-align:center;font-size:11px;color:#9AA7C7;border-top:4px solid #2c3b6b;padding-top:4px}
-.steps li.on{color:#fff;border-color:var(--foil);font-weight:700}
-.steps li.done{border-color:#8a7a4a}
+.steps li{flex:1;text-align:center;font-size:12px;color:#5E6A88;border-top:4px solid var(--line);padding-top:4px}
+.steps li.on{color:var(--ink);border-color:var(--blue);font-weight:900}
+.steps li.done{border-color:#9DB2E0}
 .sh-timer{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:10px 0 14px}
-.sh-num{font-size:84px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
-.sh-num.low{color:var(--warn)}
-.sh-timer span{font-size:18px;color:#C9D3EC}
+.sh-num{font-size:84px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--blue)}
+.sh-num.low{color:var(--bad)}
+.sh-timer span{font-size:18px;font-weight:700;color:var(--body)}
 .card.step .big-btn+.big-btn{margin-top:0}
 .order{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .ord{border-radius:14px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:2px}
 .ord span{font-size:13px;font-weight:900;letter-spacing:.2em}
 .ord b{font-size:26px;font-weight:900;line-height:1.3;word-break:break-all}
-.ord small{font-size:11px}
-.ord.first{background:var(--foil);color:var(--ink);box-shadow:0 0 0 3px #fff inset}
+.ord small{font-size:13px}
+.ord.first{background:var(--foil);color:var(--ink);}
 .ord.second{background:var(--blue);color:#fff}
-.su-foot{font-size:12px;color:#9AA7C7;text-align:center}
-.su-foot a{color:#C9D3EC}
+.su-foot{font-size:13px;color:var(--sub);text-align:center}
+.su-foot a{color:var(--deep);font-weight:700}
 /* 絵で伝える部分 */
-.scene{display:flex;justify-content:center;gap:34px;background:#141d3d;border-radius:12px;padding:46px 10px 14px;margin:10px 0 4px;position:relative;overflow:hidden}
-.pl{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#C9D3EC}
-.deck{position:relative;width:62px;height:87px;--b:#E9C46A;--c:#8A6A1E}
+.scene{display:flex;justify-content:center;gap:34px;background:var(--mist);border-radius:12px;padding:46px 10px 14px;margin:10px 0 4px;position:relative;overflow:hidden}
+.pl{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink)}
+.deck{position:relative;width:62px;height:87px;--b:#E9C46A;--c:#A87F2A}
 .deck.b{--b:#6DB3EA;--c:#1E3B82}
-.deck i{position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,transparent 42%,var(--b) 42% 58%,transparent 58%),var(--c);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.deck i{position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,transparent 42%,var(--b) 42% 58%,transparent 58%),var(--c);border:3px solid #fff;box-shadow:0 2px 6px rgba(21,31,63,.35)}
 .deck i:nth-child(1){z-index:1;transform:translate(3px,3px)}
 .deck i:nth-child(2){z-index:3}
 .deck i.m{z-index:2}
@@ -114,37 +115,35 @@ button,select,input{font-family:inherit}
 #sc2.go{padding-top:46px}
 #sc2.go .arw{visibility:hidden}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pn{background:#141d3d;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pn{background:var(--mist);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .pn svg{width:100%;height:auto;display:block}
-.pn b{font-size:14px;font-weight:900;line-height:1.45}
-.pn small{font-size:12px;color:#C9D3EC;line-height:1.5}
+.pn b{font-size:15px;font-weight:900;line-height:1.45}
+.pn small{font-size:13.5px;color:var(--body);line-height:1.5}
 .pn.wide{grid-column:1/-1;display:grid;grid-template-columns:124px 1fr;gap:6px 12px;align-items:center;position:relative;padding-bottom:22px}
-.stk{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.55;color:#DDE4F5}
+.stk{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px;line-height:1.55;color:var(--body)}
 .stk li{padding-left:16px;position:relative}
-.stk li::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--foil)}
-.stk b{font-size:inherit;color:#fff}
-.imgnote{position:absolute;right:10px;bottom:5px;font-size:10px;color:#9AA7C7}
+.stk li::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.stk b{font-size:inherit;color:var(--ink)}
+.imgnote{position:absolute;right:10px;bottom:5px;font-size:11px;color:var(--sub)}
 @keyframes d2{0%,14%{opacity:0;transform:translateY(-46px)}22%,100%{opacity:1;transform:none}}
 @keyframes d3{0%,34%{opacity:0;transform:translateY(-46px)}42%,100%{opacity:1;transform:none}}
 @keyframes d4{0%,54%{opacity:0;transform:translateY(-46px)}62%,100%{opacity:1;transform:none}}
 .d2{animation:d2 6.5s ease-out infinite}.d3{animation:d3 6.5s ease-out infinite}.d4{animation:d4 6.5s ease-out infinite}
 .pts{display:flex;flex-direction:column;gap:8px}
-.pt{display:grid;grid-template-columns:auto 14px auto 1fr;align-items:center;gap:8px;background:#141d3d;border-radius:10px;padding:8px 12px;font-size:12.5px;color:#DDE4F5}
+.pt{display:grid;grid-template-columns:auto 14px auto 1fr;align-items:center;gap:8px;background:var(--mist);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--body)}
 .pt .cs{display:flex;gap:3px}
 .mc,.mt{font-style:normal}
-.mc{width:30px;height:42px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:900;font-size:15px;border:2px solid #fff}
+.mc{box-shadow:0 1px 4px rgba(21,31,63,.25);width:30px;height:42px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:900;font-size:15px;border:2px solid #fff}
 .mt{height:42px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:3px;color:var(--ink);font-weight:900;font-size:12px;white-space:nowrap}
 .mc svg,.mt svg{width:22px;height:22px}
 .tn{position:relative;display:inline-block;padding-top:9px;line-height:1.1;white-space:nowrap}
 .tn ruby,.tn rt{display:inline}
 .tn rt{position:absolute;left:0;top:0;font-size:9px;font-weight:700;line-height:1}
 .mt .tn rt{font-size:8px}
-.pt .p{justify-self:end;text-align:right;line-height:1.35}
-.pt .p b{display:block;font-size:20px;font-weight:900;color:var(--foil)}
-.more{margin-top:12px;font-size:13px}
-.more summary{cursor:pointer;color:#C9D3EC;padding:6px 0;font-weight:700}
-.act{display:inline-flex;align-items:center;gap:6px;font-weight:900}
-.act svg{height:34px;width:auto}
+.pt .p{white-space:nowrap;justify-self:end;text-align:right;line-height:1.35}
+.pt .p b{display:block;font-size:24px;font-weight:900;color:var(--blue)}
+.more{margin-top:12px;font-size:15px}
+.more summary{cursor:pointer;color:var(--deep);padding:6px 0;font-weight:700}
 </style>
 <section id="setup">
   <div class="su">
@@ -165,7 +164,7 @@ button,select,input{font-family:inherit}
     <div class="card step hide" id="st-shuf2">
       <h2><i>2</i>相手にデッキを渡して、切ってもらおう</h2>
       <p class="rules">デッキを交換して、<b>相手のデッキ</b>を切ります。切り終わったら、持ち主に返します。</p>
-      <div class="scene" id="sc2" aria-hidden="true"><div class="pl"><div class="deck"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span id="sw1">自分</span></div><div class="pl"><div class="deck b"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span id="sw2">相手</span></div><svg class="arw" viewBox="0 0 44 40" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h32M29 5l8 7-8 7M39 29H7M15 22l-8 7 8 7"/></svg></div>
+      <div class="scene" id="sc2" aria-hidden="true"><div class="pl"><div class="deck"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span id="sw1">自分</span></div><div class="pl"><div class="deck b"><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span id="sw2">相手</span></div><svg class="arw" viewBox="0 0 44 40" fill="none" stroke="#3C5FB5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h32M29 5l8 7-8 7M39 29H7M15 22l-8 7 8 7"/></svg></div>
       <div class="sh-timer"><b class="sh-num" id="sh2n">20</b><span>秒</span></div>
       <button class="big-btn" id="sh2go" type="button">切りはじめる（20秒）</button>
       <button class="big-btn hide" id="sh2ok" type="button">OK！ 返した</button>
@@ -202,9 +201,9 @@ button,select,input{font-family:inherit}
     <div class="card step hide" id="st-place">
       <h2><i>5</i>手札を3枚引いて、スマホを置こう</h2>
       <div class="panels">
-        <div class="pn"><svg viewBox="4 6 176 90" aria-hidden="true"><rect x="14" y="27" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><rect x="11" y="24" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><rect x="8" y="21" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><path d="M50 44h18M62 37l7 7-7 7" fill="none" stroke="#E9C46A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-20 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#E9C46A" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text></g><g transform="rotate(0 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#D3D9E2" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">N1</text></g><g transform="rotate(20 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#6DB3EA" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">J1</text></g></svg><b>山札から3枚引く</b><small>これが手札になります</small></div>
-        <div class="pn"><svg viewBox="0 0 160 126" aria-hidden="true"><rect x="43" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="70" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="97" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="34" y="43" width="92" height="40" rx="6" fill="#0d1530" stroke="#fff" stroke-width="3"/><rect x="40.0" y="67" width="25" height="11" rx="2" fill="#EE8FAE"/><rect x="40.0" y="48" width="25" height="11" rx="2" fill="#EE8FAE"/><text x="52.5" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">Q</text><text transform="rotate(180 52.5 53.5)" x="52.5" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">Q</text><rect x="67.5" y="67" width="25" height="11" rx="2" fill="#E9C46A"/><rect x="67.5" y="48" width="25" height="11" rx="2" fill="#E9C46A"/><text x="80.0" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">K</text><text transform="rotate(180 80.0 53.5)" x="80.0" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">K</text><rect x="95.0" y="67" width="25" height="11" rx="2" fill="#6DB3EA"/><rect x="95.0" y="48" width="25" height="11" rx="2" fill="#6DB3EA"/><text x="107.5" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">J</text><text transform="rotate(180 107.5 53.5)" x="107.5" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">J</text><g fill="#E9C46A"><circle cx="16" cy="101" r="6"/><path d="M5 120a11 11 0 0 1 22 0z"/></g><g fill="#6DB3EA" transform="rotate(180 144 18)"><circle cx="144" cy="13" r="6"/><path d="M133 32a11 11 0 0 1 22 0z"/></g></svg><b>スマホを横にして真ん中へ</b><small>手前は先攻の<span id="pf"></span>さん。カードは自分側の、同じ色の塔の前に置きます</small></div>
-        <div class="pn wide"><svg viewBox="0 0 170 236" role="img" aria-label="1枚目のK2がいちばん下。その上にN1、K1、Q1の順に、右下の数字が見えるように上へずらして重ねた図"><g class="d1"><rect x="34" y="84" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="92" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 168l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 198h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="201" width="38" height="19" rx="4" fill="#E9C46A"/><text x="111" y="216" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text><circle cx="17" cy="210" r="10" fill="#fff"/><text x="17" y="215" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">1</text></g><g class="d2"><rect x="34" y="58" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="66" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 142l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 172h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="175" width="38" height="19" rx="4" fill="#D3D9E2"/><text x="111" y="190" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">N1</text><circle cx="17" cy="184" r="10" fill="#fff"/><text x="17" y="189" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">2</text></g><g class="d3"><rect x="34" y="32" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="40" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 116l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 146h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="149" width="38" height="19" rx="4" fill="#E9C46A"/><text x="111" y="164" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">K1</text><circle cx="17" cy="158" r="10" fill="#fff"/><text x="17" y="163" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">3</text></g><g class="d4"><rect x="34" y="6" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="14" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 90l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 120h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="123" width="38" height="19" rx="4" fill="#EE8FAE"/><text x="111" y="138" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">Q1</text><circle cx="17" cy="132" r="10" fill="#fff"/><text x="17" y="137" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">4</text></g><path d="M152 214V112M144 122l8-11 8 11" fill="none" stroke="#E9C46A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="pn"><svg viewBox="4 6 176 90" aria-hidden="true"><rect x="14" y="27" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><rect x="11" y="24" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><rect x="8" y="21" width="30" height="42" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2" /><path d="M50 44h18M62 37l7 7-7 7" fill="none" stroke="#3C5FB5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-20 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#E9C46A" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text></g><g transform="rotate(0 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#D3D9E2" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">N1</text></g><g transform="rotate(20 126 112)"><rect x="108" y="20" width="36" height="51" rx="4" fill="#6DB3EA" stroke="#fff" stroke-width="2"/><text x="121" y="40" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">J1</text></g></svg><b>山札から3枚引く</b><small>これが手札になります</small></div>
+        <div class="pn"><svg viewBox="0 0 160 126" aria-hidden="true"><rect x="43" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="43" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#EE8FAE" stroke-width="2"/><rect x="70" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="70" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#E9C46A" stroke-width="2"/><rect x="97" y="100" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="95" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="90" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="10" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="15" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="97" y="20" width="19" height="16" rx="2" fill="#fff" stroke="#6DB3EA" stroke-width="2"/><rect x="34" y="43" width="92" height="40" rx="6" fill="#fff" stroke="#151F3F" stroke-width="3"/><rect x="40.0" y="67" width="25" height="11" rx="2" fill="#EE8FAE"/><rect x="40.0" y="48" width="25" height="11" rx="2" fill="#EE8FAE"/><text x="52.5" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">Q</text><text transform="rotate(180 52.5 53.5)" x="52.5" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">Q</text><rect x="67.5" y="67" width="25" height="11" rx="2" fill="#E9C46A"/><rect x="67.5" y="48" width="25" height="11" rx="2" fill="#E9C46A"/><text x="80.0" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">K</text><text transform="rotate(180 80.0 53.5)" x="80.0" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">K</text><rect x="95.0" y="67" width="25" height="11" rx="2" fill="#6DB3EA"/><rect x="95.0" y="48" width="25" height="11" rx="2" fill="#6DB3EA"/><text x="107.5" y="76" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">J</text><text transform="rotate(180 107.5 53.5)" x="107.5" y="56.5" font-size="9" font-weight="900" text-anchor="middle" fill="#151F3F">J</text><g fill="#E9C46A"><circle cx="16" cy="101" r="6"/><path d="M5 120a11 11 0 0 1 22 0z"/></g><g fill="#6DB3EA" transform="rotate(180 144 18)"><circle cx="144" cy="13" r="6"/><path d="M133 32a11 11 0 0 1 22 0z"/></g></svg><b>スマホを横にして真ん中へ</b><small>手前は先攻の<span id="pf"></span>さん。カードは自分側の、同じ色の塔の前に置きます</small></div>
+        <div class="pn wide"><svg viewBox="0 0 170 236" role="img" aria-label="1枚目のK2がいちばん下。その上にN1、K1、Q1の順に、右下の数字が見えるように上へずらして重ねた図"><g class="d1"><rect x="34" y="84" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="92" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 168l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 198h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="201" width="38" height="19" rx="4" fill="#E9C46A"/><text x="111" y="216" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text><circle cx="17" cy="210" r="10" fill="#fff" stroke="#151F3F" stroke-width="1.5"/><text x="17" y="215" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">1</text></g><g class="d2"><rect x="34" y="58" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="66" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 142l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 172h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="175" width="38" height="19" rx="4" fill="#D3D9E2"/><text x="111" y="190" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">N1</text><circle cx="17" cy="184" r="10" fill="#fff" stroke="#151F3F" stroke-width="1.5"/><text x="17" y="189" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">2</text></g><g class="d3"><rect x="34" y="32" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="40" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 116l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 146h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="149" width="38" height="19" rx="4" fill="#E9C46A"/><text x="111" y="164" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">K1</text><circle cx="17" cy="158" r="10" fill="#fff" stroke="#151F3F" stroke-width="1.5"/><text x="17" y="163" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">3</text></g><g class="d4"><rect x="34" y="6" width="100" height="140" rx="8" fill="#EAF5FB" stroke="#151F3F" stroke-width="2"/><rect x="42" y="14" width="84" height="98" rx="4" fill="#C5D6E6"/><path d="M60 90l10-34 22-22 20 16-8 30-20 18z" fill="#3C5FB5"/><path d="M35 120h98v17a8 8 0 0 1-8 8H43a8 8 0 0 1-8-8z" fill="#1E3B82"/><rect x="92" y="123" width="38" height="19" rx="4" fill="#EE8FAE"/><text x="111" y="138" font-size="15" font-weight="900" text-anchor="middle" fill="#151F3F">Q1</text><circle cx="17" cy="132" r="10" fill="#fff" stroke="#151F3F" stroke-width="1.5"/><text x="17" y="137" font-size="13" font-weight="900" text-anchor="middle" fill="#151F3F">4</text></g><path d="M152 214V112M144 122l8-11 8 11" fill="none" stroke="#3C5FB5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <ol class="stk">
             <li><b>1枚目がいちばん下</b>。自分の近くに置きます。</li>
             <li><b>次のカードは、その上に重ねます</b>。</li>
@@ -239,50 +238,71 @@ button,select,input{font-family:inherit}
 
 <!-- ============ ゲーム画面（横向き・対面） ============ -->
 <style>
-#game{position:fixed;inset:0;background:var(--ink);user-select:none}
-.half{position:absolute;left:0;right:0;height:calc(50% - 20px);display:flex;flex-direction:column;padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));transition:background .2s,opacity .2s}
+#game{position:fixed;inset:0;background:var(--mist);color:var(--ink);user-select:none;-webkit-user-select:none;--bar:42px;--sx:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.half{position:absolute;left:0;right:0;height:calc(50% - var(--bar)/2);display:flex;flex-direction:column;overflow:hidden;transition:background .2s}
 .half.far{top:0;transform:rotate(180deg)}
 .half.near{bottom:0}
-.half.active{background:#22356a}
-.half.idle{opacity:.55}
-.status{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;position:relative}
-.who{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
-.who b{font-size:20px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
-.who span{font-size:12px;color:#C9D3EC}
-.cd{font-size:min(17vh,72px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:center}
-.cd.low{color:var(--warn)}
-.msg{font-size:13px;color:#DDE4F5;max-width:30vw;line-height:1.4}
-.half.active .msg{color:#fff}
-.ring{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
-.ring i{display:block;height:100%;width:0;background:var(--go)}
-.half.idle .ring{visibility:hidden}
-.towers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:44%;min-height:62px}
-.tw{border-radius:10px;padding:5px 8px;color:var(--ink);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-.tw b{font-size:15px;font-weight:900;line-height:1.2;display:flex;align-items:center;gap:4px}
-.tw b svg{width:20px;height:20px;flex:0 0 auto}
-.tw small{font-size:10.5px;font-weight:700;line-height:1.35}
-.tw .down{position:absolute;right:6px;bottom:3px;font-size:10px;font-weight:900;opacity:.6}
-.tw select{margin-top:2px;width:100%;appearance:none;-webkit-appearance:none;border:2px solid rgba(21,31,63,.35);background:#fff;color:var(--ink);border-radius:8px;font-size:18px;font-weight:900;text-align:center;padding:2px 6px}
-.tw .tie{font-size:10px;font-weight:700;margin-top:2px}
-.tw .tie select{font-size:14px}
-.tw .res{position:absolute;right:6px;top:4px;font-size:11px;font-weight:900;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff}
-.tw .res.lose{background:rgba(21,31,63,.25);color:var(--ink)}
-.bar{position:absolute;left:0;right:0;top:calc(50% - 20px);height:40px;display:flex;align-items:center;gap:8px;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));background:#0d1530;border-top:1px solid #2c3b6b;border-bottom:1px solid #2c3b6b}
-.dots{display:flex;gap:3px;flex:1}
-.dots i{flex:1;height:6px;border-radius:3px;background:#2c3b6b}
-.dots i.done{background:var(--foil)}
-.dots i.now{background:#fff}
-.rnd{font-size:13px;font-weight:900;white-space:nowrap}
-.bar button{border:1px solid #3b4c80;background:transparent;color:#DDE4F5;border-radius:8px;height:30px;padding:0 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-.bar button.main{background:var(--foil);color:var(--ink);border:0;font-weight:900;padding:0 16px}
-.start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px}
-.start button{min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--foil);color:var(--ink);font-size:19px;font-weight:900;box-shadow:0 4px 0 #B8923A;cursor:pointer}
-.verdict{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
-.verdict b{font-size:22px;font-weight:900;color:var(--foil)}
-.verdict span{font-size:12px;color:#DDE4F5}
-.rotate{position:fixed;inset:0;z-index:10;background:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
-.rotate svg{width:72px;height:72px}
-.rotate p{font-size:16px;font-weight:700;line-height:1.7}
+.half.active{background:var(--blue);color:#fff}
+/* 残り時間：真ん中の帯のとなりに太く出す */
+.ring{flex:0 0 auto;height:8px;background:transparent;overflow:hidden}
+.half.active .ring{background:rgba(255,255,255,.28)}
+.ring i{display:block;height:100%;width:0;background:var(--foil)}
+.half:not(.active) .ring i{visibility:hidden}
+.status{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:0 var(--sx);position:relative;isolation:isolate}
+.status::before{content:"";position:absolute;z-index:-1;inset:3px 0;background:url(images/tyc_anchor_line.svg) center/contain no-repeat;opacity:.3}
+.half.active .status::before{filter:brightness(0) invert(1);opacity:.16}
+.who{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.who b{font-size:clamp(22px,7.4vh,32px);font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{flex:0 0 auto;font-size:15px;font-weight:900;line-height:1;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.who span.f{background:var(--ink);color:#fff}
+.half.active .who span{background:var(--foil);color:var(--ink);border-color:var(--foil)}
+.cd{font-size:min(18.5vh,96px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;min-width:1.25em;text-align:center}
+.half.idle .cd{font-size:min(12.5vh,60px);color:#6B789A}
+.half.active .cd.low{color:#FFE08A}
+.msg{font-size:clamp(16px,4.8vh,21px);font-weight:900;line-height:1.3}
+.half.idle .msg{color:var(--sub)}
+.act{display:block}
+.act svg{display:block;height:min(11vh,50px);width:auto;max-width:100%}
+/* 塔：画面の端に置き、この前にカードを並べる */
+.towers{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:53%;padding:0 var(--sx)}
+.near .towers{padding-bottom:env(safe-area-inset-bottom);height:calc(53% + env(safe-area-inset-bottom)*.6)}
+.tw{border-radius:16px 16px 0 0;padding:4px 10px 6px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-width:0;box-shadow:0 -3px 12px rgba(21,31,63,.12)}
+.tw .hd{display:flex;align-items:center;gap:8px;min-width:0}
+.tw .hd>svg{width:min(10.5vh,44px);height:min(10.5vh,44px);flex:0 0 auto}
+.tw .tn{font-size:min(7.2vh,31px);font-weight:900;padding-top:.5em;line-height:1.12}
+.tw .tn rt{font-size:min(3.4vh,14px);font-weight:900}
+.tw .down{margin-left:auto;display:flex;align-items:center;gap:3px;font-size:min(3.8vh,15px);font-weight:900;line-height:1.15;text-align:right}
+.tw .down svg{width:min(5vh,20px);height:min(5vh,20px);flex:0 0 auto}
+.bn{display:flex;gap:5px}
+.bn span{flex:1 1 auto;display:flex;align-items:baseline;justify-content:center;gap:3px;background:#fff;border-radius:999px;padding:2px 6px;font-size:min(3.8vh,15px);font-weight:900;line-height:1.45;white-space:nowrap}
+.bn em{font-style:normal;font-size:min(5vh,20px);line-height:1.1;color:var(--deep)}
+/* 点数を入れる画面 */
+.tw .sc{display:flex;gap:6px;align-items:center}
+.tw select{flex:1 1 0;min-width:0;width:100%;appearance:none;-webkit-appearance:none;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;font-size:max(17px,min(5.4vh,24px));font-weight:900;text-align:center;text-align-last:center;padding:0 4px;line-height:1.3}
+.tw .tie{flex:0 0 auto;display:flex;align-items:center;gap:4px;font-size:min(3.9vh,15px);font-weight:900;line-height:1.2;white-space:nowrap}
+.tw .tie select{flex:0 0 auto;width:3em}
+.tw .res{margin-left:auto;font-size:min(4.2vh,16px);font-weight:900;line-height:1.3;padding:3px 10px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+.tw .res.lose{background:rgba(255,255,255,.7);color:var(--ink)}
+/* 真ん中の帯 */
+.bar{position:absolute;left:0;right:0;top:calc(50% - var(--bar)/2);height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 var(--sx);background:#fff;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.dots{display:flex;gap:4px;flex:1;min-width:40px}
+.dots i{flex:1;height:9px;border-radius:5px;background:#D9E2F0}
+.dots i.done{background:var(--blue)}
+.dots i.now{background:var(--foil);box-shadow:0 0 0 2px var(--ink)}
+.rnd{font-size:20px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar button{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;height:36px;padding:0 13px;font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap}
+.bar button.main{background:var(--foil);border-color:var(--foil)}
+.start{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:22px}
+.start .msg{font-size:clamp(18px,5.6vh,23px)}
+.start button{min-height:58px;padding:0 40px;border:0;border-radius:999px;background:var(--foil);color:var(--ink);font-size:25px;font-weight:900;box-shadow:0 4px 0 #B8923A;cursor:pointer}
+.start button:active{transform:translateY(3px);box-shadow:0 1px 0 #B8923A}
+.verdict{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
+.verdict b{font-size:clamp(24px,8.4vh,36px);font-weight:900;line-height:1.25;color:var(--deep)}
+.verdict span{font-size:clamp(14px,4.2vh,17px);font-weight:700;color:var(--body);line-height:1.4}
+.rotate{position:fixed;inset:0;z-index:10;background:var(--mist);color:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+.rotate svg{width:96px;height:96px}
+.rotate p{font-size:20px;font-weight:900;line-height:1.7}
+@media (max-width:700px){.bar button{padding:0 10px;font-size:13px}.bar{gap:6px}.tw{padding-left:7px;padding-right:7px}.bn{gap:3px}.bn span{padding:2px 4px;gap:2px;font-size:min(3.6vh,13px)}.bn em{font-size:min(4.6vh,17px)}}
 @media (orientation:portrait){#game .rotate{display:flex}}
 </style>
 <section id="game" class="hide" aria-label="ゲーム画面">
@@ -296,7 +316,7 @@ button,select,input{font-family:inherit}
     <button type="button" id="bQuit">やめる</button>
   </div>
   <div class="half near" id="h0"></div>
-  <div class="rotate"><svg viewBox="0 0 72 72" fill="none" stroke="#E9C46A" stroke-width="4" aria-hidden="true"><rect x="22" y="8" width="28" height="48" rx="5"/><path d="M14 52a24 24 0 0 0 34 10" /><path d="M46 56l3 6-7 1"/></svg><p>スマホを横向きにして、<br>2人の真ん中に置いてください。</p></div>
+  <div class="rotate"><svg viewBox="0 0 72 72" fill="none" stroke="#0078C8" stroke-width="4" aria-hidden="true"><rect x="22" y="8" width="28" height="48" rx="5"/><path d="M14 52a24 24 0 0 0 34 10" /><path d="M46 56l3 6-7 1"/></svg><p>スマホを横向きにして、<br>2人の真ん中に置いてください。</p></div>
 </section>
 
 <script>
@@ -384,7 +404,7 @@ button,select,input{font-family:inherit}
       first=seg%2;
       $('o1').textContent=names[first];$('o2').textContent=names[1-first];
       $('order').classList.remove('hide');$('toPlace').classList.remove('hide');
-      beep(880,.25,.18);btn.disabled=false;btn.textContent='もう一度回す';
+      beep(880,.25,.18);btn.disabled=false;btn.textContent='もう一度回す';btn.classList.add('sub');
     },reduce?50:3300);
   });
   $('toPlace').addEventListener('click',function(){$('pf').textContent=names[first];goStep(4);});
@@ -404,32 +424,32 @@ button,select,input{font-family:inherit}
   // 塔の名前は「K塔」と書き、K・Q・Jにふりがな（キング・クイーン・ジャック）を付ける
   function towerName(t){return '<span class="tn"><ruby>'+t.id+'<rt>'+t.kana+'</rt></ruby>塔</span>';}
   function towerTile(t){
-    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><b>'+ICON[t.id]+towerName(t)+'</b>'+
-      '<small>'+t.id+' ＋2／'+t.other+' ＋1<br>N ＋0（3枚で＋3）</small><span class="down">↓ここに置く</span></div>';
+    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><div class="hd">'+ICON[t.id]+towerName(t)+'<span class="down">カードは<br>この前に<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v13M4 10l6 6 6-6" fill="none" stroke="#151F3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>'+
+      '<div class="bn"><span>'+t.id+'<em>＋2</em></span><span>'+t.other+'<em>＋1</em></span><span>N3枚<em>＋3</em></span></div></div>';
   }
   function scoreTile(t,p){
     var o='<option value="">点数</option>';for(var i=6;i<=13;i++)o+='<option value="'+i+'">'+i+'点</option>';
     var c='<option value="">－</option>';for(var k=0;k<=4;k++)c+='<option value="'+k+'">'+k+'枚</option>';
-    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><b>'+ICON[t.id]+towerName(t)+'</b><span class="res hide" id="r'+t.id+p+'"></span>'+
-      '<select id="s'+t.id+p+'" aria-label="'+esc(P[p])+'さんの'+t.id+'塔の合計点">'+o+'</select>'+
-      '<label class="tie hide" id="tl'+t.id+p+'">同点！'+t.id+'のカードは<select id="c'+t.id+p+'">'+c+'</select></label></div>';
+    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><div class="hd">'+ICON[t.id]+towerName(t)+'<span class="res hide" id="r'+t.id+p+'"></span></div>'+
+      '<div class="sc"><select id="s'+t.id+p+'" aria-label="'+esc(P[p])+'さんの'+t.id+'塔の合計点">'+o+'</select>'+
+      '<label class="tie hide" id="tl'+t.id+p+'">同点！'+t.id+'は<select id="c'+t.id+p+'">'+c+'</select></label></div></div>';
   }
   function buildHalves(){
     for(var p=0;p<2;p++){
-      $('h'+p).innerHTML='<div class="status" id="st'+p+'"></div><div class="towers" id="tw'+p+'"></div><div class="ring"><i id="rg'+p+'"></i></div>';
+      $('h'+p).innerHTML='<div class="ring"><i id="rg'+p+'"></i></div><div class="status" id="st'+p+'"></div><div class="towers" id="tw'+p+'"></div>';
       $('tw'+p).innerHTML=ord(p).map(towerTile).join('');
     }
     var d=$('dots');d.innerHTML='';for(var i=0;i<ROUNDS;i++)d.appendChild(document.createElement('i'));
   }
-  var ACT='<svg viewBox="0 0 132 40" role="img" aria-label="1枚引いて、表向きで出す"><rect x="6" y="6" width="22" height="31" rx="3" fill="#1E3B82" stroke="#fff" stroke-width="2"/><rect x="2" y="2" width="22" height="31" rx="3" fill="#1E3B82" stroke="#fff" stroke-width="2"/><text x="33" y="26" font-size="13" font-weight="900" fill="#fff">引く</text><path d="M64 21h9M69 16l5 5-5 5" fill="none" stroke="#E9C46A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="4" width="22" height="31" rx="3" fill="#fff"/><text x="91" y="24" font-size="11" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text><text x="106" y="26" font-size="13" font-weight="900" fill="#fff">出す</text></svg>';
+  var ACT='<svg viewBox="0 0 176 48" role="img" aria-label="1枚引いて、表向きで出す"><rect x="7" y="7" width="27" height="38" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2.5"/><rect x="2" y="3" width="27" height="38" rx="4" fill="#1E3B82" stroke="#fff" stroke-width="2.5"/><text x="39" y="32" font-size="20" font-weight="900" fill="#fff">引く</text><path d="M85 24h13M92 17l7 7-7 7" fill="none" stroke="#E9C46A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="106" y="4" width="27" height="38" rx="4" fill="#fff"/><text x="119.5" y="28" font-size="14" font-weight="900" text-anchor="middle" fill="#151F3F">K2</text><text x="138" y="32" font-size="20" font-weight="900" fill="#fff">出す</text></svg>';
   function statusHTML(p){
     if(S.phase==='ready'){
       return p===F?'<div class="start"><span class="msg">'+esc(P[F])+'さん（先攻）から。<br>押したらすぐ15秒です</span><button type="button" class="goBtn">スタート</button></div>'
                   :'<div class="start"><span class="msg">'+esc(P[F])+'さんが先攻です。<br>スタートを押してもらおう</span></div>';
     }
-    if(S.phase==='score'){return '<div class="verdict" id="vd'+p+'"><b>－</b><span>自分の3つの塔の合計点を選んでね</span></div>';}
+    if(S.phase==='score'){return '<div class="verdict" id="vd'+p+'"><b>点数を入れよう</b><span>自分の3つの塔の合計点を選んでね</span></div>';}
     var me=seatOf(S.who)===p;
-    return '<div class="who"><b>'+esc(P[p])+'</b><span>'+(p===F?'先攻':'後攻')+'</span></div>'+
+    return '<div class="who"><b>'+esc(P[p])+'</b><span class="'+(p===F?'f':'')+'">'+(p===F?'先攻':'後攻')+'</span></div>'+
            '<div class="cd" id="cd'+p+'">'+LIMIT+'</div>'+
            '<div class="msg" id="ms'+p+'">'+(me?'あなたの番！<br><span class="act">'+ACT+'</span>':'相手の番')+'</div>';
   }
@@ -478,7 +498,7 @@ button,select,input{font-family:inherit}
     if(rem<=0){nextTurn();return;}
     var w=Math.ceil(rem);
     for(var p=0;p<2;p++){var cd=$('cd'+p);if(cd){cd.textContent=w;cd.classList.toggle('low',rem<=5);}}
-    var rg=$('rg'+seatOf(S.who));if(rg){rg.style.width=(100*el/LIMIT)+'%';rg.style.background=rem<=5?'var(--warn)':'var(--go)';}
+    var rg=$('rg'+seatOf(S.who));if(rg){rg.style.width=(100*el/LIMIT)+'%';rg.style.background=rem<=5?'#FF8A6B':'var(--foil)';}
     if(rem<=7&&!S.spk.warm){S.spk.warm=1;try{if(soundOn){var wu=new SpeechSynthesisUtterance('.');wu.volume=0;wu.rate=2;if(voice)wu.voice=voice;speechSynthesis.speak(wu);}}catch(e){}}
     for(var n=5;n>=1;n--){var ld=n===5?LEAD-0.25:LEAD;if(!S.spk[n]&&rem<=n+ld&&rem>n-1+LEAD){S.spk[n]=1;if(!say(String(n)))beep(880,.12,.18);}}
     if(!S.spk.end&&rem<=LEAD){S.spk.end=1;if(!say(last()?'Finish!':'Next!'))beep(440,.35,.22);}
@@ -525,7 +545,7 @@ button,select,input{font-family:inherit}
     });
     for(var p=0;p<2;p++){
       var v=$('vd'+p);if(!v)continue;
-      if(!ready){v.innerHTML='<b>－</b><span>自分の3つの塔の合計点を選んでね（市民パワーの＋3もふくめる）</span>';continue;}
+      if(!ready){v.innerHTML='<b>点数を入れよう</b><span>自分の3つの塔の合計点を選んでね（市民パワーの＋3もふくめる）</span>';continue;}
       var res,why='取った塔　'+esc(P[0])+' '+won[0]+'　対　'+esc(P[1])+' '+won[1];
       if(won[0]!==won[1])res=esc(P[won[0]>won[1]?0:1])+'さんの勝ち！';
       else{why+='（同じ数）／合計点 '+sum[0]+' 対 '+sum[1];res=sum[0]===sum[1]?'引き分け':esc(P[sum[0]>sum[1]?0:1])+'さんの勝ち！';}
