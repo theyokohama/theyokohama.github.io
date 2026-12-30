@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="movie.css">
 <style>
 :root{
   --linen:#EEF3FA; --linen-dim:#C9D4E6; --navy:#151F3F; --blue:#3C5FB5; --deep:#1E3B82;
@@ -122,6 +123,10 @@ a{color:inherit}
 .good b{display:block;font-weight:900;font-size:17px;line-height:1.4}
 .good small{display:block;margin-top:4px;color:var(--sub);font-weight:700;font-size:13px}
 .good span{display:inline-block;margin-top:8px;font-weight:700;color:var(--blue);font-size:14px}
+.game-sec{background:#fff}
+.game-sec p{margin-top:14px;color:var(--sub)}
+.game-sec .mv{margin-top:22px}
+.game-sec .btn3{margin-top:10px}
 .about-sec{background:#fff}
 .about-sec img{display:block;margin-top:12px;height:auto;max-width:100%}
 .join{background:var(--navy);color:#fff}
@@ -206,6 +211,16 @@ a{color:inherit}
       </div>
     </section>
 
+    <section class="game-sec" id="game" aria-labelledby="game-h">
+      <div class="wrap">
+        <h2 id="game-h">集めたカードで、<br>対戦しよう。</h2>
+        <p>2人で遊ぶ「横浜三塔バトルゲーム」。<br>遊び方は、約3分の動画でわかります。</p>
+        <div class="mv" id="mv" data-id="Lcg5DDlaNuI"><a class="mv-open" data-mv="0" href="https://www.youtube.com/watch?v=Lcg5DDlaNuI" target="_blank" rel="noopener"><img src="images/game_movie_thumb.webp" alt="横浜三塔バトルゲーム 2人で対戦！" width="1280" height="720" loading="lazy"><span class="mv-bar"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E9C46A"/><path d="M17.5 13.5v17l14-8.5z" fill="#151F3F"/></svg>動画を再生する<small>3分10秒</small></span></a></div>
+        <a class="mv-yt" href="https://www.youtube.com/watch?v=Lcg5DDlaNuI" target="_blank" rel="noopener">YouTubeで見る ›</a>
+        <div><a class="btn3" href="santo-game.html">くわしい遊び方を見る ›</a></div>
+      </div>
+    </section>
+
     <section id="get" aria-labelledby="goods-h">
       <div class="wrap">
         <h2 id="goods-h">カードを手に入れる</h2>
@@ -244,6 +259,7 @@ a{color:inherit}
   </div>
 </main>
 
+<script src="movie.js"></script>
 <script type="importmap">{"imports":{"three":"./top/vendor/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
