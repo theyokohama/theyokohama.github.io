@@ -1,0 +1,15 @@
+/* ルール説明動画（santo-game.html と index.html で共通） */
+.mv{border-radius:16px;overflow:hidden;background:#0E1530;box-shadow:0 10px 26px rgba(21,31,63,.22)}
+.mv-open{display:block;color:#fff;text-decoration:none}
+.mv-open img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.mv-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;font-weight:900;font-size:17px;line-height:1.4}
+.mv-bar svg{flex:none;width:44px;height:44px}
+.mv-bar small{margin-left:auto;font-size:14px;font-weight:700;color:#DCE6F7;white-space:nowrap}
+.mv-open:hover .mv-bar{background:#1E3B82}
+.mv-open:focus-visible{outline-offset:-3px}
+.mv iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.mv-yt{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#3C5FB5;text-underline-offset:3px}
+.mv-ch{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #C9D4E6}
+.mv-ch a{display:flex;align-items:center;gap:16px;min-height:48px;padding:0 4px;border-bottom:1px solid #C9D4E6;font-weight:700;text-decoration:none}
+.mv-ch a:hover{background:#EEF3FA}
+.mv-ch time{min-width:2.6em;font-weight:900;color:#3C5FB5;font-variant-numeric:tabular-nums}
