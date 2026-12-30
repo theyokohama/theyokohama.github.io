@@ -332,6 +332,19 @@ button,select,input{font-family:inherit}
 @media (max-width:800px){.nw{display:inline}.tw .res{line-height:1.15;text-align:center}}
 @media (max-width:620px){.bn{gap:2px}.bn span{font-size:11px;padding:2px 3px}.bn em{font-size:13px}.tw .res{padding:2px 7px}.tw .sc{gap:4px}.tw select{padding:0}.tw .tie{gap:2px}.tw .tie select{width:2.5em}}
 @media (orientation:portrait){#game .rotate{display:flex}}
+.hd .bg{display:flex;align-items:baseline;white-space:nowrap;line-height:1}
+.bg b{font-size:min(11.8vh,54px);font-weight:900;line-height:1}
+.bg i{font-style:normal;font-size:min(7vh,30px);font-weight:900;margin-left:1px}
+.bg small{font-size:min(4.4vh,18px);font-weight:900;margin-left:8px}
+.towers{height:50.5%}.near .towers{height:calc(50.5% + env(safe-area-inset-bottom)*.6)}
+.tw .sc{margin-top:auto}.tw{justify-content:space-evenly;padding-top:2px}
+.sc select{padding-block:0}
+.who{flex-direction:column;align-items:flex-end;justify-content:center;gap:2px}
+.who b{display:block;flex:0 0 auto;width:max-content;overflow:visible;text-overflow:clip;font-size:min(9.6vh,40px);line-height:1.15}
+.who span{padding:3px 10px;font-size:min(4vh,15px)}
+.turn b{font-size:min(9vh,42px)}
+@media (max-width:800px){.hd:not(.big) .bg small{display:none}}
+@media (max-width:620px){.bg small{margin-left:4px}}
 </style>
 <section id="game" class="hide" aria-label="ゲーム画面">
   <div class="half far" id="h1"></div>
@@ -460,14 +473,16 @@ button,select,input{font-family:inherit}
   function ord(p){return p===1?TW.slice().reverse():TW;}
   // 塔の名前は「K塔」と書き、K・Q・Jにふりがな（キング・クイーン・ジャック）を付ける
   function towerName(t){return '<span class="tn"><ruby>'+t.id+'<rt>'+t.kana+'</rt></ruby>塔</span>';}
+  // ゲーム画面の塔の名前：絵は使わず、K・Q・Jの文字を大きく出す
+  function bigName(t){return '<span class="bg"><b>'+t.id+'</b><i>塔</i><small>'+t.kana+'</small></span>';}
   function towerTile(t){
-    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><div class="hd big">'+ICON[t.id]+towerName(t)+'</div>'+
+    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><div class="hd big">'+bigName(t)+'</div>'+
       '<div class="bn"><span>'+t.id+'<em>＋2</em></span><span>'+t.other+'<em>＋1</em></span><span>N3枚<em>＋3</em></span></div></div>';
   }
   function scoreTile(t,p){
     var o='<option value="">点数</option>';for(var i=6;i<=13;i++)o+='<option value="'+i+'">'+i+'点</option>';
     var c='<option value="">－</option>';for(var k=0;k<=3;k++)c+='<option value="'+k+'">'+k+'枚</option>';
-    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><div class="hd">'+ICON[t.id]+towerName(t)+'<span class="res hide" id="r'+t.id+p+'"></span></div>'+
+    return '<div class="tw '+t.cls+'" data-t="'+t.id+'"><div class="hd">'+bigName(t)+'<span class="res hide" id="r'+t.id+p+'"></span></div>'+
       '<div class="sc"><select id="s'+t.id+p+'" aria-label="'+esc(P[p])+'さんの'+t.id+'塔の合計点">'+o+'</select>'+
       '<label class="tie hide" id="tl'+t.id+p+'">同点！'+t.id+'は<select id="c'+t.id+p+'">'+c+'</select></label></div></div>';
   }
@@ -488,10 +503,20 @@ button,select,input{font-family:inherit}
     var me=seatOf(S.who)===p;
     var n=S.round+1;
     return '<div class="turn'+(n===ROUNDS?' last':'')+'"><b>'+n+'</b><i>ターン目</i><small>'+(n===ROUNDS?'これで最後！':'全部で'+ROUNDS+'ターン')+'</small></div>'+
-           '<div class="who"><b'+(P[p].length>4?' class="long"':'')+'>'+esc(P[p])+'</b><span class="'+(p===F?'f':'')+'">'+(p===F?'先攻':'後攻')+'</span></div>'+
+           '<div class="who"><b id="nm'+p+'">'+esc(P[p])+'</b><span class="'+(p===F?'f':'')+'">'+(p===F?'先攻':'後攻')+'</span></div>'+
            '<div class="cd" id="cd'+p+'">'+LIMIT+'</div>'+
            '<div class="msg" id="ms'+p+'">'+(me?'あなたの番！<br><span class="act">'+ACT+'</span>':'相手の番')+'</div>';
   }
+  // 名前は「…」で省略せず、入りきらないときだけ文字を小さくして全部見せる
+  function fitNames(){
+    for(var p=0;p<2;p++){
+      var b=$('nm'+p);if(!b)continue;
+      b.style.fontSize='';
+      var w=b.parentNode,room=w.clientWidth-(parseFloat(getComputedStyle(w).paddingLeft)||0),need=b.offsetWidth+8;
+      if(room>0&&need>room)b.style.fontSize=Math.max(12,Math.floor(parseFloat(getComputedStyle(b).fontSize)*room/need))+'px';
+    }
+  }
+  window.addEventListener('resize',fitNames);
   function render(){
     var scoring=S.phase==='score';
     for(var p=0;p<2;p++){
@@ -502,6 +527,7 @@ button,select,input{font-family:inherit}
       if(scoring&&!$('s'+TW[0].id+p)){$('tw'+p).innerHTML=ord(p).map(function(t){return scoreTile(t,p);}).join('');}
       if(!scoring&&$('s'+TW[0].id+p)){$('tw'+p).innerHTML=ord(p).map(towerTile).join('');}
     }
+    fitNames();
     var gb=document.querySelector('.goBtn');if(gb)gb.addEventListener('click',startGame);
     var dots=$('dots').children;
     for(var i=0;i<ROUNDS;i++)dots[i].className=(scoring||i<S.round)?'done':(i===S.round&&S.phase!=='ready'?'now':'');
