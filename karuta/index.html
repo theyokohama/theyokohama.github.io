@@ -69,11 +69,11 @@ header h1{margin:4px 0 0;font-size:34px;line-height:1.1;font-weight:900}
     <div class="voice">
       <b>読み上げの声</b>
       <div class="seg" role="radiogroup" aria-label="読み上げの声">
-        <button role="radio" aria-checked="true" data-voice="device" id="v-device">スマホの声</button>
-        <button role="radio" aria-checked="false" data-voice="file" id="v-file">機械の声（仮）</button>
+        <button role="radio" aria-checked="true" data-voice="f" id="v-f">女性の声</button>
+        <button role="radio" aria-checked="false" data-voice="m" id="v-m">男性の声</button>
       </div>
       <button class="try" id="try">声をためす</button>
-      <small id="v-info"></small>
+      <small>読み上げはAI音声（Supertonic 3）です</small>
     </div>
     <div class="note">音量を上げてね（マナーモードは切ってね）</div>
     <ol class="rules">
@@ -166,44 +166,17 @@ header h1{margin:4px 0 0;font-size:34px;line-height:1.1;font-weight:900}
 <script>
 {
 const WARDS=[[1,"鶴見区"],[2,"神奈川区"],[3,"西区"],[4,"中区"],[5,"南区"],[6,"保土ケ谷区"],[7,"磯子区"],[8,"金沢区"],[9,"港北区"],[10,"戸塚区"],[11,"港南区"],[12,"旭区"],[13,"緑区"],[14,"瀬谷区"],[15,"栄区"],[16,"泉区"],[17,"青葉区"],[18,"都筑区"]];
-const KANA={"a": {"01": "りんかいぶは、けいひんこうぎょうちたいの、ちゅうしん。くのなかを、くとおなじなまえの、かわがながれる。そうとうしゅうの、だいほんざん、そうじじや、みついけこうえんなどの、めいしょがある。くみんのはなは、サルビア。せんきゅうひゃくにじゅうななねんに、たんじょう。にせんにじゅうななねんに、ひゃくしゅうねん。", "02": "とうかいどう、ごじゅうさんつぎの、しゅくば。くとおなじなまえの、しゅくがあった、れきしあるく。みつざわこうえんには、きゅうぎじょうがあり、ちゅうおうおろしうりしじょうの、ほんじょうもある。せんきゅうひゃくにじゅうななねんに、たんじょうし、にせんにじゅうななねんに、ひゃくしゅうねん。", "03": "よこはまえきと、みなとみらい、にじゅういちちくがある、よこはまの、としんのく。のげやまどうぶつえんや、いいなおすけの、ぞうがたつ、かもんやまこうえんがある。くのはなは、すいせん。きは、もくせい。せんきゅうひゃくよんじゅうよねんに、なかくから、わかれた。", "04": "みなとがひらかれたち、かんないや、ちゅうかがいがある、よこはまの、ちゅうしんのく。しやくしょや、けんちょうがあつまる。やましたこうえんは、しんさいのがれきで、つくられた。くのはなは、チューリップ。せんきゅうひゃくにじゅうななねんに、たんじょう。にせんにじゅうななねんに、ひゃくしゅうねん。", "05": "おおおかがわの、さくらなみきがめいしょで、はるは、くのなまえがついた、さくらまつりがひらかれる。よこはまさいこといわれるおてら、ぐみょうじや、よこはまばしどおり、しょうてんがいがある。くのはなは、さくら。せんきゅうひゃくよんじゅうさんねんに、なかくから、わかれてできた。", "06": "えどからかぞえて、とうかいどう、よんばんめのしゅくば。くとおなじなまえの、しゅくがあった。ハコネえきでんの、なんしょとしてしられる、こくどういちごうの、ごんたざかがある。くのはなは、すみれ。とりは、カルガモ。せんきゅうひゃくにじゅうななねんに、たんじょうした。", "07": "せんきゅうひゃくごじゅうきゅうねんから、ねぎしわんの、うめたてがはじまり、りんかいぶがうまれた。むかし、よこはまをはしった、しでん、ななりょうがならぶ、よこはま、しでんほぞんかんがある。くのきは、うめ。くのはなは、コスモス。せんきゅうひゃくにじゅうななねんに、たんじょうした。", "08": "ヨコハマシの、みなみのはしにあり、ひがしは、とうきょうわんに、めんしているく。しょうみょうじは、こくほうをつたえる、てら。うみのこうえんには、しないゆいいつの、かいすいよくじょうがある。くのはなは、ぼたん。きは、やまざくら。せんきゅうひゃくよんじゅうはちねんに、いそごくから、わかれた。", "09": "せんきゅうひゃくろくじゅうよねん、しんかんせんの、かいつうとともに、しんよこはまえきが、できたく。にっさんスタジアムや、よこはまアリーナがある、スポーツとイベントのまち。せんきゅうひゃくさんじゅうきゅうねんに、たんじょう。のちに、みどりく、あおばく、つづきくが、うまれた。", "10": "きゅうとうかいどうの、くとおなじなまえの、しゅくがあった、ヨコハマシないで、めんせきが、もっともひろいく。やとのちけいを、いかした、まいおかこうえんや、かしおがわの、さくらなみきがある。せんきゅうひゃくさんじゅうきゅうねんに、たんじょう。のちに、せやく、さかえく、いずみくが、わかれた。", "11": "かみおおおかなどの、えきがにぎわい、けいきゅう、ジェイアール、ちかてつの、みっつのてつどうが、とおる。くのはなは、ひまわり、ききょう、あじさい。くのきは、くろがねもち。くのとりは、しじゅうから。せんきゅうひゃくろくじゅうきゅうねんに、みなみくから、わかれてできた。", "12": "そうてつせんの、つるがみねえきや、ふたまたがわえきがあり、ズーラシアもあるく。このくと、せやくは、にせんにじゅうななねんの、こくさいえんげいハクランカイの、かいさいち。くのはなは、あさがお。せんきゅうひゃくろくじゅうきゅうねんに、ほどがやくから、わかれた。", "13": "きぎのおおさは、しないいちい。さんりんや、こうえん、はたけが、くの、やくよんわりを、しめる。しみんのもりで、にばんめにひろい、にいはる、しみんのもりや、しきのもりこうえんがある。くのはなは、しらん。きは、かえで。せんきゅうひゃくろくじゅうきゅうねんに、こうほくくから、わかれた。", "14": "そうてつせんの、くとおなじなまえのえきと、みつきょうえきがあり、あじさいの、めいしょもある。くないの、いちぶが、にせんにじゅうななねんの、こくさいえんげいハクランカイの、かいさいち。くのきは、けやき。とりは、おなが。せんきゅうひゃくろくじゅうきゅうねんに、とつかくから、わかれた。", "15": "くのシンボル、いたちがわが、くのなかを、とうざいに、ながれている。よこはま、しぜんかんさつのもりでは、しょくぶつや、むし、やちょうを、かんさつできる。くのはなは、きく。きは、さくらと、かつら。せんきゅうひゃくはちじゅうろくねんに、とつかくから、わかれた。", "16": "のうちのひろさは、しないいちい。そうてつせんと、ちかてつがはしる。てんのうもりの、こうえんがあり、くをながれるかわは、すべて、さかいがわの、しりゅう。くのはなは、あやめ。せんきゅうひゃくはちじゅうろくねんに、とつかくから、わかれてできた。", "17": "きゅうりょうがおおく、くのまんなかを、つるみがわが、ながれる。でんえんとしせんも、とおる。むかしながらの、でんえんがのこる、じけふるさとむらや、こどものくにもある。くのはなは、なし。きは、やまざくら。せんきゅうひゃくきゅうじゅうよねんに、こうほくくと、みどりくから、たんじょう。", "18": "せんきゅうひゃくろくじゅうごねんに、こうほくニュータウンけいかくが、はっぴょうされ、あたらしいまちが、できたく。おおつか、さいかちど、いせきこうえんで、やよいじだいの、ムラのふくげんが、みられる。くのはなは、さくらそう。せんきゅうひゃくきゅうじゅうよねんに、こうほくくと、みどりくから、たんじょうした。"}, "b": {"01": ["せんきゅうひゃくにじゅうななねんにうまれ、にせんにじゅうななねんに、ひゃくしゅうねんのく。くみんのはなは、サルビア。", "りんかいぶは、けいひんこうぎょうちたいの、ちゅうしん。", "そうとうしゅうの、だいほんざん、そうじじや、みついけこうえんがある。", "くのなかを、くとおなじなまえの、かわがながれている。なまむぎのえきもある。"], "02": ["せんきゅうひゃくにじゅうななねんにうまれ、にせんにじゅうななねんに、ひゃくしゅうねんのく。ちゅうおうおろしうりしじょうの、ほんじょうがある。", "はくらくや、しんこやす、かたくらちょうの、えきがある。", "みつざわこうえんには、きゅうぎじょうがある。", "とうかいどう、ごじゅうさんつぎの、しゅくばまち。くとおなじなまえの、しゅくがあった。"], "03": ["せんきゅうひゃくよんじゅうよねんに、なかくから、わかれたく。くのはなは、すいせん。きは、もくせい。", "いいなおすけの、ぞうがたつ、かもんやまこうえんがある。", "のげやまどうぶつえんがある。", "よこはまえきと、みなとみらい、にじゅういちちくがある。"], "04": ["くのはなは、チューリップ。せんきゅうひゃくにじゅうななねんにうまれ、にせんにじゅうななねんに、ひゃくしゅうねん。", "やましたこうえんは、しんさいのがれきで、つくられた。", "しやくしょや、けんちょうがあつまる。やまてや、さんけいえんもある。", "みなとがひらかれたち、かんないや、ちゅうかがいがある。"], "05": ["せんきゅうひゃくよんじゅうさんねんに、なかくから、わかれてできたく。くのはなは、さくら。", "よこはまさいこといわれるおてら、ぐみょうじがある。", "よこはまばしどおり、しょうてんがいがある。", "おおおかがわの、さくらなみきがめいしょ。はるには、くのなまえがついた、さくらまつりがひらかれる。"], "06": ["せんきゅうひゃくにじゅうななねんに、うまれたく。くのはなは、すみれ。くのとりは、カルガモ。", "ほしかわや、にしやの、えきがある。", "ハコネえきでんの、なんしょとしてしられる、こくどういちごうの、ごんたざかがある。", "えどからかぞえて、とうかいどう、よんばんめの、しゅくばまち。くとおなじなまえの、しゅくがあった。"], "07": ["せんきゅうひゃくにじゅうななねんに、うまれたく。くのきは、うめ。くのはなは、コスモス。", "せんきゅうひゃくごじゅうきゅうねんから、ねぎしわんの、うめたてがはじまり、りんかいぶがうまれた。", "むかしの、しでん、ななりょうがならぶ、よこはま、しでんほぞんかんがある。", "ねぎしえき、しんすぎたえき、ようこうだいえきがある。"], "08": ["せんきゅうひゃくよんじゅうはちねんに、いそごくから、わかれたく。くのはなは、ぼたん。きは、やまざくら。", "こくほうをつたえるおてら、しょうみょうじがある。", "うみのこうえんには、しないで、ただひとつの、かいすいよくじょうがある。", "ヨコハマシの、みなみのはしにあり、はっけいじまがある。"], "09": ["せんきゅうひゃくさんじゅうきゅうねんに、うまれたく。のちに、みどりく、あおばく、つづきくが、うまれた。", "ひよしや、つなしま、おおくらやまの、えきがある。", "にっさんスタジアムや、よこはまアリーナがある、スポーツとイベントのまち。", "せんきゅうひゃくろくじゅうよねん、しんかんせんの、かいつうとともに、しんよこはまえきが、できた。"], "10": ["せんきゅうひゃくさんじゅうきゅうねんに、うまれたく。のちに、せやく、さかえく、いずみくが、わかれた。", "やとのちけいを、いかした、まいおかこうえんや、かしおがわの、さくらなみきがある。", "ヨコハマシないで、めんせきが、いちばんひろいく。", "きゅうとうかいどうの、しゅくばまち。くとおなじなまえの、しゅくがあった。"], "11": ["せんきゅうひゃくろくじゅうきゅうねんに、みなみくから、わかれたく。くのきは、くろがねもち。とりは、しじゅうから。", "くのはなは、ひまわり、ききょう、あじさいの、みっつ。", "けいきゅう、ジェイアール、ちかてつの、みっつのてつどうが、とおる。", "かみおおおかえきの、まわりがにぎわい、かみながやや、ひのちゅうおうこうえんもある。"], "12": ["せんきゅうひゃくろくじゅうきゅうねんに、ほどがやくから、わかれたく。くのはなは、あさがお。", "そうてつせんの、つるがみねえきや、ふたまたがわえきがある。", "せやくと、いっしょに、にせんにじゅうななねんの、こくさいえんげいハクランカイの、かいさいち。", "どうぶつえん、ズーラシアがある。"], "13": ["せんきゅうひゃくろくじゅうきゅうねんに、こうほくくから、わかれたく。くのはなは、しらん。きは、かえで。", "しみんのもりで、にばんめにひろい、にいはる、しみんのもりがある。", "ながつたや、なかやまの、えき、しきのもりこうえんがある。", "さんりんや、こうえん、はたけが、くの、やくよんわり。くのなまえどおり、きぎのおおさは、しないいちい。"], "14": ["せんきゅうひゃくろくじゅうきゅうねんに、とつかくから、わかれたく。くのきは、けやき。とりは、おなが。", "かいぐんどうろの、さくらなみきや、あじさいの、めいしょがある。", "あさひくと、いっしょに、にせんにじゅうななねんの、こくさいえんげいハクランカイの、かいさいち。", "そうてつせんの、みつきょうえきと、くとおなじなまえの、えきがある。"], "15": ["せんきゅうひゃくはちじゅうろくねんに、とつかくから、わかれたく。くのはなは、きく。きは、さくらと、かつら。", "ほんごうだいえきがある。", "よこはま、しぜんかんさつのもりで、しょくぶつや、むし、やちょうを、かんさつできる。", "くのシンボル、いたちがわが、くのなかを、とうざいに、ながれる。"], "16": ["せんきゅうひゃくはちじゅうろくねんに、とつかくから、わかれたく。くのはなは、あやめ。", "くをながれるかわは、すべて、さかいがわの、しりゅう。", "のうちのひろさは、しないいちい。りょくえんとしや、ゆめがおかの、えきがある。", "やよいだいや、たてばの、えきがある。"], "17": ["せんきゅうひゃくきゅうじゅうよねんに、こうほくくと、みどりくから、うまれたく。くのはなは、なし。きは、やまざくら。", "むかしながらの、でんえんがのこる、じけふるさとむらがある。", "こどものくにがある。", "でんえんとしせんの、たまプラーザえきや、あざみのえきがある。"], "18": ["せんきゅうひゃくきゅうじゅうよねんに、こうほくくと、みどりくから、うまれたく。くのはなは、さくらそう。", "おおつか、さいかちど、いせきこうえんで、やよいじだいの、ムラのふくげんが、みられる。", "せんきゅうひゃくろくじゅうごねんに、こうほくニュータウンけいかくが、はっぴょうされ、あたらしいまちが、できた。", "センターきたえきと、センターみなみえきがある。"]}, "c": {"a_end": "このくは、どこ？", "hint1": "ひんと、いち。", "hint2": "ひんと、に。", "hint3": "ひんと、さん。", "hint4": "ひんと、よん。", "try": "よこはま、じゅうはっく、かるたげーむ。このこえで、よみあげるよ。"}};
 const GAP=2500; // パターンBのヒントの間（ミリ秒）
 const $=id=>document.getElementById(id);
 const audio=new Audio();audio.preload='auto';
-let S={mode:'a',order:[],idx:0,shown:false,voice:'device'};
-const TTS=window.speechSynthesis;let jaVoice=null;
-function pickVoice(){
-  if(!TTS)return;
-  const vs=TTS.getVoices().filter(v=>/^ja/i.test(v.lang));
-  const rank=v=>(/(premium|enhanced|拡張)/i.test(v.name)?0:/kyoko|o-?ren|otoya|hattori|google|nanami|keita|haruka/i.test(v.name)?1:2);
-  jaVoice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null;
-  $('v-info').textContent=S.voice==='device'?(jaVoice?'この端末の声：'+jaVoice.name:'この端末に日本語の声が見つからないので、機械の声で読みます'):'';
-}
-if(TTS){pickVoice();TTS.onvoiceschanged=pickVoice}
-function setVoice(v){S.voice=v;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.voice===v));pickVoice()}
-function say(text,id){
-  return new Promise(res=>{
-    if(id!==runId||!TTS)return res(false);
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=.95;
-    u.onend=()=>res(id===runId);u.onerror=()=>res(id===runId);
-    TTS.speak(u);
-  });
-}
-// 名前（name）で、ファイルかスマホの声かを切りかえる
-function speak(name,id){
-  if(S.voice==='file'||!TTS||!jaVoice)return playFile(name,id);
-  let m;
-  if(m=name.match(/^a(\d\d)$/))return say(KANA.a[m[1]],id);
-  if(m=name.match(/^b(\d\d)_(\d)$/))return say(KANA.b[m[1]][m[2]-1],id);
-  return say(KANA.c[name],id);
-}
+let S={mode:'a',order:[],idx:0,shown:false,voice:'f'};
 let runId=0,step=-1,playing=false,lock=null;
+function setVoice(v){S.voice=v==='m'?'m':'f';document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.voice===S.voice))}
 
 const pad=n=>String(n).padStart(2,'0');
 const show=id=>document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const save=()=>{try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
+const save=()=>{if(!document.querySelector('#s-play.on'))return;try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
 
 function setMode(m){S.mode=m;document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===m))}
 
@@ -215,7 +188,7 @@ function playFile(name,id){
     if(id!==runId)return res(false);
     audio.onended=()=>res(id===runId);
     audio.onerror=()=>res(id===runId);
-    audio.src='audio/'+name+'.mp3';
+    audio.src='audio/'+S.voice+'/'+name+'.mp3';
     const p=audio.play();if(p)p.catch(()=>res(false));
   });
 }
@@ -231,18 +204,18 @@ function drawHints(){
   h.innerHTML=[1,2,3,4].map(i=>`<span class="${i-1<step?'done':i-1===step?'now':''}">${i}</span>`).join('');
 }
 async function read(){
-  const id=++runId;audio.pause();try{TTS?.cancel()}catch(e){}
+  const id=++runId;audio.pause();
   const n=pad(S.order[S.idx]);
   if(S.mode==='a'){
     step=-1;drawHints();setPlaying(true,'読み上げ中…');
-    if(!await speak('a'+n,id))return;
+    if(!await playFile('a'+n,id))return;
     if(!await wait(500,id))return;
-    if(!await speak('a_end',id))return;
+    if(!await playFile('a_end',id))return;
   }else{
     for(let i=1;i<=4;i++){
       step=i-1;drawHints();setPlaying(true,`ヒント${i}を読み上げ中…`);
-      if(!await speak('hint'+i,id))return;
-      if(!await speak('b'+n+'_'+i,id))return;
+      if(!await playFile('hint'+i,id))return;
+      if(!await playFile('b'+n+'_'+i,id))return;
       if(i<4&&!await wait(GAP,id))return;
     }
     step=4;drawHints();
@@ -263,14 +236,14 @@ function begin(){
   S.order=shuffle(WARDS.map(w=>w[0]));S.idx=0;S.shown=false;
   show('s-play');keepAwake();drawCard();save();read();
 }
-function stop(){runId++;audio.pause();try{TTS?.cancel()}catch(e){};try{lock?.release()}catch(e){};lock=null}
+function stop(){runId++;audio.pause();try{lock?.release()}catch(e){};lock=null}
 
 $('opt-a').onclick=()=>setMode('a');
 $('opt-b').onclick=()=>setMode('b');
 $('start').onclick=begin;
-$('v-device').onclick=()=>setVoice('device');
-$('v-file').onclick=()=>setVoice('file');
-$('try').onclick=()=>{const id=++runId;audio.pause();try{TTS?.cancel()}catch(e){};(S.voice==='file'||!jaVoice)?playFile('hint1',id):say(KANA.c.try,id)};
+$('v-f').onclick=()=>{setVoice('f');save()};
+$('v-m').onclick=()=>{setVoice('m');save()};
+$('try').onclick=()=>{const id=++runId;audio.pause();playFile('try',id)};
 $('again').onclick=()=>read();
 $('show').onclick=()=>{
   if(!S.shown){S.shown=true;drawCard();save();if(!playing)setPlaying(false,'');return}
@@ -285,7 +258,7 @@ $('home').onclick=()=>show('s-start');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('on')});
 
 // 再読み込みのときは、同じ区の画面にもどる（音は「もう一回」で再生）
-const boot=d=>{if(d&&Array.isArray(d.order)&&d.order.length===18){S=Object.assign(S,d);setMode(S.mode);setVoice(S.voice||'device');show('s-play');drawCard();setPlaying(false,'「もう一回」で読み上げ')}};
+const boot=d=>{if(d&&Array.isArray(d.order)&&d.order.length===18){S=Object.assign(S,d);setMode(S.mode);setVoice(S.voice);show('s-play');drawCard();setPlaying(false,'「もう一回」で読み上げ')}};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
