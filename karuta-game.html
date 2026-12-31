@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18区カルタゲーム｜THE YOKOHAMA CARD</title>
+<meta name="description" content="横浜18区地図カードで遊ぶ「18区カルタゲーム」。スマホの読み上げを聞いて、分かった区のカードを取ろう。スタートデッキ1つで、3〜5人で遊べます。">
+<meta property="og:title" content="18区カルタゲーム｜THE YOKOHAMA CARD">
+<meta property="og:description" content="スマホが読む。みんなで取る。横浜18区地図カードで遊ぶカルタです。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://theyokohama.github.io/karuta-game.html">
+<meta property="og:url" content="https://theyokohama.github.io/karuta-game.html">
+<meta property="og:site_name" content="THE YOKOHAMA CARD">
+<meta property="og:image" content="https://theyokohama.github.io/images/ogp_karuta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&amp;display=swap">
+<link rel="stylesheet" href="menu.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2EPR92X772"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2EPR92X772');
+</script>
+<style>
+:root{--ink:#151F3F;--blue:#3C5FB5;--deep:#1E3B82;--foil:#E9C46A;--body:#33405F;--sub:#4A5573;--shu:#D8432E;--tatami:#C5CB94;--font:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#EEF3FA;color:var(--ink);font-family:var(--font);font-size:16px;font-weight:500;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:clip;line-break:strict}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--foil);outline-offset:3px}
+.ftr{padding:28px 20px;text-align:center}.ftr img{width:44px;height:44px;border-radius:50%;margin:0 auto}.ftr p{margin:8px 0 0;font-size:12px;color:#BFD0F0}
+.k-w{max-width:560px;margin:0 auto;padding:0 20px}.k-w.wide{max-width:1000px}
+.k h2{font-size:28px;line-height:1.35;text-align:center}
+.k-img{font-size:11px;text-align:right;color:#fff}.k-img.dark{color:var(--sub);margin-top:8px}
+.btn-go{display:flex;align-items:center;justify-content:center;min-height:62px;border-radius:999px;background:var(--foil);color:var(--ink);font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 5px 0 #B8923A}
+.btn-go:active{transform:translateY(3px);box-shadow:0 2px 0 #B8923A}
+.btn-line{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;margin-top:16px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:900 16px/1.4 var(--font);text-decoration:none;cursor:pointer}
+.btn-line.inv{border-color:#fff;color:#fff}
+/* 初日の出のヒーロー */
+.k-hero{text-align:center;padding-top:22px;overflow:hidden}
+.k-ny{margin:0 0 12px;color:var(--shu);font-size:20px;line-height:1.35}
+.k-ny b{font-weight:900}.k-ny br{display:none}
+.k-hero h1{font-size:clamp(43px,12.6vw,76px);font-weight:900;line-height:1.12;letter-spacing:-.01em;word-break:keep-all;padding:0 14px}
+.k-hero h1 small{display:block;font-size:16px;line-height:1.6;letter-spacing:.02em;color:var(--body);margin-bottom:4px;font-weight:700}
+.k-scene{position:relative;height:clamp(360px,96vw,540px);margin-top:4px}
+.k-sun{position:absolute;left:50%;top:14px;width:clamp(300px,82vw,470px);aspect-ratio:1;border-radius:50%;background:var(--shu);transform:translateX(-50%);animation:sun 1.4s cubic-bezier(.2,.7,.2,1) both}
+.k-fan{position:absolute;left:50%;top:clamp(78px,21vw,118px);width:clamp(150px,41vw,232px)}
+.k-fan img{position:absolute;left:0;top:0;width:100%;margin-left:-50%;border-radius:5%;box-shadow:0 8px 18px rgba(21,31,63,.32);transform-origin:50% 118%;transform:rotate(var(--r));animation:fan 1s .5s cubic-bezier(.2,.8,.2,1) both}
+.k-fan img:nth-child(1){--r:-30deg}.k-fan img:nth-child(2){--r:30deg}.k-fan img:nth-child(3){--r:-15deg}.k-fan img:nth-child(4){--r:15deg}.k-fan img:nth-child(5){--r:0deg}
+@keyframes sun{from{transform:translate(-50%,60%)}}@keyframes fan{from{transform:rotate(0) translateY(40%);opacity:0}}
+.k-wave{position:absolute;left:0;bottom:0;width:100%;height:84px;display:block}
+.k-scene .k-img{position:absolute;right:10px;bottom:3px;background:var(--deep);border-radius:4px;padding:0 6px}
+.k-start{background:var(--deep);padding:20px 20px 34px;color:#fff}
+.k-start .btn-go{max-width:440px;margin:18px auto 0}
+.k-facts{display:flex;justify-content:center;gap:22px;font-weight:700;font-size:15px}.k-facts b{font-size:32px;font-weight:900;line-height:1;margin:0 2px}
+/* お試し */
+.k-quiz{padding:54px 0;background:#fff}
+.k-say{display:flex;gap:18px;align-items:center;margin:22px 0 18px}.k-say svg{width:58px;flex:none}
+.k-bub{position:relative;flex:1;min-height:104px;background:#EEF3FA;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+.k-bub::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:#EEF3FA;border-left:0;border-right-width:13px}
+.k-bub span{font-size:13px;font-weight:900;color:var(--blue)}.k-bub p{font-size:18px;font-weight:900;line-height:1.5}
+.k-tatami,.k-pic.tatami{background:repeating-linear-gradient(0deg,rgba(90,98,40,.13) 0 1px,transparent 1px 5px),var(--tatami)}
+.k-tatami{position:relative;border-radius:6px;border-left:14px solid var(--deep);border-right:14px solid var(--deep);padding:16px 12px}
+.k-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.k-cards button{border:0;padding:0;background:none;cursor:pointer;font:900 14px/1.9 var(--font);color:var(--ink);transition:transform .25s,opacity .25s}
+.k-cards img{border-radius:5%;box-shadow:0 3px 7px rgba(21,31,63,.3)}
+.k-cards button:nth-child(odd) img{transform:rotate(-1.6deg)}.k-cards button:nth-child(even) img{transform:rotate(1.4deg)}
+.k-cards .no{animation:no .35s}.k-cards.got button{opacity:.25;pointer-events:none}
+.k-cards.got .yes{opacity:1;transform:scale(1.22) translateY(-4%);position:relative;z-index:2}
+@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.k-hit{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) rotate(-7deg) scale(0);background:var(--shu);color:#fff;font-weight:900;font-size:30px;line-height:1;padding:14px 22px;border-radius:14px;white-space:nowrap;pointer-events:none}
+.k-hit.on{transform:translate(-50%,-50%) rotate(-7deg) scale(1);transition:transform .28s cubic-bezier(.2,1.6,.4,1)}
+/* 遊び方 */
+.k-how{padding:54px 0;background:#EEF3FA}
+.k-how ol{display:grid;gap:22px;margin-top:24px}
+.k-pic{position:relative;aspect-ratio:320/220;border-radius:18px;overflow:hidden;display:grid;place-items:center}
+.k-pic>svg{width:100%;height:100%;position:absolute;inset:0}.k-pic.tatami img{width:96%}
+.k-pic.sea{background:var(--blue)}.k-pic.sun{background:var(--shu)}
+.k-pic .up{position:relative;width:42%;border-radius:5%;transform:rotate(6deg);box-shadow:0 12px 22px rgba(21,31,63,.4)}
+.k-how h3{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;margin-top:10px}
+.k-how h3 i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;display:grid;place-items:center}
+.k-win{text-align:center;font-size:24px;font-weight:900;margin-top:28px;line-height:1.5}.k-win small{display:block;font-size:15px;font-weight:700;color:var(--body)}
+/* 2種類 */
+.k-mode{padding:54px 0 60px;background:#fff}
+.k-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.k-two>div{border-radius:18px;overflow:hidden;padding-bottom:18px}.k-a{background:#EEF3FA}.k-b{background:#FBEBC2}
+.k-two h3{font-size:20px;font-weight:900;padding:12px 14px 2px}.k-two p{font-size:14px;line-height:1.6;padding:0 14px}
+.k-crop{aspect-ratio:1/.82;overflow:hidden;position:relative}.k-crop img{position:absolute;width:134%;max-width:none;left:-17%;bottom:-17%}
+.k-stair{aspect-ratio:1/.82;display:flex;align-items:flex-end;gap:5px;padding:14px 14px 0}
+.k-stair i{flex:1;font-style:normal;font-weight:900;font-size:20px;color:#fff;background:var(--ink);border-radius:8px 8px 0 0;display:grid;place-items:start center;padding-top:6px}
+.k-stair i:nth-child(1){height:94%}.k-stair i:nth-child(2){height:74%;background:var(--deep)}.k-stair i:nth-child(3){height:54%;background:var(--blue)}.k-stair i:nth-child(4){height:34%;background:var(--shu)}
+/* 締め */
+.k-end{background:var(--deep);color:#fff;padding:54px 0 60px}.k-deck{margin:20px auto 0}.k-end .k-img{margin:6px 0 20px}
+@media (min-width:760px){.sp{display:none}.k-ny{font-size:26px}.k-hero h1 small{font-size:20px}.k h2{font-size:36px}.k-how ol{grid-template-columns:repeat(3,minmax(0,1fr))}.k-two{gap:24px;max-width:720px;margin-inline:auto}.k-crop,.k-stair{aspect-ratio:1/.6}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="tone.css">
+</head>
+<body>
+<div class="nav-panel" id="nav-panel" role="dialog" aria-modal="true" aria-label="サイトメニュー">
+  <div class="nav-top">
+    <a class="nav-brand" href="./"><img src="images/logo.png" alt="">THE YOKOHAMA CARD</a>
+    <button class="nav-close" id="nav-close" type="button" aria-label="メニューを閉じる"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <ul class="nav-list">
+    <li><a href="./"><span><small>TOP</small>トップ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="features.html"><span><small>FEATURES</small>カードの特徴</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="startdeck.html"><span><small>START DECK</small>スタートデッキ・購入方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="campaign.html"><span><small>CAMPAIGN</small>総計100名プレゼントキャンペーン</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="karuta-game.html"><span><small>GAME</small>18区カルタゲーム</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="./#get"><span><small>HOW TO GET</small>カードの入手方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="pr.html"><span><small>FOR PARTNERS</small>一緒につくる（参加のご案内）</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="./#about"><span><small>ABOUT US</small>運営団体</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="./#contact"><span><small>CONTACT</small>お問い合わせ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+  </ul>
+  <div class="nav-sns"><a href="https://x.com/TheYokohamaCard" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"></path></svg>THE YOKOHAMA CARD</a><a href="https://www.instagram.com/the.yokohama.card/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="#ffffff" stroke="none"></circle></svg>Instagram</a></div>
+</div>
+
+
+<header class="hdr site-hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./"><img src="images/logo.png" alt=""><span>THE YOKOHAMA<br>CARD</span></a>
+    <ul class="hdr-links"><li><a href="./">ホーム</a></li><li><a href="story.html">想い</a></li><li><a href="features.html">特徴</a></li><li><a href="karuta-game.html" aria-current="page">ゲーム</a></li><li><a href="startdeck.html">スタートデッキ</a></li><li><a href="pr.html">一緒につくる</a></li></ul>
+    <div class="hdr-act"><a class="hdr-shop" href="https://yokohamacard.base.shop/" target="_blank" rel="noopener">ショップ</a><button class="nav-btn" id="nav-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+  </div>
+</header>
+
+<main class="k">
+  <section class="k-hero">
+    <p class="k-ny" id="ny" hidden><b>あけまして<br>おめでとうございます</b></p>
+    <h1><small>スマホが読む。みんなで取る。</small>18区カルタ<wbr>ゲーム</h1>
+    <div class="k-scene">
+      <div class="k-sun" aria-hidden="true"></div>
+      <div class="k-fan" role="img" aria-label="横浜18区地図カードを扇形に広げた絵">
+        <img src="top/cards/ward_12.webp" alt="" width="600" height="835">
+        <img src="top/cards/ward_08.webp" alt="" width="600" height="835">
+        <img src="top/cards/ward_09.webp" alt="" width="600" height="835">
+        <img src="top/cards/ward_03.webp" alt="" width="600" height="835">
+        <img src="top/cards/ward_04.webp" alt="" width="600" height="835" fetchpriority="high">
+      </div>
+      <svg class="k-wave" aria-hidden="true"><defs><pattern id="sg" width="56" height="28" patternUnits="userSpaceOnUse"><g id="sc"><g fill="#1E3B82" stroke="#fff" stroke-width="2.4"><circle cx="28" cy="28" r="27"/><circle cx="28" cy="28" r="18"/><circle cx="28" cy="28" r="9"/></g></g><g fill="#1E3B82" stroke="#fff" stroke-width="2.4"><circle cx="0" cy="42" r="27"/><circle cx="0" cy="42" r="18"/><circle cx="0" cy="42" r="9"/><circle cx="56" cy="42" r="27"/><circle cx="56" cy="42" r="18"/><circle cx="56" cy="42" r="9"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sg)"/></svg>
+      <p class="k-img">※画像はイメージです</p>
+    </div>
+    <div class="k-start">
+      <ul class="k-facts"><li><b>3〜5</b>人</li><li><b>18</b>枚</li><li>スマホ<b>1</b>台</li></ul>
+      <a class="btn-go" href="karuta/">ゲームを始める ›</a>
+    </div>
+  </section>
+
+  <section class="k-quiz" aria-labelledby="qz">
+    <div class="k-w">
+      <h2 id="qz">ためしに、<br class="sp">1枚取ってみよう</h2>
+      <div class="k-say"><svg viewBox="0 0 60 96" aria-hidden="true"><rect x="3" y="3" width="54" height="90" rx="10" fill="#151F3F"/><rect x="8" y="12" width="44" height="68" rx="3" fill="#EEF3FA"/><g fill="#3C5FB5"><rect x="15" y="40" width="4" height="12" rx="2"/><rect x="22" y="32" width="4" height="28" rx="2"/><rect x="29" y="26" width="4" height="40" rx="2"/><rect x="36" y="33" width="4" height="26" rx="2"/><rect x="43" y="40" width="4" height="12" rx="2"/></g><circle cx="30" cy="86.5" r="3" fill="#EEF3FA"/></svg>
+        <div class="k-bub" aria-live="polite"><span id="q-n">ヒント1</span><p id="q-t">区の花はチューリップ。</p></div></div>
+      <div class="k-tatami"><div class="k-cards" id="q-c"></div><p class="k-hit" id="q-hit" aria-live="assertive"></p></div>
+      <p class="k-img dark">※画像はイメージです</p>
+      <button class="btn-line" id="q-b" type="button">次のヒントを聞く ›</button>
+    </div>
+  </section>
+
+  <section class="k-how" aria-labelledby="hw">
+    <div class="k-w wide">
+      <h2 id="hw">遊び方は、3つだけ</h2>
+      <ol>
+        <li><div class="k-pic tatami"><img src="images/karuta_18cards.webp" alt="18枚の地図カードを並べたところ" width="1272" height="876" loading="lazy"></div><h3><i>1</i>並べる</h3></li>
+        <li><div class="k-pic sea"><svg viewBox="0 0 320 220" role="img" aria-label="スマホが読み上げているところ"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M92 78q-22 32 0 64M66 58q-38 52 0 104M40 38q-54 72 0 144" /><path d="M228 78q22 32 0 64M254 58q38 52 0 104M280 38q54 72 0 144"/></g><rect x="108" y="18" width="104" height="184" rx="18" fill="#151F3F"/><rect x="116" y="32" width="88" height="142" rx="6" fill="#EEF3FA"/><g fill="#3C5FB5"><rect x="129" y="82" width="8" height="22" rx="4"/><rect x="143" y="68" width="8" height="50" rx="4"/><rect x="157" y="56" width="8" height="74" rx="4"/><rect x="171" y="70" width="8" height="46" rx="4"/><rect x="185" y="82" width="8" height="22" rx="4"/></g><rect x="128" y="146" width="64" height="18" rx="9" fill="#E9C46A"/><circle cx="160" cy="188" r="6" fill="#EEF3FA"/></svg></div><h3><i>2</i>聞く</h3></li>
+        <li><div class="k-pic sun"><svg viewBox="0 0 320 220" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M160 14V-6M62 50 42 30M258 50l20-20M36 118H8M284 118h28M62 186l-20 20M258 186l20 20"/></g></svg><img class="up" src="top/cards/ward_04.webp" alt="中区のカードを取ったところ" width="600" height="835" loading="lazy"></div><h3><i>3</i>取る</h3></li>
+      </ol>
+      <p class="k-win">たくさん取った人の勝ち！<small>同時に取ったら、じゃんけん</small></p>
+      <p class="k-img dark">※画像はイメージです</p>
+    </div>
+  </section>
+
+  <section class="k-mode" aria-labelledby="md">
+    <div class="k-w wide">
+      <h2 id="md">読み札は、2種類</h2>
+      <div class="k-two">
+        <div class="k-a"><div class="k-crop"><img src="top/cards/ward_08.webp" alt="カードの紹介文の部分" width="600" height="835" loading="lazy"></div><h3>紹介文</h3><p>カードの文を、そのまま読む。</p></div>
+        <div class="k-b"><div class="k-stair" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div><h3>4つのヒント</h3><p>難しい順に読む。早く分かれば有利。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-end">
+    <div class="k-w">
+      <h2>使うのは、<br>スタートデッキ1つ</h2>
+      <img class="k-deck" src="images/deck18_fan_cut.webp" alt="スタートデッキの18枚を扇形に広げた写真" width="1027" height="576" loading="lazy">
+      <p class="k-img">※画像はイメージです</p>
+      <a class="btn-go" href="karuta/">ゲームを始める ›</a>
+      <a class="btn-line inv" href="startdeck.html">デッキを見る（990円・税込） ›</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <img src="images/logo.png" alt="">
+  <p>© 2026 一般社団法人The Yokohama Movement</p>
+</footer>
+<script src="menu.js"></script>
+<script>
+/* お正月のあいさつ：1月1日〜7日（日本時間）だけ表示 */
+(function(){var n=Date.now();if(n>=Date.parse('2027-01-01T00:00:00+09:00')&&n<Date.parse('2027-01-08T00:00:00+09:00'))document.getElementById('ny').hidden=false;})();
+/* お試し：ヒントを聞いて、カードを取る */
+(function(){
+  var N={3:'西区',4:'中区',8:'金沢区',9:'港北区',12:'旭区',17:'青葉区'};
+  var Q=[
+    {a:4,h:['区の花はチューリップ。','山下公園は、震災のがれきで造られた。','市役所や県庁が集まる。','中華街がある。']},
+    {a:12,h:['区の花はあさがお。','鶴ケ峰駅や、二俣川駅がある。','2027年の国際園芸博覧会の開催地。','動物園・ズーラシアがある。']},
+    {a:9,h:['1939年に生まれた区。','日吉や綱島、大倉山の駅がある。','日産スタジアムや横浜アリーナがある。','新幹線の、新横浜駅がある。']}
+  ];
+  var $=function(i){return document.getElementById(i)},q=0,h=0,done=false,t;
+  $('q-c').innerHTML=[8,4,12,9,17,3].map(function(n){return '<button type="button" data-n="'+n+'"><img src="top/cards/ward_'+('0'+n).slice(-2)+'.webp" alt="" width="600" height="835" loading="lazy">'+N[n]+'</button>'}).join('');
+  function draw(){$('q-n').textContent='ヒント'+(h+1);$('q-t').textContent=Q[q].h[h];$('q-b').textContent=done?'もう1問 ›':'次のヒントを聞く ›';$('q-b').style.visibility=(!done&&h===3)?'hidden':'visible'}
+  function hit(s,keep){var e=$('q-hit');clearTimeout(t);e.textContent=s;e.classList.add('on');if(!keep)t=setTimeout(function(){e.classList.remove('on')},900)}
+  $('q-c').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||done)return;
+    if(+b.dataset.n===Q[q].a){done=true;b.classList.add('yes');$('q-c').classList.add('got');hit('取った！');draw()}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');hit('お手つき！')}
+  });
+  $('q-b').addEventListener('click',function(){
+    if(done){q=(q+1)%Q.length;h=0;done=false;$('q-c').classList.remove('got');document.querySelectorAll('#q-c .yes').forEach(function(b){b.classList.remove('yes')});$('q-hit').classList.remove('on')}
+    else if(h<3)h++;
+    draw();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
