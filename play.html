@@ -254,8 +254,8 @@ button,select,input{font-family:inherit}
 .tm input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
 .tm input:checked+span small{color:#fff}
 .tm input:focus-visible+span{outline:3px solid var(--foil);outline-offset:2px}
-#game{position:fixed;inset:0;background:var(--mist);color:var(--ink);user-select:none;-webkit-user-select:none;--bar:42px;--sx:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}
-.half{position:absolute;left:0;right:0;height:calc(50% - var(--bar)/2);display:flex;flex-direction:column;overflow:hidden;transition:background .2s}
+#game{position:fixed;inset:0;background:var(--mist);color:var(--ink);user-select:none;-webkit-user-select:none;--bar:min(42px,11.6vh);--sx:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.half{position:absolute;left:0;right:0;height:calc(50% - var(--bar)/2);display:flex;flex-direction:column;overflow:hidden;}
 .half.far{top:0;transform:rotate(180deg)}
 .half.near{bottom:0}
 .half.active{background:var(--blue);color:#fff}
@@ -266,8 +266,6 @@ button,select,input{font-family:inherit}
 .ring i.low{background:#E3262E}
 .half:not(.active) .ring i{visibility:hidden}
 .status{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px;padding:0 var(--sx);position:relative;isolation:isolate}
-.status::before{content:"";position:absolute;z-index:-1;inset:3px 0;background:url(images/tyc_anchor_line.svg) center/contain no-repeat;opacity:.3}
-.half.active .status::before{filter:brightness(0) invert(1);opacity:.16}
 .turn{position:absolute;left:var(--sx);top:50%;transform:translateY(-50%);background:#fff;color:var(--ink);border-radius:14px;padding:3px 12px 4px;text-align:center;font-weight:900;line-height:1.1;white-space:nowrap;box-shadow:0 2px 8px rgba(21,31,63,.12)}
 .turn b{font-size:min(10vh,42px);font-variant-numeric:tabular-nums;margin-right:2px}
 .turn i{font-style:normal;font-size:min(4.2vh,17px)}
@@ -275,9 +273,6 @@ button,select,input{font-family:inherit}
 .turn.last small{color:#C81E26;font-weight:900}
 .who{padding-left:122px;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
 .who b{font-size:clamp(22px,7.4vh,32px);font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who span{flex:0 0 auto;font-size:15px;font-weight:900;line-height:1;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
-.who span.f{background:var(--ink);color:#fff}
-.half.active .who span{background:var(--foil);color:var(--ink);border-color:var(--foil)}
 .cd{font-size:min(16.5vh,92px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;min-width:1.25em;text-align:center}
 .half.idle .cd{font-size:min(12.5vh,60px);color:#6B789A}
 .half.active .cd.low{color:#fff;background:#E3262E;border-radius:14px;font-size:min(14.2vh,80px);line-height:1.08}
@@ -326,7 +321,7 @@ button,select,input{font-family:inherit}
 .rotate{position:fixed;inset:0;z-index:10;background:var(--mist);color:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
 .rotate svg{width:96px;height:96px}
 .rotate p{font-size:20px;font-weight:900;line-height:1.7}
-@media (max-width:700px){.turn{padding:2px 8px 3px}.who{padding-left:96px;gap:6px}.who span{padding:6px 8px;font-size:13px}.status{gap:10px}.dots{gap:2px}.dots i{font-size:11px}.dots i.now{font-size:17px}.rnd{font-size:13px}.bar button{padding:0 10px;font-size:13px}.bar{gap:6px}.tw{padding-left:7px;padding-right:7px}.bn{gap:3px}.bn span{padding:2px 4px;gap:2px;font-size:min(3.6vh,13px)}.bn em{font-size:min(4.6vh,17px)}}
+@media (max-width:700px){.turn{padding:2px 8px 3px}.who{padding-left:96px;gap:6px}.status{gap:10px}.dots{gap:2px}.dots i{font-size:11px}.dots i.now{font-size:17px}.rnd{font-size:13px}.bar button{padding:0 10px;font-size:13px}.bar{gap:6px}.tw{padding-left:7px;padding-right:7px}.bn{gap:3px}.bn span{padding:2px 4px;gap:2px;font-size:min(3.6vh,13px)}.bn em{font-size:min(4.6vh,17px)}}
 .nw{display:none}
 /* 横幅がせまいスマホ：同点のときも、塔の名前・結果・点数・枚数が枠におさまるように */
 @media (max-width:800px){.nw{display:inline}.tw .res{line-height:1.15;text-align:center}}
@@ -336,12 +331,23 @@ button,select,input{font-family:inherit}
 .bg b{font-size:min(11.8vh,54px);font-weight:900;line-height:1}
 .bg i{font-style:normal;font-size:min(7vh,30px);font-weight:900;margin-left:1px}
 .bg small{font-size:min(4.4vh,18px);font-weight:900;margin-left:8px}
-.towers{height:50.5%}.near .towers{height:calc(50.5% + env(safe-area-inset-bottom)*.6)}
-.tw .sc{margin-top:auto}.tw{justify-content:space-evenly;padding-top:2px}
+.ring{height:min(10px,2.9vh)}
+.bar button{height:calc(var(--bar) - 6px)}.dots i{height:calc(var(--bar)*.52);line-height:calc(var(--bar)*.52)}.dots i.now{height:calc(var(--bar)*.76);line-height:calc(var(--bar)*.76)}
+.towers{height:53%}.near .towers{height:calc(53% + env(safe-area-inset-bottom)*.6)}
+.tw .sc{margin-top:auto}.tw{justify-content:space-between;padding-top:3px;padding-bottom:5px}
+.hd .bg{padding-bottom:.1em}
+.status{align-items:center}
+.cd{font-size:min(15.4vh,88px)}.half.idle .cd{font-size:min(12.4vh,60px)}
+.half.active .cd.low{font-size:min(13.2vh,76px);border-radius:12px;padding:0 .08em}
+.msg{font-size:min(4.9vh,21px);line-height:1.15}
+.act svg{height:min(9vh,46px);margin-top:1px}
+.turn{padding:min(.6vh,3px) 12px min(.9vh,4px);line-height:1.05}.turn b{font-size:min(7.8vh,38px)}.turn i{font-size:min(4.4vh,17px)}.turn small{font-size:min(4vh,15px);color:var(--ink)}
+.start .msg{font-size:min(5.6vh,23px)}
+.start button{min-height:0;height:min(14vh,58px);font-size:min(7vh,25px)}
+.verdict b{font-size:min(7.8vh,36px);line-height:1.2}.verdict span{font-size:min(4.1vh,17px);line-height:1.3}
 .sc select{padding-block:0}
-.who{flex-direction:column;align-items:flex-end;justify-content:center;gap:2px}
-.who b{display:block;flex:0 0 auto;width:max-content;overflow:visible;text-overflow:clip;font-size:min(9.6vh,40px);line-height:1.15}
-.who span{padding:3px 10px;font-size:min(4vh,15px)}
+.who{justify-content:flex-end}
+.who b{display:block;flex:0 0 auto;width:max-content;overflow:visible;text-overflow:clip;font-size:min(12.4vh,52px);line-height:1.1}
 .turn b{font-size:min(9vh,42px)}
 @media (max-width:800px){.hd:not(.big) .bg small{display:none}}
 @media (max-width:620px){.bg small{margin-left:4px}}
@@ -502,8 +508,8 @@ button,select,input{font-family:inherit}
     if(S.phase==='score'){return '<div class="verdict" id="vd'+p+'"><b>点数を入れよう</b><span>自分の3つの塔の合計点を選んでね</span></div>';}
     var me=seatOf(S.who)===p;
     var n=S.round+1;
-    return '<div class="turn'+(n===ROUNDS?' last':'')+'"><b>'+n+'</b><i>ターン目</i><small>'+(n===ROUNDS?'これで最後！':'全部で'+ROUNDS+'ターン')+'</small></div>'+
-           '<div class="who"><b id="nm'+p+'">'+esc(P[p])+'</b><span class="'+(p===F?'f':'')+'">'+(p===F?'先攻':'後攻')+'</span></div>'+
+    return '<div class="turn'+(n===ROUNDS?' last':'')+'"><b>'+n+'</b><i>ターン目</i><small>'+(p===F?'先攻':'後攻')+(n===ROUNDS?'・最後！':'')+'</small></div>'+
+           '<div class="who"><b id="nm'+p+'">'+esc(P[p])+'</b></div>'+
            '<div class="cd" id="cd'+p+'">'+LIMIT+'</div>'+
            '<div class="msg" id="ms'+p+'">'+(me?'あなたの番！<br><span class="act">'+ACT+'</span>':'相手の番')+'</div>';
   }
@@ -512,7 +518,9 @@ button,select,input{font-family:inherit}
     for(var p=0;p<2;p++){
       var b=$('nm'+p);if(!b)continue;
       b.style.fontSize='';
-      var w=b.parentNode,room=w.clientWidth-(parseFloat(getComputedStyle(w).paddingLeft)||0),need=b.offsetWidth+8;
+      var w=b.parentNode,tn=w.parentNode.querySelector('.turn');
+      w.style.paddingLeft=(tn.offsetWidth+14)+'px';
+      var room=w.clientWidth-tn.offsetWidth-14,need=b.offsetWidth;
       if(room>0&&need>room)b.style.fontSize=Math.max(12,Math.floor(parseFloat(getComputedStyle(b).fontSize)*room/need))+'px';
     }
   }
