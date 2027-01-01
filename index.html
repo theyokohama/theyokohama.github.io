@@ -111,12 +111,17 @@ a{color:inherit}
 .btn3{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 28px;border-radius:999px;background:var(--navy);color:#fff;font-weight:900;text-decoration:none}
 @media (min-width:640px){.goods{grid-template-columns:1fr 1fr}.goods .good:last-child{grid-column:1/-1}}
 .news-list{list-style:none;margin:18px 0 0;border-top:2px solid var(--navy)}
-.news-list li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #C9D4E6;font-size:15px}
+.news-list li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #C9D4E6;font-size:14.5px;line-height:1.65}
 .news-list li[hidden]{display:none}
 .news-list time{font-weight:700;color:var(--sub)}
 .news-list p{margin:0}
-.news-pdf{display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);text-underline-offset:3px}
-@media (max-width:560px){.news-list li{grid-template-columns:1fr;gap:2px}}
+.news-pdf{display:inline-block;margin-right:10px;font-weight:700;color:var(--blue);text-underline-offset:3px}
+.news-more summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+.news-more summary::-webkit-details-marker{display:none}
+.news-more summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.news-more[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.news-more .news-list{margin-top:0;border-top:1px solid #C9D4E6}
+@media (max-width:560px){.news-list li{grid-template-columns:1fr;gap:0}.news-list time{font-size:12.5px}}
 .goods{display:grid;gap:14px;margin-top:20px}
 @media (min-width:640px){.goods{grid-template-columns:1fr 1fr}}
 .good{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px;background:#fff;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(21,31,63,.08)}
@@ -202,15 +207,21 @@ a{color:inherit}
       <div class="wrap">
         <h2 id="news-h">お知らせ</h2>
         <ul class="news-list">
-        <li id="news-karuta" hidden><time datetime="2027-01-01">2027.01.01</time><p>あけましておめでとうございます。横浜18区地図カードで遊べる「18区カルタゲーム」を公開しました！スマホの読み上げを聞いて、分かった区のカードを取り合う遊びです。<br><a class="news-pdf" href="karuta-game.html">18区カルタゲームを見る ›</a></p></li>
-        <li><time datetime="2026-12-22">2026.12.22</time><p>ご好評につき増産し、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」の販売を再開しました。<br><a class="news-pdf" href="https://yokohamacard.base.shop/items/169081527" target="_blank" rel="noopener">商品ページを見る ›</a></p></li>
+        <li id="news-karuta" hidden><time datetime="2027-01-01">2027.01.01</time><p>あけましておめでとうございます。横浜18区地図カードで遊べる「18区カルタゲーム」を公開しました！スマホの読み上げを聞いて、分かった区のカードを取り合う遊びです。 <a class="news-pdf" href="karuta-game.html">18区カルタゲームを見る ›</a></p></li>
+        <li><time datetime="2026-12-22">2026.12.22</time><p>ご好評につき増産し、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」の販売を再開しました。 <a class="news-pdf" href="https://yokohamacard.base.shop/items/169081527" target="_blank" rel="noopener">商品ページを見る ›</a></p></li>
         <li><time datetime="2026-12-12">2026.12.12</time><p>TV放送記念として、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」を限定30セットで発売しました。</p></li>
-        <li><time datetime="2026-12-10">2026.12.10</time><p>プレゼントキャンペーン第1弾の応募受付を、Instagram・Threadsで開始しました。<br><a class="news-pdf" href="https://www.instagram.com/the.yokohama.card/" target="_blank" rel="noopener">Instagramで応募する ›</a><br><a class="news-pdf" href="https://www.threads.com/@the.yokohama.card" target="_blank" rel="noopener">Threadsで応募する ›</a></p></li>
-        <li><time datetime="2026-12-10">2026.12.10</time><p>スタートデッキの販売を開始しました。<br><a class="news-pdf" href="startdeck.html">スタートデッキを見る ›</a></p></li>
-        <li><time datetime="2026-12-03">2026.12.03</time><p>プレスリリース「The Yokohama Card『横浜18区地図カード』発売のお知らせ」を発表しました。<br><a class="news-pdf" href="press/20261203_tyc_startdeck_release.pdf" target="_blank" rel="noopener">プレスリリースを見る（PDF） ›</a></p></li>
+        </ul>
+        <!-- 新しいお知らせを足すときは、上は3件までにして、古いものを下の「過去のお知らせ」へ移す -->
+        <details class="news-more">
+          <summary>過去のお知らせ</summary>
+          <ul class="news-list">
+        <li><time datetime="2026-12-10">2026.12.10</time><p>プレゼントキャンペーン第1弾の応募受付を、Instagram・Threadsで開始しました。 <a class="news-pdf" href="https://www.instagram.com/the.yokohama.card/" target="_blank" rel="noopener">Instagramで応募する ›</a> <a class="news-pdf" href="https://www.threads.com/@the.yokohama.card" target="_blank" rel="noopener">Threadsで応募する ›</a></p></li>
+        <li><time datetime="2026-12-10">2026.12.10</time><p>スタートデッキの販売を開始しました。 <a class="news-pdf" href="startdeck.html">スタートデッキを見る ›</a></p></li>
+        <li><time datetime="2026-12-03">2026.12.03</time><p>プレスリリース「The Yokohama Card『横浜18区地図カード』発売のお知らせ」を発表しました。 <a class="news-pdf" href="press/20261203_tyc_startdeck_release.pdf" target="_blank" rel="noopener">プレスリリースを見る（PDF） ›</a></p></li>
         <li><time datetime="2026-11-16">2026.11.16</time><p>第1弾「横浜18区地図カード」（全18種）を、12月にリリースする予定です。詳細は、決まり次第改めてお知らせします。</p></li>
         <li><time datetime="2026-11-10">2026.11.10</time><p>THE YOKOHAMA CARD の公式ホームページを公開しました。</p></li>
-        </ul>
+          </ul>
+        </details>
       </div>
     </section>
 
