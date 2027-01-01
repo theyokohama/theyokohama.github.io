@@ -112,6 +112,7 @@ a{color:inherit}
 @media (min-width:640px){.goods{grid-template-columns:1fr 1fr}.goods .good:last-child{grid-column:1/-1}}
 .news-list{list-style:none;margin:18px 0 0;border-top:2px solid var(--navy)}
 .news-list li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:16px 0;border-bottom:1px solid #C9D4E6;font-size:15px}
+.news-list li[hidden]{display:none}
 .news-list time{font-weight:700;color:var(--sub)}
 .news-list p{margin:0}
 .news-pdf{display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);text-underline-offset:3px}
@@ -126,7 +127,9 @@ a{color:inherit}
 .game-sec{background:#fff}
 .game-sec p{margin-top:14px;color:var(--sub)}
 .game-sec .mv{margin-top:22px}
-.game-sec .btn3{margin-top:10px}
+.game-sec .btn3{margin-top:18px}
+.game-sec .game-note{margin-top:8px;font-size:12px;text-align:right}
+.game-pic{display:block;margin-top:22px}.game-pic img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 20px rgba(21,31,63,.12)}
 .about-sec{background:#fff}
 .about-sec img{display:block;margin-top:12px;height:auto;max-width:100%}
 .join{background:var(--navy);color:#fff}
@@ -154,7 +157,7 @@ a{color:inherit}
     <li><a href="./" aria-current="page">ホーム</a></li>
     <li><a href="story.html">想い</a></li>
     <li><a href="features.html">特徴</a></li>
-    <li><a href="santo-game.html">ゲーム</a></li>
+    <li><a href="karuta-game.html">ゲーム</a></li>
     <li><a href="pr.html">一緒につくる</a></li>
   </ul>
   <a class="shop" href="https://yokohamacard.base.shop/" target="_blank" rel="noopener">ショップ</a>
@@ -199,7 +202,7 @@ a{color:inherit}
       <div class="wrap">
         <h2 id="news-h">お知らせ</h2>
         <ul class="news-list">
-        <li><time datetime="2026-12-30">2026.12.30</time><p>2人で遊ぶ対戦ゲーム「横浜三塔バトルゲーム」がスタートしました！1人1つのスタートデッキ（18枚）と、スマホのゲームアプリで遊べます。<br><a class="news-pdf" href="santo-game.html">遊び方を見る ›</a><br><a class="news-pdf" href="play.html" target="_blank" rel="noopener">ゲームアプリをひらく ›</a></p></li>
+        <li id="news-karuta" hidden><time datetime="2027-01-01">2027.01.01</time><p>あけましておめでとうございます。横浜18区地図カードで遊べる「18区カルタゲーム」を公開しました！スマホの読み上げを聞いて、分かった区のカードを取り合う遊びです。<br><a class="news-pdf" href="karuta-game.html">18区カルタゲームを見る ›</a></p></li>
         <li><time datetime="2026-12-22">2026.12.22</time><p>ご好評につき増産し、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」の販売を再開しました。<br><a class="news-pdf" href="https://yokohamacard.base.shop/items/169081527" target="_blank" rel="noopener">商品ページを見る ›</a></p></li>
         <li><time datetime="2026-12-12">2026.12.12</time><p>TV放送記念として、「横浜三塔カード SR（スーパーレア）仕様 3枚セット」を限定30セットで発売しました。</p></li>
         <li><time datetime="2026-12-10">2026.12.10</time><p>プレゼントキャンペーン第1弾の応募受付を、Instagram・Threadsで開始しました。<br><a class="news-pdf" href="https://www.instagram.com/the.yokohama.card/" target="_blank" rel="noopener">Instagramで応募する ›</a><br><a class="news-pdf" href="https://www.threads.com/@the.yokohama.card" target="_blank" rel="noopener">Threadsで応募する ›</a></p></li>
@@ -213,11 +216,11 @@ a{color:inherit}
 
     <section class="game-sec" id="game" aria-labelledby="game-h">
       <div class="wrap">
-        <h2 id="game-h">集めたカードで、<br>対戦しよう。</h2>
-        <p>2人で遊ぶ「横浜三塔バトルゲーム」。<br>遊び方は、約3分の動画でわかります。</p>
-        <div class="mv" id="mv" data-id="Lcg5DDlaNuI"><a class="mv-open" data-mv="0" href="https://www.youtube.com/watch?v=Lcg5DDlaNuI" target="_blank" rel="noopener"><img src="images/game_movie_thumb.webp" alt="横浜三塔バトルゲーム 2人で対戦！" width="1280" height="720" loading="lazy"><span class="mv-bar"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E9C46A"/><path d="M17.5 13.5v17l14-8.5z" fill="#151F3F"/></svg>動画を再生する<small>3分10秒</small></span></a></div>
-        <a class="mv-yt" href="https://www.youtube.com/watch?v=Lcg5DDlaNuI" target="_blank" rel="noopener">YouTubeで見る ›</a>
-        <div><a class="btn3" href="santo-game.html">くわしい遊び方を見る ›</a></div>
+        <h2 id="game-h">集めたカードで、<br>カルタをしよう。</h2>
+        <p>スマホの読み上げを聞いて、<br>分かった区のカードを取り合おう。</p>
+        <a class="game-pic" href="karuta-game.html"><img src="images/karuta_banner.webp" alt="18区カルタゲーム スマホが読む。みんなで取る。" width="1200" height="630" loading="lazy"></a>
+        <p class="game-note">※画像はイメージです</p>
+        <div><a class="btn3" href="karuta-game.html">18区カルタゲームを見る ›</a></div>
       </div>
     </section>
 
@@ -259,7 +262,7 @@ a{color:inherit}
   </div>
 </main>
 
-<script src="movie.js"></script>
+<script>/* 1月1日のお知らせは、日本時間の元日0:00から表示 */if(Date.now()>=Date.parse('2027-01-01T00:00:00+09:00'))document.getElementById('news-karuta').hidden=false;</script>
 <script type="importmap">{"imports":{"three":"./top/vendor/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';

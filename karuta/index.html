@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18区カルタゲーム｜スマホで遊ぶ｜THE YOKOHAMA CARD</title>
+<meta name="description" content="横浜18区地図カードで遊ぶカルタの読み上げ画面。区の紹介文か4段階のヒントをスマホが読み上げ、分かった人がカードを取ります。1セット18枚で3〜5人で遊べます。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF3FA">
+<link rel="icon" href="../images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2EPR92X772"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2EPR92X772');
+</script>
+<style>
+:root{color-scheme:light;--ink:#151F3F;--blue:#3C5FB5;--deep:#1E3B82;--mist:#EEF3FA;--line:#C9D4E6;--foil:#E9C46A;--sub:#4A5573;--font:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.6 var(--font);font-feature-settings:"palt";overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:52px;padding:10px 18px;font-weight:700;font-size:17px}
+button:focus-visible{outline:3px solid var(--foil);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.screen{display:none;min-height:100%;flex-direction:column}
+.screen.on{display:flex}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:22px 18px 26px}
+header small{display:block;font-size:13px;opacity:.8;font-weight:500}
+header h1{margin:4px 0 0;font-size:34px;line-height:1.1;font-weight:900}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.pick{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);font-weight:500;min-height:0}
+.opt b{display:block;font-size:18px;font-weight:900}
+.opt span{font-size:14px;color:var(--sub);line-height:1.5}
+.opt i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);margin-top:2px;font-style:normal}
+.opt[aria-checked=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.opt[aria-checked=true] i{border:7px solid var(--blue)}
+.note{display:flex;gap:10px;align-items:center;background:#fff7df;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+.go{background:var(--blue);color:#fff;font-size:20px;min-height:60px}
+.rules{font-size:14px;color:var(--sub);margin:0;padding-left:1.2em}
+.rules li{margin:2px 0}
+.tag{font-size:13px;color:var(--sub);text-align:center;margin:0}
+.voice{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.voice b{font-size:15px}
+.voice small{font-size:13px;color:var(--sub)}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;background:var(--mist);border-radius:12px;padding:4px}
+.seg button{min-height:44px;font-size:15px;background:transparent;color:var(--sub);border-radius:9px}
+.seg button[aria-checked=true]{background:var(--blue);color:#fff}
+.try{min-height:44px;font-size:15px;background:var(--mist);color:var(--blue)}
+</style>
+<section class="screen on" id="s-start">
+  <header><small>横浜18区地図カードであそぶ</small><h1>18区カルタゲーム</h1></header>
+  <div class="wrap">
+    <div class="pick" role="radiogroup" aria-label="読み札のパターン">
+      <button class="opt" role="radio" aria-checked="true" data-mode="a" id="opt-a"><i></i><div><b>パターンA　しょうかい文</b><span>カードに書いてある紹介文を読み上げます。カードの文字をさがして取ろう。</span></div></button>
+      <button class="opt" role="radio" aria-checked="false" data-mode="b" id="opt-b"><i></i><div><b>パターンB　ヒント4つ</b><span>むずかしいヒントから、だんだんかんたんに。早く分かった人が取れる！</span></div></button>
+    </div>
+    <div class="voice">
+      <b>読み上げの声</b>
+      <div class="seg" role="radiogroup" aria-label="読み上げの声">
+        <button role="radio" aria-checked="true" data-voice="f" id="v-f">女性の声</button>
+        <button role="radio" aria-checked="false" data-voice="m" id="v-m">男性の声</button>
+      </div>
+      <button class="try" id="try">声をためす</button>
+      <small>読み上げはAI音声（Supertonic 3）です</small>
+    </div>
+    <div class="note">音量を上げてね（マナーモードは切ってね）</div>
+    <ol class="rules">
+      <li>18枚のカードを、地図の面を上にして並べる</li>
+      <li>読み上げを聞いて、分かったらカードを取る</li>
+      <li>同時に取ったらジャンケン</li>
+      <li>取ったカードが多い人の勝ち</li>
+    </ol>
+    <button class="go" id="start">スタート</button>
+    <p class="tag">© The Yokohama Movement</p>
+  </div>
+</section>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;padding:10px 14px}
+.top b{font-size:15px;flex:1}
+.top button{min-height:40px;padding:6px 12px;font-size:14px;background:rgba(255,255,255,.15);color:#fff;border-radius:10px}
+.count{font-size:22px;font-weight:900;text-align:center}
+.count small{font-size:15px;color:var(--sub);font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dots span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots span.d{background:var(--blue)}
+.dots span.c{background:var(--foil);box-shadow:0 0 0 2px var(--ink)}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:22px;border:2px solid var(--line);padding:22px 16px;min-height:260px;text-align:center;gap:12px}
+.status{font-size:18px;font-weight:700;color:var(--sub)}
+.hints{display:flex;gap:8px}
+.hints span{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:18px;background:var(--mist);color:var(--line)}
+.hints span.now{background:var(--blue);color:#fff;transform:scale(1.08)}
+.hints span.done{background:var(--deep);color:#fff}
+.wave{display:flex;gap:5px;height:34px;align-items:center}
+.wave i{width:6px;height:10px;border-radius:3px;background:var(--blue);animation:w 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+.wave.off i{animation:none;background:var(--line)}
+@keyframes w{50%{height:32px}}
+.ans{display:none;flex-direction:column;align-items:center;gap:4px}
+.ans.on{display:flex;animation:pop .35s ease-out}
+.ans small{font-size:15px;font-weight:700;color:var(--sub)}
+.ans b{font-size:clamp(48px,16vw,84px);line-height:1.05;font-weight:900;color:var(--deep)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.again{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.show{background:var(--foil);color:var(--ink);font-size:20px}
+.next{background:var(--blue);color:#fff;font-size:20px}
+</style>
+<section class="screen" id="s-play">
+  <div class="top"><b id="mode-name">パターンA</b><button id="quit">やめる</button></div>
+  <div class="wrap">
+    <div class="count"><span id="num">1</span><small>／18まい目</small></div>
+    <div class="dots" id="dots"></div>
+    <div class="stage">
+      <div class="hints" id="hints"></div>
+      <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="status" id="status">読み上げ中…</div>
+      <div class="ans" id="ans"><small id="ans-no"></small><b id="ans-name"></b></div>
+    </div>
+    <div class="btns">
+      <button class="again" id="again">もう一回</button>
+      <button class="show" id="show">こたえ</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px 16px;background:var(--deep);color:#fff}
+.end h2{font-size:48px;line-height:1.05;margin:0;font-weight:900}
+.end p{margin:0;font-size:17px;max-width:24em}
+.end button{width:100%;max-width:360px}
+.end .go{background:var(--foil);color:var(--ink)}
+.end .back{background:rgba(255,255,255,.15);color:#fff}
+</style>
+<section class="screen" id="s-end">
+  <div class="end">
+    <h2>おしまい</h2>
+    <p>18区ぜんぶ読みおわりました。取ったカードを数えて、いちばん多い人の勝ち！</p>
+    <button class="go" id="replay">同じパターンでもう一度</button>
+    <button class="back" id="home">はじめにもどる</button>
+  </div>
+</section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(21,31,63,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.dlg.on{display:flex}
+.dlg div{background:#fff;border-radius:18px;padding:20px;max-width:340px;width:100%;text-align:center;display:grid;gap:10px}
+.dlg p{margin:0 0 6px;font-weight:700}
+.dlg .yes{background:var(--blue);color:#fff}
+.dlg .no{background:var(--mist);color:var(--ink)}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div><p>ゲームをやめて、はじめにもどりますか？</p><button class="yes" id="dlg-yes">やめる</button><button class="no" id="dlg-no">つづける</button></div></div>
+
+<script>
+{
+const WARDS=[[1,"鶴見区"],[2,"神奈川区"],[3,"西区"],[4,"中区"],[5,"南区"],[6,"保土ケ谷区"],[7,"磯子区"],[8,"金沢区"],[9,"港北区"],[10,"戸塚区"],[11,"港南区"],[12,"旭区"],[13,"緑区"],[14,"瀬谷区"],[15,"栄区"],[16,"泉区"],[17,"青葉区"],[18,"都筑区"]];
+const GAP=2500; // パターンBのヒントの間（ミリ秒）
+const $=id=>document.getElementById(id);
+const audio=new Audio();audio.preload='auto';
+let S={mode:'a',order:[],idx:0,shown:false,voice:'f'};
+let runId=0,step=-1,playing=false,lock=null;
+function setVoice(v){S.voice=v==='m'?'m':'f';document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.voice===S.voice))}
+
+const pad=n=>String(n).padStart(2,'0');
+const show=id=>document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{if(!document.querySelector('#s-play.on'))return;try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
+
+function setMode(m){S.mode=m;document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===m))}
+
+async function keepAwake(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){lock=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.querySelector('#s-play.on'))keepAwake()});
+
+function playFile(name,id){
+  return new Promise(res=>{
+    if(id!==runId)return res(false);
+    audio.onended=()=>res(id===runId);
+    audio.onerror=()=>res(id===runId);
+    audio.src='audio/'+S.voice+'/'+name+'.mp3';
+    const p=audio.play();if(p)p.catch(()=>res(false));
+  });
+}
+const wait=(ms,id)=>new Promise(r=>setTimeout(()=>r(id===runId),ms));
+
+function setPlaying(on,text){
+  playing=on;$('wave').classList.toggle('off',!on);
+  $('status').textContent=text;
+}
+function drawHints(){
+  const h=$('hints');
+  if(S.mode!=='b'){h.innerHTML='';return}
+  h.innerHTML=[1,2,3,4].map(i=>`<span class="${i-1<step?'done':i-1===step?'now':''}">${i}</span>`).join('');
+}
+async function read(){
+  const id=++runId;audio.pause();
+  const n=pad(S.order[S.idx]);
+  if(S.mode==='a'){
+    step=-1;drawHints();setPlaying(true,'読み上げ中…');
+    if(!await playFile('a'+n,id))return;
+    if(!await wait(500,id))return;
+    if(!await playFile('a_end',id))return;
+  }else{
+    for(let i=1;i<=4;i++){
+      step=i-1;drawHints();setPlaying(true,`ヒント${i}を読み上げ中…`);
+      if(!await playFile('hint'+i,id))return;
+      if(!await playFile('b'+n+'_'+i,id))return;
+      if(i<4&&!await wait(GAP,id))return;
+    }
+    step=4;drawHints();
+  }
+  setPlaying(false,S.shown?'読み上げおわり':'わかったかな？');
+}
+function drawCard(){
+  const w=WARDS[S.order[S.idx]-1];
+  $('num').textContent=S.idx+1;
+  $('dots').innerHTML=WARDS.map((_,i)=>`<span class="${i<S.idx?'d':i===S.idx?'c':''}"></span>`).join('');
+  $('ans-no').textContent='NO.0'+pad(w[0]);
+  $('ans-name').textContent=w[1];
+  $('ans').classList.toggle('on',S.shown);
+  const b=$('show');b.textContent=S.shown?(S.idx===17?'おわる':'つぎへ'):'こたえ';b.className=S.shown?'next':'show';
+  $('mode-name').textContent=S.mode==='a'?'パターンA　しょうかい文':'パターンB　ヒント4つ';
+}
+function begin(){
+  S.order=shuffle(WARDS.map(w=>w[0]));S.idx=0;S.shown=false;
+  show('s-play');keepAwake();drawCard();save();read();
+}
+function stop(){runId++;audio.pause();try{lock?.release()}catch(e){};lock=null}
+
+$('opt-a').onclick=()=>setMode('a');
+$('opt-b').onclick=()=>setMode('b');
+$('start').onclick=begin;
+$('v-f').onclick=()=>{setVoice('f');save()};
+$('v-m').onclick=()=>{setVoice('m');save()};
+$('try').onclick=()=>{const id=++runId;audio.pause();playFile('try',id)};
+$('again').onclick=()=>read();
+$('show').onclick=()=>{
+  if(!S.shown){S.shown=true;drawCard();save();if(!playing)setPlaying(false,'');return}
+  if(S.idx===17){stop();show('s-end');return}
+  S.idx++;S.shown=false;drawCard();save();read();
+};
+$('quit').onclick=()=>$('dlg').classList.add('on');
+$('dlg-no').onclick=()=>$('dlg').classList.remove('on');
+$('dlg-yes').onclick=()=>{$('dlg').classList.remove('on');stop();show('s-start')};
+$('replay').onclick=begin;
+$('home').onclick=()=>show('s-start');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('on')});
+
+// 再読み込みのときは、同じ区の画面にもどる（音は「もう一回」で再生）
+const boot=d=>{if(d&&Array.isArray(d.order)&&d.order.length===18){S=Object.assign(S,d);setMode(S.mode);setVoice(S.voice);show('s-play');drawCard();setPlaying(false,'「もう一回」で読み上げ')}};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
