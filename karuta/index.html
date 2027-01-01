@@ -73,7 +73,7 @@ header h1{margin:4px 0 0;font-size:34px;line-height:1.1;font-weight:900}
         <button role="radio" aria-checked="false" data-voice="m" id="v-m">男性の声</button>
       </div>
       <button class="try" id="try">声をためす</button>
-      <small>読み上げはAI音声（Supertonic 3）です</small>
+      <small>読み上げはAI音声です<br>女性：VOICEVOX:冥鳴ひまり<br>男性：Supertonic 3</small>
     </div>
     <div class="note">音量を上げてね（マナーモードは切ってね）</div>
     <ol class="rules">
@@ -188,7 +188,7 @@ function playFile(name,id){
     if(id!==runId)return res(false);
     audio.onended=()=>res(id===runId);
     audio.onerror=()=>res(id===runId);
-    audio.src='audio/'+S.voice+'/'+name+'.mp3';
+    audio.src='audio/'+S.voice+'/'+name+(S.voice==='f'?'.m4a':'.mp3');
     const p=audio.play();if(p)p.catch(()=>res(false));
   });
 }
