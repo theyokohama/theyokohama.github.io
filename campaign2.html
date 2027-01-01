@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 確認用：公開が決まったら次のnoindexの行を消す -->
-<meta name="robots" content="noindex">
 <title>合計75名プレゼントキャンペーン「あなたの横浜あるある」｜THE YOKOHAMA CARD</title>
 <meta name="description" content="横浜18区カードのランダム3枚セットを、抽選で合計75名様にプレゼント。テーマは「あなたの横浜あるある」。Instagram・Threads・Xで、2027年1月1日20:00から2月28日まで応募できます。">
 <meta property="og:title" content="合計75名プレゼントキャンペーン「あなたの横浜あるある」｜THE YOKOHAMA CARD">
@@ -186,7 +184,12 @@ details[open] summary::after{content:"－"}
 .chance b{width:3.2em;text-align:right;font-weight:900}
 .lead2{margin-top:12px;text-align:center;font-weight:700;word-break:auto-phrase}
 @media (max-width:479px){.way .btns{grid-template-columns:1fr}}
-@media (max-width:359px){#theme .hd h2{font-size:24px}}
+.sumnote{margin-top:12px;font-size:12px;line-height:1.6;color:#4A5573}
+.last-img{width:100%;max-width:420px;margin:20px auto 0;filter:drop-shadow(0 12px 18px rgba(21,31,63,.24))}
+.last .btns{grid-template-columns:1fr}
+.burst b{font-size:36px}
+.burst span{text-align:center;line-height:1.15;font-size:12px}
+@media (max-width:359px){#theme .hd h2,#enter .hd h2{font-size:24px}.burst b{font-size:30px}}
 @media (min-width:640px){.rounds{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="menu.css">
@@ -210,8 +213,8 @@ details[open] summary::after{content:"－"}
     <li><a href="./"><span><small>TOP</small>トップ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
     <li><a href="features.html"><span><small>FEATURES</small>カードの特徴</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
     <li><a href="startdeck.html"><span><small>START DECK</small>スタートデッキ・購入方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="campaign2.html" aria-current="page"><span><small>CAMPAIGN</small>合計75名プレゼントキャンペーン</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
-    <li><a href="santo-game.html"><span><small>GAME</small>横浜三塔バトルゲーム</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="campaign2.html" aria-current="page"><span><small>CAMPAIGN</small>総計100名プレゼントキャンペーン</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+    <li><a href="karuta-game.html"><span><small>GAME</small>18区カルタゲーム</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
     <li><a href="./#get"><span><small>HOW TO GET</small>カードの入手方法</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
     <li><a href="pr.html"><span><small>FOR PARTNERS</small>一緒につくる（参加のご案内）</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
     <li><a href="./#about"><span><small>ABOUT US</small>運営団体</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></li>
@@ -224,7 +227,7 @@ details[open] summary::after{content:"－"}
 <header class="hdr site-hdr">
   <div class="hdr-in">
     <a class="brand" href="./"><img src="images/logo.png" alt=""><span>THE YOKOHAMA<br>CARD</span></a>
-    <ul class="hdr-links"><li><a href="./">ホーム</a></li><li><a href="story.html">想い</a></li><li><a href="features.html">特徴</a></li><li><a href="santo-game.html">ゲーム</a></li><li><a href="startdeck.html">スタートデッキ</a></li><li><a href="pr.html">一緒につくる</a></li></ul>
+    <ul class="hdr-links"><li><a href="./">ホーム</a></li><li><a href="story.html">想い</a></li><li><a href="features.html">特徴</a></li><li><a href="karuta-game.html">ゲーム</a></li><li><a href="startdeck.html">スタートデッキ</a></li><li><a href="pr.html">一緒につくる</a></li></ul>
     <div class="hdr-act"><a class="hdr-shop" href="https://yokohamacard.base.shop/" target="_blank" rel="noopener">ショップ</a><button class="nav-btn" id="nav-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
   </div>
 </header>
@@ -236,11 +239,12 @@ details[open] summary::after{content:"－"}
       <h1 class="ttl"><span class="l1">合計75名さまに当たる</span><span class="l2">プレゼント<br>キャンペーン</span></h1>
       <div class="visual">
         <img src="images/hero_fan.webp" alt="横浜18区カードの見本：旭区・西区・青葉区" width="1200" height="671" fetchpriority="high">
-        <div class="burst" aria-hidden="true"><small>合計</small><b>75</b><span>名さま</span></div>
+        <div class="burst" aria-hidden="true"><small>総計</small><b>100</b><span>名さまが<br>ご当選</span></div>
       </div>
       <p class="imgnote">※画像はイメージです</p>
       <p class="prize">横浜18区カード<br><em>ランダム3枚セット</em>が<br>抽選で当たる！</p>
-      <div class="chips"><span>抽選は3回・各25名さま</span><span>3枚すべて違う区</span></div>
+      <div class="chips"><span>抽選は3回</span><span>3枚すべて違う区</span><span>無料でもらえる</span></div>
+      <p class="sumnote">※総計100名さまは、第1弾の25名さまと<br>今回の75名さまの合計です</p>
       <div class="live" aria-live="polite"><span class="dot"></span><div><strong id="st-title">1/1(金)20:00 〜 2/28(日)23:59</strong><p id="st-text">早く応募するほど、抽選のチャンスは最大3回。</p></div></div>
       <a class="cta" href="#apply">応募方法を見る ▼</a>
     </div>
@@ -253,7 +257,7 @@ details[open] summary::after{content:"－"}
       <ul class="voices" aria-label="コメントの例">
         <li>坂を上りきって海が見えると、横浜だなぁと思う</li>
         <li>崎陽軒の売店を見ると、帰ってきた感じがする</li>
-        <li>商店街のお店の人が顔を覚えてくれている</li>
+        <li>横浜で集合するなら、相鉄横浜駅横の交番前</li>
       </ul>
       <p class="note">区名は必須ではありません。場所や駅の名前を添えてもらえると嬉しいです。</p>
     </div>
@@ -270,7 +274,7 @@ details[open] summary::after{content:"－"}
           <li><b>1</b><span><span class="acct">@the.yokohama.card</span> をフォロー</span></li>
           <li><b>2</b><span>募集投稿に「あなたの横浜あるある」を一言コメント</span></li>
         </ol>
-        <!-- 募集投稿を公開したら、3つの応募ボタンのhrefを各投稿のURLに差し替える -->
+        <!-- 募集投稿を公開したら、id="btn-ig" "btn-th" "btn-x" のhrefを各投稿のURLに差し替える（ページ最後のボタンは自動でそろう） -->
         <div class="btns">
           <a class="sns ig" id="btn-ig" href="https://www.instagram.com/the.yokohama.card/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg>Instagramで応募</a>
           <a class="sns th" id="btn-th" href="https://www.threads.com/@the.yokohama.card" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 192 192" fill="#fff" aria-hidden="true"><path d="M141.5 88.9c-.8-.4-1.7-.8-2.5-1.2-1.5-27.1-16.3-42.6-41.2-42.8h-.3c-14.9 0-27.3 6.4-34.9 17.9l13.7 9.4c5.7-8.6 14.6-10.5 21.2-10.5h.2c8.2.1 14.4 2.4 18.4 7 2.9 3.4 4.9 8.1 5.8 14-7.3-1.2-15.2-1.6-23.6-1.1-23.7 1.4-39 15.2-37.9 34.4.5 9.7 5.4 18.1 13.7 23.6 7.1 4.6 16.1 6.9 25.5 6.4 12.4-.7 22.1-5.4 28.9-14 5.1-6.5 8.4-15 9.8-25.6 5.9 3.6 10.3 8.2 12.7 13.9 4.1 9.7 4.4 25.6-8.6 38.6-11.4 11.4-25.1 16.3-45.8 16.4-23-.2-40.4-7.5-51.7-21.8C34.2 155.7 28.8 136.4 28.6 112c.2-24.4 5.6-43.7 16.1-57.1 11.3-14.3 28.7-21.6 51.7-21.8 23.2.2 40.9 7.5 52.7 21.9 5.8 7.1 10.1 15.9 13 26.3l16.1-4.3c-3.4-12.8-8.9-23.8-16.4-33C147 25.7 124.8 16.2 96.5 16h-.1c-28.2.2-49.9 9.7-64.5 28.2C18.9 60.7 12.2 83.6 12 111.9v.1c.2 28.4 6.9 51.2 19.9 67.7 14.6 18.5 36.3 28 64.5 28.2h.1c25.1-.2 42.8-6.7 57.4-21.3 19.1-19.1 18.5-43 12.2-57.7-4.5-10.5-13.1-19-24.6-24.6zm-43.3 40.7c-10.5.6-21.4-4.1-21.9-14.2-.4-7.5 5.3-15.8 22.6-16.8 2-.1 3.9-.2 5.8-.2 6.3 0 12.1.6 17.5 1.8-2 24.9-13.7 28.8-24 29.4z"/></svg>Threadsで応募</a>
@@ -305,7 +309,7 @@ details[open] summary::after{content:"－"}
         <li class="round">
           <div class="r-top"><span class="r-no"><b>1</b>回目の抽選</span><span class="r-tag" hidden></span></div>
           <p class="r-date"><small>締切</small> 1/13<small>(水) 23:59</small></p>
-          <p class="r-theme"><span>25名さま</span>1/13までの応募が対象</p>
+          <p class="r-theme"><span>20名さま</span>1/13までの応募が対象</p>
           <p class="r-ann">当選のご連絡 1/15(金)〜1/17(日)</p>
         </li>
         <li class="round">
@@ -317,11 +321,11 @@ details[open] summary::after{content:"－"}
         <li class="round">
           <div class="r-top"><span class="r-no"><b>3</b>回目の抽選</span><span class="r-tag" hidden></span></div>
           <p class="r-date"><small>締切</small> 2/28<small>(日) 23:59</small></p>
-          <p class="r-theme"><span>25名さま</span>全期間の応募が対象</p>
+          <p class="r-theme"><span>30名さま</span>全期間の応募が対象</p>
           <p class="r-ann">当選のご連絡 3/5(金)〜3/7(日)</p>
         </li>
       </ol>
-      <p class="note">今回のキャンペーンで当選した方は、次の回以降の抽選の対象から外れます。<br>第1弾に応募・当選した方も、改めてご応募いただけます（第1弾の応募は引き継がれません）。</p>
+      <p class="note">今回のキャンペーンで当選した方は、次の回以降の抽選の対象から外れます。<br>第1弾に当選した方は、対象外になります。<br>第1弾で当選しなかった方は、改めてご応募いただけます（第1弾の応募は引き継がれません）。</p>
     </div>
   </section>
 
@@ -347,7 +351,8 @@ details[open] summary::after{content:"－"}
           <ul>
             <li>日本国内にお住まいで、賞品のお届け先が日本国内の方</li>
             <li>未成年の方は、保護者の同意を得て応募してください</li>
-            <li>商品の購入は不要です</li>
+            <li>第1弾（2026年12月10日〜28日）に当選した方は、対象外です</li>
+            <li>参加は無料です。商品の購入は不要で、賞品の送料もかかりません</li>
           </ul>
           <h3>応募</h3>
           <ul>
@@ -360,10 +365,10 @@ details[open] summary::after{content:"－"}
           </ul>
           <h3>抽選</h3>
           <ul>
-            <li>1月13日（水）、2月3日（水）、2月28日（日）の各23:59に締め切り、すべてのSNSの応募を合わせて各回25名様、合計75名様を抽選します</li>
+            <li>1月13日（水）、2月3日（水）、2月28日（日）の各23:59に締め切り、すべてのSNSの応募を合わせて、1回目20名様、2回目25名様、3回目30名様の合計75名様を抽選します</li>
             <li>当選しなかった応募は、次の回以降の抽選にも引き継がれます。改めて応募する必要はありません</li>
             <li>各締切の時点でフォローが外れている場合は、その回の対象外です</li>
-            <li>第1弾の応募は引き継がれません。第1弾に応募・当選した方も、改めて応募すれば対象になります</li>
+            <li>第1弾の応募は引き継がれません。第1弾で当選しなかった方は、改めて応募すれば対象になります</li>
           </ul>
           <h3>当選</h3>
           <ul>
@@ -386,6 +391,20 @@ details[open] summary::after{content:"－"}
           </ul>
         </div>
       </details>
+    </div>
+  </section>
+
+  <section class="sec ice last" id="enter">
+    <div class="wrap">
+      <div class="hd"><h2>テーマは<br><em>「あなたの横浜あるある」</em></h2></div>
+      <img class="last-img" src="images/hero_fan.webp" alt="賞品の横浜18区カードの見本" width="1200" height="671" loading="lazy">
+      <p class="lead2">横浜18区カード3枚セットが、<br>抽選で合計75名さまに当たります。</p>
+      <div class="btns">
+        <a class="sns ig" data-same="btn-ig" href="https://www.instagram.com/the.yokohama.card/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg>Instagramで応募</a>
+        <a class="sns th" data-same="btn-th" href="https://www.threads.com/@the.yokohama.card" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 192 192" fill="#fff" aria-hidden="true"><path d="M141.5 88.9c-.8-.4-1.7-.8-2.5-1.2-1.5-27.1-16.3-42.6-41.2-42.8h-.3c-14.9 0-27.3 6.4-34.9 17.9l13.7 9.4c5.7-8.6 14.6-10.5 21.2-10.5h.2c8.2.1 14.4 2.4 18.4 7 2.9 3.4 4.9 8.1 5.8 14-7.3-1.2-15.2-1.6-23.6-1.1-23.7 1.4-39 15.2-37.9 34.4.5 9.7 5.4 18.1 13.7 23.6 7.1 4.6 16.1 6.9 25.5 6.4 12.4-.7 22.1-5.4 28.9-14 5.1-6.5 8.4-15 9.8-25.6 5.9 3.6 10.3 8.2 12.7 13.9 4.1 9.7 4.4 25.6-8.6 38.6-11.4 11.4-25.1 16.3-45.8 16.4-23-.2-40.4-7.5-51.7-21.8C34.2 155.7 28.8 136.4 28.6 112c.2-24.4 5.6-43.7 16.1-57.1 11.3-14.3 28.7-21.6 51.7-21.8 23.2.2 40.9 7.5 52.7 21.9 5.8 7.1 10.1 15.9 13 26.3l16.1-4.3c-3.4-12.8-8.9-23.8-16.4-33C147 25.7 124.8 16.2 96.5 16h-.1c-28.2.2-49.9 9.7-64.5 28.2C18.9 60.7 12.2 83.6 12 111.9v.1c.2 28.4 6.9 51.2 19.9 67.7 14.6 18.5 36.3 28 64.5 28.2h.1c25.1-.2 42.8-6.7 57.4-21.3 19.1-19.1 18.5-43 12.2-57.7-4.5-10.5-13.1-19-24.6-24.6zm-43.3 40.7c-10.5.6-21.4-4.1-21.9-14.2-.4-7.5 5.3-15.8 22.6-16.8 2-.1 3.9-.2 5.8-.2 6.3 0 12.1.6 17.5 1.8-2 24.9-13.7 28.8-24 29.4z"/></svg>Threadsで応募</a>
+        <a class="sns x" data-same="btn-x" href="https://x.com/TheYokohamaCard" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"/></svg>Xで応募</a>
+      </div>
+      <p class="note" style="text-align:center"><a href="#apply">応募方法をもう一度見る</a></p>
     </div>
   </section>
 
@@ -432,6 +451,8 @@ details[open] summary::after{content:"－"}
   else if(cur){title='応募受付中';text='次の締切は'+cur.day+'23:59。今の応募で、'+(cur.left>1?'抽選のチャンスは'+cur.left+'回です。':'最後の抽選の対象になります。');}
   else if(now<R[2].fin){title='応募は締め切りました';text='最後の当選のご連絡は、3/5(金)〜3/7(日)です。';}
   else{title='キャンペーンは終了しました';text='たくさんのご応募、ありがとうございました。';}
+  /* ページの最後の応募ボタンは、上の応募ボタンと同じリンクにそろえる */
+  [].forEach.call(document.querySelectorAll('[data-same]'),function(a){a.href=document.getElementById(a.getAttribute('data-same')).href;});
   document.getElementById('st-title').textContent=title;
   document.getElementById('st-text').textContent=text;
 })();
